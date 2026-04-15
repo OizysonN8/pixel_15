@@ -8,12 +8,12 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, GPIO_1, CLOCK
     input logic CLOCK_50;
 
 	 // Turn off HEX displays
-    assign HEX0 = '1;
-    assign HEX1 = '1;
+    // assign HEX0 = '1;
+    // assign HEX1 = '1;
     assign HEX2 = '1;
     assign HEX3 = '1;
-    assign HEX4 = '1;
-    assign HEX5 = '1;
+    // assign HEX4 = '1;
+    // assign HEX5 = '1;
 	 
 	 
 	 /* Set up system base clock to 1526 Hz (50 MHz / 2**(14+1))
@@ -41,6 +41,16 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, GPIO_1, CLOCK
 	    See LEDDriver.sv for more info. Do not modify unless you know what you are doing! */
 	 LEDDriver Driver (.CLK(SYSTEM_CLOCK), .RST, .EnableCount(1'b1), .RedPixels, .GrnPixels, .GPIO_1);
 	 
+	 // TASK 2
+	 // module task2 (input logic clk, wren, input logic [4:0] addr, input logic [2:0] din, output logic [2:0] dout);
+	 logic [2:0] dout;
+	 task2 ram(KEY[0], SW[0], SW[8:4], SW[3:1], dout);
+	 seg7 hFive({3'b000, SW[8]}, HEX5);
+	 seg7 hFour(SW[7:4], HEX4);
+	 seg7 hOne({1'b0, SW[3:1]}, HEX1);
+	 seg7 hZero({1'b0, dout}, HEX0); 
+	 
+	 // "no test bench or waveforms are needed for this module"
 	 
 	 /* LED board test submodule - paints the board with a static pattern.
 	    Replace with your own code driving RedPixels and GrnPixels.
