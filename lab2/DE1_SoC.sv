@@ -41,14 +41,31 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, GPIO_1, CLOCK
 	    See LEDDriver.sv for more info. Do not modify unless you know what you are doing! */
 	 LEDDriver Driver (.CLK(SYSTEM_CLOCK), .RST, .EnableCount(1'b1), .RedPixels, .GrnPixels, .GPIO_1);
 	 
-	 // TASK 2
+	 // TASK 2 AND 3
 	 // module task2 (input logic clk, wren, input logic [4:0] addr, input logic [2:0] din, output logic [2:0] dout);
 	 logic [2:0] dout;
-	 task2 ram(KEY[0], SW[0], SW[8:4], SW[3:1], dout);
+	 task2 ram(KEY[3], SW[0], SW[8:4], SW[3:1], dout);
+	 if (SW[9]) begin
+	   //  To do: use task 3 ram module
+	 end
+	 else begin
+	   // To do: adapt task 2 stuff
+	 end
+	 // write address
 	 seg7 hFive({3'b000, SW[8]}, HEX5);
 	 seg7 hFour(SW[7:4], HEX4);
+	 // write data
 	 seg7 hOne({1'b0, SW[3:1]}, HEX1);
+	 // read address (cycle read addresses once per second)
+	 // To do: DOES NOT COMPILE: fill in the left parameters of these functions
+	 seg7 hThree(, HEX3);
+	 seg7 hTwo(, HEX2);
+	 // word content/dataout
 	 seg7 hZero({1'b0, dout}, HEX0); 
+	 // To do left: use CLOCK_50 to synchronize system and KEY3 as reset signal
+	 
+	 
+	 
 	 
 	 // "no test bench or waveforms are needed for this module"
 	 
