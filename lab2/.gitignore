@@ -1,0 +1,24 @@
+# Quartus generated folders
+db/
+incremental_db/
+simulation/
+output_files/
+timing/
+
+# Quartus generated files
+*.rpt
+*.smsg
+*.jdi
+*.pin
+*.sof
+*.pof
+*.rbf
+*.ekp
+*.qws
+*.bak
+*.orig
+*.log
+*.done
+
+# User-specific settings
+.qws
