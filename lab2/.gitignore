@@ -22,3 +22,17 @@ timing/
 
 # User-specific settings
 .qws
+
+# Quartus build artifacts
+lab2/db/
+lab2/incremental_db/
+lab2/output_files/
+
+# ModelSim artifacts
+lab2/work/
+lab2/transcript
+lab2/vsim.wlf
+
+# Backup and Windows files
+*.bak
+*.bat
