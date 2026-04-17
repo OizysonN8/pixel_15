@@ -10,7 +10,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, GPIO_1, CLOCK
 	 // Turn off HEX displays
     // assign HEX0 = '1;
     // assign HEX1 = '1;
-    assign HEX2 = '1;
+    // assign HEX2 = '1;
     assign HEX3 = '1;
     // assign HEX4 = '1;
     // assign HEX5 = '1;
@@ -44,9 +44,11 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, GPIO_1, CLOCK
 	 // TASK 2 AND 3
 	 // module task2 (input logic clk, wren, input logic [4:0] addr, input logic [2:0] din, output logic [2:0] dout);
 	 logic [2:0] dout;
+	 
 	 task2 ram(KEY[3], SW[0], SW[8:4], SW[3:1], dout);
 	 if (SW[9]) begin
 	   //  To do: use task 3 ram module
+		
 	 end
 	 else begin
 	   // To do: adapt task 2 stuff
