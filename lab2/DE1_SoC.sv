@@ -11,7 +11,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, GPIO_1, CLOCK
     // assign HEX0 = '1;
     // assign HEX1 = '1;
     // assign HEX2 = '1;
-    assign HEX3 = '1;
+    // assign HEX3 = '1;
     // assign HEX4 = '1;
     // assign HEX5 = '1;
 	 
@@ -47,14 +47,14 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, GPIO_1, CLOCK
 	 logic [2:0] ram2_out;
 	 logic [2:0] dout;
 	 logic [4:0] count;
-	 logic [4:0] divided_clocks;
+	 logic [31:0] divided_clocks;
 	 
 	 // Decide output
 	 mux2_1_3bit mx1 (.words_in({ram2_out, ram1_out}), .sel(SW[9]), .word_out(dout));
 	 
 	 // Determine count
-	 divider_clocks dc (.clock(CLOCK_50), .divided_clocks(divided_clocks));
-	 // fiveBitCounter fbc (.clk(divided_clocks[24], .reset(KEY[3]), .out(count));
+	 clock_divider cd (.clock(CLOCK_50), .divided_clocks(divided_clocks));
+	 fiveBitCounter fbc (.clk(divided_clocks[25]), .reset(KEY[3]), .out(count));
 	 
 	 // Instantiated task 2 and 3 w/ wren conflict prevention
 	 task2 ram1 (.clk(KEY[3]), .wren((SW[0] & ~SW[9])), .addr(SW[8:4]), .din(SW[3:1]), .dout(ram1_out));
