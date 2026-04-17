@@ -5,11 +5,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, GPIO_1, CLOCK
     input  logic [3:0]  KEY;
     input  logic [9:0]  SW;
     output logic [35:0] GPIO_1;
-<<<<<<< HEAD
-    input logic CLOCK_50;	 
-=======
     input logic CLOCK_50;
->>>>>>> b4b6188f99e6c17de2b3de96a18304985e7e75ff
 	 
 	 /* Set up system base clock to 1526 Hz (50 MHz / 2**(14+1))
 	    ===========================================================*/
