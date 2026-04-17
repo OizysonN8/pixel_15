@@ -3,6 +3,8 @@
 module fiveBitCounter_tb ();
   logic clk, reset;
   logic [4:0] out;
+  
+  fiveBitCounter dut (.*);
 
   // Set up the clock
   parameter CLOCK_PERIOD = 100;
