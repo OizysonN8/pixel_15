@@ -1,0 +1,23 @@
+/* Testbench for five bit counter
+*/
+module fiveBitCounter_tb ();
+  logic clk, reset;
+  logic [4:0] out;
+
+  // Set up the clock
+  parameter CLOCK_PERIOD = 100;
+  initial begin
+    clk <= 0;
+	 forever #(CLOCK_PERIOD/2) clk <= ~clk;
+  end
+  
+  initial begin
+    reset = 1; @(posedge clk);
+	 reset = 0; @(posedge clk);
+	 for (int i = 0; i < 32; i++) begin
+		           @(posedge clk);
+	 end
+    $stop;
+  end
+	 
+endmodule  // fiveBitCounter
