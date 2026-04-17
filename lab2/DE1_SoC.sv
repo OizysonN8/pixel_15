@@ -5,16 +5,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, GPIO_1, CLOCK
     input  logic [3:0]  KEY;
     input  logic [9:0]  SW;
     output logic [35:0] GPIO_1;
-    input logic CLOCK_50;
-
-	 // Turn off HEX displays
-    // assign HEX0 = '1;
-    // assign HEX1 = '1;
-    // assign HEX2 = '1;
-    // assign HEX3 = '1;
-    // assign HEX4 = '1;
-    // assign HEX5 = '1;
-	 
+    input logic CLOCK_50;	 
 	 
 	 /* Set up system base clock to 1526 Hz (50 MHz / 2**(14+1))
 	    ===========================================================*/
@@ -57,7 +48,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, GPIO_1, CLOCK
 	 fiveBitCounter fbc (.clk(divided_clocks[25]), .reset(KEY[3]), .out(count));
 	 
 	 // Instantiated task 2 and 3 w/ wren conflict prevention
-	 task2 ram1 (.clk(KEY[3]), .wren((SW[0] & ~SW[9])), .addr(SW[8:4]), .din(SW[3:1]), .dout(ram1_out));
+	 task2 ram1 (.clk(CLOCK_50), .wren((SW[0] & ~SW[9])), .addr(SW[8:4]), .din(SW[3:1]), .dout(ram1_out));
 	 ram32x3port2 ram2 (.clock(CLOCK_50), .data(SW[3:1]), .rdaddress(count), .wraddress(SW[8:4]),
 							.wren((SW[0] & SW[9])), .q(ram2_out));
 	 
@@ -73,8 +64,8 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, GPIO_1, CLOCK
 	 // write data
 	 seg7 hOne({1'b0, SW[3:1]}, HEX1);
 	 // read address (cycle read addresses once per second)
-	 seg7 hThree(, HEX3_inter);
-	 seg7 hTwo(, HEX2_inter);
+	 seg7 hThree({3'b000, count[4]}, HEX3_inter);
+	 seg7 hTwo(count[3:0], HEX2_inter);
 	 // word content/dataout
 	 seg7 hZero({1'b0, dout}, HEX0); 
 	 // To do left: use CLOCK_50 to synchronize system and KEY3 as reset signal
