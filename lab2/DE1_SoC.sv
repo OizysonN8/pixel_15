@@ -43,25 +43,38 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, GPIO_1, CLOCK
 	 
 	 // TASK 2 AND 3
 	 // module task2 (input logic clk, wren, input logic [4:0] addr, input logic [2:0] din, output logic [2:0] dout);
+	 logic [2:0] ram1_out;
+	 logic [2:0] ram2_out;
 	 logic [2:0] dout;
+	 logic [4:0] count;
+	 logic [4:0] divided_clocks;
 	 
-	 task2 ram(KEY[3], SW[0], SW[8:4], SW[3:1], dout);
-	 if (SW[9]) begin
-	   //  To do: use task 3 ram module
-		
-	 end
-	 else begin
-	   // To do: adapt task 2 stuff
-	 end
+	 // Decide output
+	 mux2_1_3bit mx1 (.words_in({ram2_out, ram1_out}), .sel(SW[9]), .word_out(dout));
+	 
+	 // Determine count
+	 divider_clocks dc (.clock(CLOCK_50), .divided_clocks(divided_clocks));
+	 // fiveBitCounter fbc (.clk(divided_clocks[24], .reset(KEY[3]), .out(count));
+	 
+	 // Instantiated task 2 and 3 w/ wren conflict prevention
+	 task2 ram1 (.clk(KEY[3]), .wren((SW[0] & ~SW[9])), .addr(SW[8:4]), .din(SW[3:1]), .dout(ram1_out));
+	 ram32x3port2 ram2 (.clock(CLOCK_50), .data(SW[3:1]), .rdaddress(count), .wraddress(SW[8:4]),
+							.wren((SW[0] & SW[9])), .q(ram2_out));
+	 
+	 // Decide HEX3 and HEX2 output (display raddress or nothing)
+	 logic [6:0] HEX3_inter;
+	 logic [6:0] HEX2_inter;
+	 mux2_1_7bit mx3 (.words_in({HEX3_inter, 7'b1111111}), .sel(SW[9]), .word_out(HEX3));
+	 mux2_1_7bit mx2 (.words_in({HEX2_inter, 7'b1111111}), .sel(SW[9]), .word_out(HEX2));
+	 
 	 // write address
 	 seg7 hFive({3'b000, SW[8]}, HEX5);
 	 seg7 hFour(SW[7:4], HEX4);
 	 // write data
 	 seg7 hOne({1'b0, SW[3:1]}, HEX1);
 	 // read address (cycle read addresses once per second)
-	 // To do: DOES NOT COMPILE: fill in the left parameters of these functions
-	 seg7 hThree(, HEX3);
-	 seg7 hTwo(, HEX2);
+	 seg7 hThree(, HEX3_inter);
+	 seg7 hTwo(, HEX2_inter);
 	 // word content/dataout
 	 seg7 hZero({1'b0, dout}, HEX0); 
 	 // To do left: use CLOCK_50 to synchronize system and KEY3 as reset signal
