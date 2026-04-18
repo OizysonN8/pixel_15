@@ -1,8 +1,5 @@
 /*
-Instantiates our 32x3 ram module from task 1 to use it.
-Inputs: memory address (address), clock signal (clock), data to write in (data), write enable signal (wren)
-Outputs: data output (q)
-Submitted by Jace and Nate
+Instantiates a 32x3 RAM from Quartus IP catalog
 */
 module task1 (address, clock, data, wren, q);
   input  [4:0] address;  // Address

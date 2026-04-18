@@ -1,4 +1,5 @@
-/* Testbench for five bit counter
+/*
+Testbench for five bit counter
 */
 module fiveBitCounter_tb ();
   logic clk, reset, enable;
@@ -11,15 +12,15 @@ module fiveBitCounter_tb ();
   initial begin
     clk <= 0;
 	 forever #(CLOCK_PERIOD/2) clk <= ~clk;
-  end
+  end // initial
   
   initial begin
     reset = 1; @(posedge clk);
 	 reset = 0; enable <= 1; @(posedge clk);
 	 for (int i = 0; i < 32; i++) begin
-		           @(posedge clk);
+		  @(posedge clk); // lets counter cycle through every possible state
 	 end
     $stop;
-  end
+  end // initial
 	 
-endmodule  // fiveBitCounter
+endmodule // fiveBitCounter_tb

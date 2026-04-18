@@ -8,7 +8,7 @@ module fiveBitCounter (input logic clk, enable, reset, output logic [4:0] out);
     if (reset)
       out <= 5'b00000;  // reset to zero
     else if (enable)
-      out <= out + 5'b00001;  // increment to one
-  end
+      out <= out + 5'b00001;  // increment by one
+  end // always_ff
   
 endmodule  // fiveBitCounter

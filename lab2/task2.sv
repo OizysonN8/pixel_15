@@ -1,7 +1,7 @@
 /* 32x3 Random Access Memory Module
- * Inputs: clock signal (clk), write signal (wren), address to read/write to as a five bit bus (addr), word to write as a three bit bus (din)
+ * Inputs: clock signal (clk), write signal (wren), address to read/write to
+ * as a five bit bus (addr), word to write as a three bit bus (din)
  * Outputs: word to send out as a three bit bus (dout)
- * Submitted by Jace and Nate
 */
 module task2 (input logic clk, wren, input logic [4:0] addr, input logic [2:0] din, output logic [2:0] dout);
 
@@ -17,10 +17,7 @@ module task2 (input logic clk, wren, input logic [4:0] addr, input logic [2:0] d
 		end
 		else
 			dout <= memory_array[addr];
-	end// always_ff
-	
-	//assign dout = memory_array[addr];
-	
+	end // always_ff
 
 endmodule  // task2
 	
