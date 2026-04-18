@@ -10,8 +10,8 @@ module task1_tb ();
   logic [2:0] q;        // DataOut
   
   // Instantiate Device under Test
-  // task1 dut (.*); // test task1
-  task2 dut (.clk(clock), .wren(wren), .addr(address), .din(data), .dout(q)); // test task2
+  task1 dut (.*); // test task1
+  // task2 dut (.clk(clock), .wren(wren), .addr(address), .din(data), .dout(q)); // test task2
   
   // Set up the clock
 	parameter CLOCK_PERIOD=50;
@@ -20,47 +20,49 @@ module task1_tb ();
 		forever #(CLOCK_PERIOD/2) clock <= ~clock;
 	end
 	
-	logic [31:0][2:0] visited; // Which bits have been written to and read from
-	integer count;
+	logic [31:0][2:0] expected; // expected values in RAM
+	logic [31:0]      written;  // track which addresses were written to
+	integer count; // How many addresses were successfully reached
 
 	initial begin
-		// initialize visited to all 0's
-		for (int i = 0; i < 32; i++) begin
-			for (int j = 0; j < 3; j++) begin
-				visited[i][j] = 1'b0;
-			end
-		end
-		
-		// Write to every address
-		data <= 3'b111; wren <= 0; 
-		repeat(3); @(posedge clock);
-		for (int i = 0; i < 32; i++) begin
-			address <= i;
-			wren <= 1; @(posedge clock);
-		end
-		
-		// Read from every address
-		for (int i = 0; i < 32; i++) begin
-			address <= i;
-			for (int j = 0; j < 3; j++) begin
-				visited[i][j] <= q[j];
-			end
-			@(posedge clock);
-		end
-		
-		count = 0;
-		for (int i = 0; i < 32; i++) begin
-			for (int j = 0; j < 3; j++) begin
-				if (~visited[i][j])
-					// Display any possible bits that we failed to visit
-					$display("Failed to reach bit %0d of address %0h", j, i);
-				else
+		 // Initialize expected and written
+		 for (int i = 0; i < 32; i++) begin
+			  written[i] = 0;
+			  expected[i] = ~i[2:0]; // bitwise not of index
+			  // ensures expected must be updated when writing
+		 end
+
+		 // Write to every address with a selected pattern
+		 wren <= 1;
+		 repeat(2) @(posedge clock);
+		 for (int i = 0; i < 32; i++) begin
+			  address <= i;
+			  data <= i[2:0]; // each register gets a unique value
+			  // the below signals use locking assignments since they don't
+			  // represent actual signals
+			  expected[i] = i[2:0]; // record what we wrote
+			  written[i] = 1;
+			  @(posedge clock);
+		 end
+
+		 // Read back and compare against expected
+		 wren <= 0;
+		 repeat(3) @(posedge clock);
+		 count = 0;
+		 for (int i = 0; i < 31; i++) begin
+			  address <= i;
+			  repeat(2) @(posedge clock);
+			  if (!written[i]) begin
+					$display("Address %0h was never written to", i);
+			  end else if (q !== expected[i]) begin
+					$display("Mismatch at address %0h: expected %0b, got %0b", i, expected[i], q);
+			  end else begin
 					count = count + 1;
-			end
-		end
-		// Record number of states visited
-		$display("ram32x3 was able to reach %0d", count, " bits in memory");
-		$stop;  // pause the simulation
+			  end
+		 end
+
+		 $display("RAM was able to reach %0d / 32 addresses", count);
+		 $stop;
 	end
 
 
