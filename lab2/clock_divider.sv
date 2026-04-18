@@ -8,4 +8,4 @@ module clock_divider (clock, divided_clocks);
 	divided_clocks <= divided_clocks + 1;
  end
 
-endmodule 
+endmodule // clock_divider
