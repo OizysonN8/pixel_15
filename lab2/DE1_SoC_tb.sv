@@ -1,3 +1,4 @@
+`timescale 1 ps / 1 ps
 module DE1_SoC_tb ();
 
   logic [6:0]  HEX0, HEX1, HEX2, HEX3, HEX4, HEX5;
@@ -9,11 +10,11 @@ module DE1_SoC_tb ();
 
   DE1_SoC dut(.*);
 
-  // Set up the clock
-  parameter CLOCK_PERIOD=50;
+  // Set up the CLOCK_50
+  parameter CLOCK_50_PERIOD=50;
   initial begin
-    clock <= 0;
-    forever #(CLOCK_PERIOD/2) clock <= ~clock;
+    CLOCK_50 <= 0;
+    forever #(CLOCK_50_PERIOD/2) CLOCK_50 <= ~CLOCK_50;
   end
 
   logic [31:0][2:0] visited; // Which bits have been written to and read from
@@ -24,34 +25,36 @@ module DE1_SoC_tb ();
 // wren = SW[0]
 // input data = SW[3:1]
 // address = SW[8:4]
-// read address = SW[3:2]
+
 
 // memory address = HEX[5:4]
-// input data = HEX[1]
-// output data = HEX[0]
+// read address = HEX[3:2] Quartus module only
+// input data = HEX1
+// output data = HEX0
   initial begin
 		// initialize visited to all 0's
+		KEY[3] <= 1; KEY[0] <= 0; SW[0] <= 0; SW[9] <= 0; @(posedge CLOCK_50);
+		KEY[3] <= 0;								              @(posedge CLOCK_50);
 		for (int i = 0; i < 32; i++) begin
 			for (int j = 0; j < 3; j++) begin
-				visited[i][j] = 1'b0;
+				visited[i][j] = 1'b0; @(posedge CLOCK_50);
 			end
 		end
 		
 		// Write to every address
 		SW[3:1] <= 3'b111; SW[0] <= 0; 
-		repeat(3); @(posedge clock);
 		for (int i = 0; i < 32; i++) begin
-			SW[8:4] <= i;
-			SW[0] <= 1; @(posedge clock);
+			SW[8:4] <= i; @(posedge CLOCK_50);
+			SW[0] <= 1; @(posedge CLOCK_50);
+			SW[0] <= 0; @(posedge CLOCK_50);
 		end
 		
 		// Read from every address
 		for (int i = 0; i < 32; i++) begin
-			SW[8:4] <= i;
+			SW[8:4] <= i; @(posedge CLOCK_50);
 			for (int j = 0; j < 3; j++) begin
-				visited[i][j] <= HEX[0];
+				visited[i][j] <= HEX0; @(posedge CLOCK_50);
 			end
-			@(posedge clock);
 		end
 		
 		count = 0;

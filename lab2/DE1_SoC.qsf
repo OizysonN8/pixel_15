@@ -300,8 +300,6 @@ set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
 set_global_assignment -name STATE_MACHINE_PROCESSING "USER-ENCODED"
 set_global_assignment -name SYSTEMVERILOG_FILE clock_divider.sv
 set_global_assignment -name SYSTEMVERILOG_FILE DE1_SoC.sv
-set_global_assignment -name SYSTEMVERILOG_FILE LED_test.sv
-set_global_assignment -name SYSTEMVERILOG_FILE LEDDriver.sv
 set_global_assignment -name SYSTEMVERILOG_FILE seg7.sv
 set_global_assignment -name QIP_FILE ram32x3.qip
 set_global_assignment -name SYSTEMVERILOG_FILE task2.sv
