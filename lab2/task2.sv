@@ -11,13 +11,16 @@ module task2 (input logic clk, wren, input logic [4:0] addr, input logic [2:0] d
 	
 	// read or write value to RAM depending on wren signal
 	always_ff @(posedge clk) begin
-	if (wren) begin
-		memory_array[addr] <= din;
-		dout <= din;
-	end
-	else
-		dout <= memory_array[addr];
-	end  // always_ff
+		if (wren) begin
+			memory_array[addr] <= din;
+			dout <= din;
+		end
+		else
+			dout <= memory_array[addr];
+	end// always_ff
+	
+	//assign dout = memory_array[addr];
+	
 
 endmodule  // task2
 	

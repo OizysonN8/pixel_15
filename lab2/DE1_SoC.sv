@@ -25,8 +25,12 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, GPIO_1, CLOCK
 	 logic [15:0][15:0]RedPixels; // 16 x 16 array representing red LEDs
     logic [15:0][15:0]GrnPixels; // 16 x 16 array representing green LEDs
 	 logic RST;                   // reset - toggle this on startup
+	 logic task2Clock;
+	 logic counterEnable;
 	 
-	 synch s (.reset(1'b0), .clk(divided_clocks[25]), .in(~KEY[3]), .out(RST)); 
+	 pulseGenerator pg (.reset(RST), .clk(CLOCK_50), .in(divided_clocks[25]), .out(counterEnable));
+	 synch s1 (.reset(1'b0), .clk(CLOCK_50), .in(~KEY[3]), .out(RST));
+	 synch s2 (.reset(1'b0), .clk(CLOCK_50), .in(~KEY[0]), .out(task2Clock)); 
 	 
 	 /* Standard LED Driver instantiation - set once and 'forget it'. 
 	    See LEDDriver.sv for more info. Do not modify unless you know what you are doing! */
@@ -45,10 +49,10 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, GPIO_1, CLOCK
 	 
 	 // Determine count
 	 clock_divider cd (.clock(CLOCK_50), .divided_clocks(divided_clocks));
-	 fiveBitCounter fbc (.clk(divided_clocks[25]), .reset(RST), .out(count));
+	 fiveBitCounter fbc (.clk(CLOCK_50), .enable(counterEnable), .reset(RST), .out(count));
 	 
 	 // Instantiated task 2 and 3 w/ wren conflict prevention
-	 task2 ram1 (.clk(CLOCK_50), .wren((SW[0] & ~SW[9])), .addr(SW[8:4]), .din(SW[3:1]), .dout(ram1_out));
+	 task2 ram1 (.clk(task2Clock), .wren((SW[0] & ~SW[9])), .addr(SW[8:4]), .din(SW[3:1]), .dout(ram1_out));
 	 ram32x3port2 ram2 (.clock(CLOCK_50), .data(SW[3:1]), .rdaddress(count), .wraddress(SW[8:4]),
 							.wren((SW[0] & SW[9])), .q(ram2_out));
 	 

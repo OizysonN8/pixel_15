@@ -1,7 +1,7 @@
 /* Testbench for five bit counter
 */
 module fiveBitCounter_tb ();
-  logic clk, reset;
+  logic clk, reset, enable;
   logic [4:0] out;
   
   fiveBitCounter dut (.*);
@@ -15,7 +15,7 @@ module fiveBitCounter_tb ();
   
   initial begin
     reset = 1; @(posedge clk);
-	 reset = 0; @(posedge clk);
+	 reset = 0; enable <= 1; @(posedge clk);
 	 for (int i = 0; i < 32; i++) begin
 		           @(posedge clk);
 	 end
