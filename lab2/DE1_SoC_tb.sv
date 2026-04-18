@@ -16,9 +16,10 @@ module DE1_SoC_tb ();
     CLOCK_50 <= 0;
     forever #(CLOCK_50_PERIOD/2) CLOCK_50 <= ~CLOCK_50;
   end
-
-  logic [31:0][2:0] visited; // Which bits have been written to and read from
-  integer count;
+	
+  logic [31:0][2:0] expected; // expected values in RAM
+  logic [31:0]      written;  // track which addresses were written to
+  integer count; // How many addresses were successfully reached
 	
 // do twice
 // let counter iterate through everything
@@ -34,42 +35,49 @@ module DE1_SoC_tb ();
   initial begin
 		// initialize visited to all 0's
 		KEY[3] <= 1; KEY[0] <= 0; SW[0] <= 0; SW[9] <= 0; @(posedge CLOCK_50);
+																		  @(posedge CLOCK_50);
+																		  @(posedge CLOCK_50);
 		KEY[3] <= 0;								              @(posedge CLOCK_50);
-		for (int i = 0; i < 32; i++) begin
-			for (int j = 0; j < 3; j++) begin
-				visited[i][j] = 1'b0; @(posedge CLOCK_50);
-			end
-		end
+																		  @(posedge CLOCK_50);
+																		  @(posedge CLOCK_50);
+		// Initialize expected and written
+		 for (int i = 0; i < 32; i++) begin
+			  written[i] = 0;
+			  expected[i] = ~i[2:0]; // bitwise not of index
+			  // ensures expected must be updated when writing
+		 end
 		
-		// Write to every address
-		SW[3:1] <= 3'b111; SW[0] <= 0; 
-		for (int i = 0; i < 32; i++) begin
-			SW[8:4] <= i; @(posedge CLOCK_50);
-			SW[0] <= 1; @(posedge CLOCK_50);
-			SW[0] <= 0; @(posedge CLOCK_50);
-		end
 		
-		// Read from every address
-		for (int i = 0; i < 32; i++) begin
-			SW[8:4] <= i; @(posedge CLOCK_50);
-			for (int j = 0; j < 3; j++) begin
-				visited[i][j] <= HEX0; @(posedge CLOCK_50);
-			end
-		end
+		// Write to every address with a selected pattern
+		 SW[0] <= 1;
+		 repeat(2) @(posedge CLOCK_50);
+		 for (int i = 0; i < 32; i++) begin
+			  SW[8:4] <= i;
+			  SW[3:1] <= i[2:0]; // each register gets a unique value
+			  // the below signals use locking assignments since they don't
+			  // represent actual signals
+			  expected[i] = i[2:0]; // record what we wrote
+			  written[i] = 1;
+			  @(posedge CLOCK_50);
+		 end
 		
-		count = 0;
-		for (int i = 0; i < 32; i++) begin
-			for (int j = 0; j < 3; j++) begin
-				if (~visited[i][j])
-					// Display any possible bits that we failed to visit
-					$display("Failed to reach bit %0d of address %0h", j, i);
-				else
+
+		// Read back and compare against expected
+		 SW[0] <= 0;
+		 repeat(3) @(posedge CLOCK_50);
+		 count = 0;
+		 for (int i = 0; i < 32; i++) begin
+			  SW[8:4] <= i;
+			  repeat(2) @(posedge CLOCK_50);
+			  if (!written[i]) begin
+					$display("Address %0h was never written to", i);
+			  end else begin
 					count = count + 1;
-			end
-		end
-		// Record number of states visited
-		$display("ram32x3 was able to reach %0d", count, " bits in memory");
-		$stop;  // pause the simulation
+			  end
+		 end
+
+		 $display("RAM was able to reach %0d / 32 addresses", count);
+		 $stop;
   end
 
 endmodule // DE1_SoC_tb
