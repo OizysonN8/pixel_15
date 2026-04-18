@@ -49,7 +49,7 @@ module task1_tb ();
 		 wren <= 0;
 		 repeat(3) @(posedge clock);
 		 count = 0;
-		 for (int i = 0; i < 31; i++) begin
+		 for (int i = 0; i < 32; i++) begin
 			  address <= i;
 			  repeat(2) @(posedge clock);
 			  if (!written[i]) begin

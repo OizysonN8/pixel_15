@@ -1,3 +1,7 @@
+/*
+Takes an input and outputs a high signal for a single clock cycle,
+regardless of input length
+*/
 module pulseGenerator (
 	input logic clk, reset, in, 
 	output logic out);
@@ -10,4 +14,4 @@ module pulseGenerator (
     ps <= reset ? ZERO : ns;
 	 
   assign out = (ps == ZERO) & in;
-endmodule  // edgeDetector
+endmodule  // pulseGenerator
