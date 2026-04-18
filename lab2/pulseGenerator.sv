@@ -1,6 +1,6 @@
 /*
 Takes an input and outputs a high signal for a single clock cycle,
-regardless of input length
+regardless of input duration
 */
 module pulseGenerator (
 	input logic clk, reset, in, 

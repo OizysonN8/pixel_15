@@ -1,6 +1,6 @@
 /* Implementation of a 2:1 multiplexor
- * The output will match the corresponding 7 bit input (zeroth or first row in words_in) based on
- * the value of the selector bit (sel).
+ * The output will match the corresponding 7 bit input
+ * (zeroth or first row in words_in) based on the value of the selector bit (sel).
 */
 module mux2_1_7bit (
 	input logic [1:0][6:0] words_in,
