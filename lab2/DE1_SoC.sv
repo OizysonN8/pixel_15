@@ -26,7 +26,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, GPIO_1, CLOCK
     logic [15:0][15:0]GrnPixels; // 16 x 16 array representing green LEDs
 	 logic RST;                   // reset - toggle this on startup
 	 
-	 assign RST = ~KEY[0];
+	 synch s (.reset(1'b0), .clk(divided_clocks[25]), .in(~KEY[3]), .out(RST)); 
 	 
 	 /* Standard LED Driver instantiation - set once and 'forget it'. 
 	    See LEDDriver.sv for more info. Do not modify unless you know what you are doing! */
@@ -45,7 +45,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, GPIO_1, CLOCK
 	 
 	 // Determine count
 	 clock_divider cd (.clock(CLOCK_50), .divided_clocks(divided_clocks));
-	 fiveBitCounter fbc (.clk(divided_clocks[25]), .reset(KEY[3]), .out(count));
+	 fiveBitCounter fbc (.clk(divided_clocks[25]), .reset(RST), .out(count));
 	 
 	 // Instantiated task 2 and 3 w/ wren conflict prevention
 	 task2 ram1 (.clk(CLOCK_50), .wren((SW[0] & ~SW[9])), .addr(SW[8:4]), .din(SW[3:1]), .dout(ram1_out));
@@ -68,10 +68,6 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, GPIO_1, CLOCK
 	 seg7 hTwo(count[3:0], HEX2_inter);
 	 // word content/dataout
 	 seg7 hZero({1'b0, dout}, HEX0); 
-	 // To do left: use CLOCK_50 to synchronize system and KEY3 as reset signal
-	 
-	 
-	 
 	 
 	 // "no test bench or waveforms are needed for this module"
 	 
