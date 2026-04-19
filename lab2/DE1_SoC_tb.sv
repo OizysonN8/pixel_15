@@ -1,13 +1,17 @@
+// Test bench for top-level module that defines the I/Os for the DE-1 SoC board.
 `timescale 1 ps / 1 ps
 module DE1_SoC_tb ();
 
+  // Outputs
   logic [6:0]  HEX0, HEX1, HEX2, HEX3, HEX4, HEX5;
   logic [9:0]  LEDR;
+  // Inputs
   logic [3:0]  KEY;
   logic [9:0]  SW;
   logic [35:0] GPIO_1;
   logic CLOCK_50;
 
+  // DE1_SoC module instantiation
   DE1_SoC dut(.*);
 
   // Set up the CLOCK_50
@@ -92,35 +96,27 @@ module DE1_SoC_tb ();
 		KEY[3] <= 0;					SW[9] <= 1'b1; 	     @(posedge CLOCK_50);
 		KEY[3] <= 1;								              @(posedge CLOCK_50);
 																		  @(posedge CLOCK_50);
+																		  @(posedge CLOCK_50);
 		for (int i = 0; i < 32; i++) begin
 																		    @(posedge CLOCK_50);
+																			 @(posedge CLOCK_50);
 		end
 		// same thing: write to first, middle, and last address
-											// SW[8:0] <= 5'b000000001;@(posedge CLOCK_50);  // SW[8:4] <= 5'b00000, SW[3:1] <= 3'b000, SW[0] <= 1'b1;
-											// SW[8:0] <= 5'b011111111;@(posedge CLOCK_50);  // SW[8:4] <= 5'b00001, SW[3:1] <= 3'b000, SW[0] <= 1'b1;
-											// SW[8:0] <= 5'b111111111;@(posedge CLOCK_50);  // SW[8:4] <= 5'b11111, SW[3:1] <= 3'b111, SW[0] <= 1'b1;
-											
-		
-		// modules values stay separate from each other  
-		
-
-		// Read back and compare against expected
-		 /*
-		 SW[0] <= 0;
-		 repeat(3) @(posedge CLOCK_50);
-		 count = 0;
-		 for (int i = 0; i < 32; i++) begin
-			  SW[8:4] <= i;
-			  repeat(2) @(posedge CLOCK_50);
-			  if (!written[i]) begin
-					$display("Address %0h was never written to", i);
-			  end else begin
-					count = count + 1;
-			  end
-		 end
-		 */
-
-		 // $display("RAM was able to reach %0d / 32 addresses", count);
+		KEY[3] <= 0;										 	     @(posedge CLOCK_50);
+		KEY[3] <= 1;								              @(posedge CLOCK_50);
+											SW[8:0] <= 9'b000000001;@(posedge CLOCK_50);  // SW[8:4] <= 5'b00000, SW[3:1] <= 3'b000, SW[0] <= 1'b1;
+																			@(posedge CLOCK_50);
+																			@(posedge CLOCK_50);
+											SW[8:0] <= 9'b011111111;@(posedge CLOCK_50);  // SW[8:4] <= 5'b01111, SW[3:1] <= 3'b111, SW[0] <= 1'b1;
+																			@(posedge CLOCK_50);
+																			@(posedge CLOCK_50);
+											SW[8:0] <= 9'b111111111;@(posedge CLOCK_50);  // SW[8:4] <= 5'b11111, SW[3:1] <= 3'b111, SW[0] <= 1'b1;
+											SW[0] <= 1'b0; 			@(posedge CLOCK_50);
+																			@(posedge CLOCK_50);
+		for (int i = 0; i < 29; i++) begin
+																		    @(posedge CLOCK_50);
+																			 @(posedge CLOCK_50);
+		end								
 		 $stop;
   end
 
