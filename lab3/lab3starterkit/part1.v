@@ -24,24 +24,21 @@ module part1 (CLOCK_50, CLOCK2_50, KEY, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XCK,
 
 	reg [23:0] inter_left, inter_right;
 	reg sample_valid;
-	always @(posedge AUD_XCK) begin
+	always @(posedge CLOCK_50) begin
 	  if (reset) begin
 		 sample_valid = 0;
-	  end
+	  end  // reset the circuit
 	  else begin
 		 if (read) begin
 		   inter_left = readdata_left;
 		   inter_right = readdata_right;
 		   sample_valid = 1;  // one clock cycle
-		 end
+		 end  // read
 	    else if (write_ready && sample_valid) begin
-		   // writedata_left = inter_left;
-		   // writedata_right = inter_right;
 		   sample_valid = 0; // one clock cycle
-			// write = 1;
-	    end
-	  end
-	end
+	    end  // write
+	  end  // read and write
+	end  // always
 
 	assign writedata_left = (write_ready && sample_valid)? inter_left : 23'b00000000000000000000000;
 	assign writedata_right = (write_ready && sample_valid)? inter_right : 23'b00000000000000000000000;
