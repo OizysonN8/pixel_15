@@ -20,6 +20,7 @@ add wave -noupdate -expand -group {read address (q only)} /DE1_SoC_tb/dut/HEX2
 add wave -noupdate /DE1_SoC_tb/dut/HEX1
 add wave -noupdate /DE1_SoC_tb/dut/HEX0
 add wave -noupdate /DE1_SoC_tb/dut/count
+add wave -noupdate /DE1_SoC_tb/dut/dout
 TreeUpdate [SetDefaultTree]
 WaveRestoreCursors {{Cursor 1} {0 ps} 0}
 quietly wave cursor active 1
@@ -37,4 +38,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ps
 update
-WaveRestoreZoom {0 ps} {1538 ps}
+WaveRestoreZoom {10827 ps} {12365 ps}

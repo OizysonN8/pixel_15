@@ -39,7 +39,7 @@ module DE1_SoC (
 	 // Determine read address when task3 toggled
 	 clock_divider cd (.clock(CLOCK_50), .divided_clocks(divided_clocks)); // Make a 0.75 hz clock
 	 // Generate a pulse to send to counter every divided clock cycle (every ~1.33 seconds)
-	 pulseGenerator pg (.reset(RST), .clk(CLOCK_50), .in(divided_clocks[25]), .out(counterEnable));
+	 pulseGenerator pg (.reset(RST), .clk(CLOCK_50), .in(divided_clocks[0]), .out(counterEnable));
 	 // Make a synchronized reset signal for below counter
 	 synch s1 (.reset(1'b0), .clk(CLOCK_50), .in(~KEY[3]), .out(RST));
 	 // Increment a count 0 to 31 to use as read address
