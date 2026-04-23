@@ -21,9 +21,22 @@ module part1 (CLOCK_50, CLOCK2_50, KEY, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XCK,
 	/////////////////////////////////
 	// Your code goes here 
 	/////////////////////////////////
+	
+	wire [23:0] read_output;
+	reg [17:0] address_counter;
+	
+	// Instantiate ROM 1 Port
+	ROM1port rom (.address(address_counter), .clock(CLOCK_50), .q(read_output));
 
-	assign writedata_left = readdata_left;
-	assign writedata_right = readdata_right;
+	always @(posedge write_ready) begin
+		if (address_counter > 47998)
+			address_counter <= 18'b0;
+		else
+			address_counter = address_counter + 1'b1;
+	end // always_ff
+	
+	assign writedata_left = read_output;
+	assign writedata_right = read_output;
 	assign read = (read_ready && write_ready);
 	assign write = (read_ready && write_ready);
 
