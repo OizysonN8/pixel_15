@@ -22,28 +22,10 @@ module part1 (CLOCK_50, CLOCK2_50, KEY, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XCK,
 	// Your code goes here 
 	/////////////////////////////////
 
-	reg [23:0] inter_left, inter_right;
-	reg sample_valid;
-	always @(posedge CLOCK_50) begin
-	  if (reset) begin
-		 sample_valid = 0;
-	  end  // reset the circuit
-	  else begin
-		 if (read) begin
-		   inter_left = readdata_left;
-		   inter_right = readdata_right;
-		   sample_valid = 1;  // one clock cycle
-		 end  // read
-	    else if (write_ready && sample_valid) begin
-		   sample_valid = 0; // one clock cycle
-	    end  // write
-	  end  // read and write
-	end  // always
-
-	assign writedata_left = (write_ready && sample_valid)? inter_left : 23'b00000000000000000000000;
-	assign writedata_right = (write_ready && sample_valid)? inter_right : 23'b00000000000000000000000;
-	assign read = (read_ready && !sample_valid)? 1'b1 : 1'b0;
-	assign write = (write_ready && sample_valid)? 1'b1 : 1'b0;
+	assign writedata_left = readdata_left;
+	assign writedata_right = readdata_right;
+	assign read = (read_ready && write_ready);
+	assign write = (read_ready && write_ready);
 
 /////////////////////////////////////////////////////////////////////////////////
 // Audio CODEC interface. 
