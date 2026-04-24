@@ -1,8 +1,9 @@
-module part1 (CLOCK_50, CLOCK2_50, KEY, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XCK, 
+module part2 (CLOCK_50, CLOCK2_50, KEY, SW, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XCK, 
 		        AUD_DACLRCK, AUD_ADCLRCK, AUD_BCLK, AUD_ADCDAT, AUD_DACDAT);
 
 	input CLOCK_50, CLOCK2_50;
 	input [0:0] KEY;
+	input [9:0] SW;
 	// I2C Audio/Video config interface
 	output FPGA_I2C_SCLK;
 	inout FPGA_I2C_SDAT;
@@ -35,8 +36,8 @@ module part1 (CLOCK_50, CLOCK2_50, KEY, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XCK,
 			address_counter = address_counter + 1'b1;
 	end // always_ff
 	
-	assign writedata_left = read_output;
-	assign writedata_right = read_output;
+	assign writedata_left = SW[9]? read_output : readdata_left;
+	assign writedata_right = SW[9]? read_output : readdata_right;
 	assign read = (read_ready && write_ready);
 	assign write = (read_ready && write_ready);
 
