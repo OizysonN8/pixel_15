@@ -1,4 +1,4 @@
-/*
+
 module part3 (CLOCK_50, CLOCK2_50, KEY, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XCK, 
 		        AUD_DACLRCK, AUD_ADCLRCK, AUD_BCLK, AUD_ADCDAT, AUD_DACDAT);
 
@@ -23,8 +23,8 @@ module part3 (CLOCK_50, CLOCK2_50, KEY, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XCK,
 	// Your code goes here 
 	/////////////////////////////////
 	
-	assign writedata_left = ;
-	assign writedata_right = ;
+	//assign writedata_left = ;
+	//assign writedata_right = ;
 	assign read = (read_ready && write_ready);
 	assign write = (read_ready && write_ready);
 
@@ -83,5 +83,4 @@ module part3 (CLOCK_50, CLOCK2_50, KEY, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XCK,
 	);
 
 endmodule
-/*
 

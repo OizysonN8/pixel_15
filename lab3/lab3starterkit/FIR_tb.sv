@@ -3,6 +3,7 @@
  */
 module FIR_tb ();
 
+	// NEED TO UPDATE SIGNALS TO REFLECT FIR
 	parameter WIDTH = 24;
 	parameter SIZE = 8;
 	parameter NUM_DIN = 16;
