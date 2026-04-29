@@ -26,7 +26,7 @@
 # Project-Wide Assignments
 # ========================
 set_global_assignment -name FAMILY "Cyclone V"
-set_global_assignment -name TOP_LEVEL_ENTITY part2
+set_global_assignment -name TOP_LEVEL_ENTITY FIR
 set_global_assignment -name DEVICE 5CSEMA5F31C6
 set_global_assignment -name DEVICE_FILTER_PACKAGE FBGA
 set_global_assignment -name CYCLONEII_RESERVE_NCEO_AFTER_CONFIGURATION "USE AS REGULAR IO"
@@ -420,6 +420,19 @@ set_global_assignment -name VERILOG_FILE clock_generator.v
 set_global_assignment -name QIP_FILE ROM1port.qip
 set_global_assignment -name VERILOG_FILE part2.v
 set_global_assignment -name VERILOG_FILE ROM1port.v
+set_global_assignment -name VERILOG_FILE part3.v
+set_global_assignment -name QIP_FILE catalog_divider.qip
+set_global_assignment -name VERILOG_FILE catalog_divider.v
+set_global_assignment -name SYSTEMVERILOG_FILE fifo.sv
+set_global_assignment -name SYSTEMVERILOG_FILE fifo_ctrl.sv
+set_global_assignment -name SYSTEMVERILOG_FILE fifo_tb.sv
+set_global_assignment -name SYSTEMVERILOG_FILE FIR.sv
+set_global_assignment -name SYSTEMVERILOG_FILE oneBitAdd.sv
+set_global_assignment -name SYSTEMVERILOG_FILE oneBitAdd_tb.sv
+set_global_assignment -name SYSTEMVERILOG_FILE reg_file.sv
+set_global_assignment -name SYSTEMVERILOG_FILE twentyfourAdder.sv
+set_global_assignment -name SYSTEMVERILOG_FILE read_write.sv
+set_global_assignment -name SYSTEMVERILOG_FILE read_write_tb.sv
 set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
 set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
@@ -808,6 +821,4 @@ set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HPS_USB_DATA[7]
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HPS_USB_DIR
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HPS_USB_NXT
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HPS_USB_STP
-set_global_assignment -name VERILOG_FILE part3.v
-set_global_assignment -name SYSTEMVERILOG_FILE test_tb.sv
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

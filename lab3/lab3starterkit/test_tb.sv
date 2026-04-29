@@ -1,13 +1,14 @@
-/* Test bench for ???
+/* Test bench for FIR module
  *
  */
 module test_tb ();
 
-	parameter NUM_DIN = 20;
-	logic [23:0] din, dout;
-	logic clk;
 	
-	// FIR dut (.*);
+	logic clk, reset;
+	logic [23:0] in, N, dout;
+	parameter NUM_DIN = 20;
+	
+	FIR dut (.*);
 	
 	// Set up the clock
 	parameter CLOCK_PERIOD=100;

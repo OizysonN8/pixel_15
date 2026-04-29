@@ -5,7 +5,7 @@
  * Outputs: 1-bit empty and full indicate the status of the buffer
  * and r_data holds the value of the head of the buffer (unless empty).
  */
-module fifo #(parameter DATA_WIDTH=8, ADDR_WIDTH=4)
+module fifo #(parameter DATA_WIDTH=24, ADDR_WIDTH=4)
             (clk, reset, rd, wr, empty, full, w_data, r_data);
 
   input  logic clk, reset, rd, wr;

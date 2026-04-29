@@ -1,9 +1,9 @@
-/*
-module part3 (CLOCK_50, CLOCK2_50, KEY, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XCK, 
+module part3 (CLOCK_50, CLOCK2_50, KEY, SW, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XCK, 
 		        AUD_DACLRCK, AUD_ADCLRCK, AUD_BCLK, AUD_ADCDAT, AUD_DACDAT);
 
 	input CLOCK_50, CLOCK2_50;
 	input [0:0] KEY;
+	input [9:0] SW;
 	// I2C Audio/Video config interface
 	output FPGA_I2C_SCLK;
 	inout FPGA_I2C_SDAT;
@@ -23,8 +23,33 @@ module part3 (CLOCK_50, CLOCK2_50, KEY, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XCK,
 	// Your code goes here 
 	/////////////////////////////////
 	
-	assign writedata_left = ;
-	assign writedata_right = ;
+	wire [23:0] read_output;
+	reg [17:0] address_counter;
+	
+	// Instantiate ROM 1 Port
+	ROM1port rom (.address(address_counter), .clock(CLOCK_50), .q(read_output));
+
+	always @(posedge write_ready) begin
+		if (address_counter > 47998)
+			address_counter <= 18'b0;
+		else
+			address_counter = address_counter + 1'b1;
+	end // always_ff
+	
+	wire unfiltereddata_left;
+	wire unfiltereddata_right;
+	wire filtereddata_left;
+	wire filtereddata_right;
+	
+	assign unfiltereddata_left = SW[9]? read_output : readdata_left;
+	assign unfiltereddata_right = SW[9]? read_output : readdata_right;
+	
+	// clk, reset, in, N, out
+	FIR #(24) filter_left (CLOCK_50, SW[0], unfiltereddata_left, 8, filtereddata_left);
+	FIR #(24) filter_right (CLOCK_50, SW[0], unfiltereddata_right, 8, filtereddata_right);
+	
+	assign writedata_left = SW[8]? filtereddata_left : unfiltereddata_left;
+	assign writedata_right = SW[8]? filtereddata_right : unfiltereddata_right;
 	assign read = (read_ready && write_ready);
 	assign write = (read_ready && write_ready);
 
@@ -83,5 +108,4 @@ module part3 (CLOCK_50, CLOCK2_50, KEY, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XCK,
 	);
 
 endmodule
-/*
 
