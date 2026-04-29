@@ -8,6 +8,8 @@ vlog "./read_write.sv"
 vlog "./read_write_tb.sv"
 vlog "./twentyfourAdder.sv"
 vlog "./twentyfourAdder_tb.sv"
+vlog "./oneBitAdd.sv"
+vlog "./oneBitAdd_tb.sv"
 
 # Call vsim to invoke simulator
 #     Make sure the last item on the line is the name of the

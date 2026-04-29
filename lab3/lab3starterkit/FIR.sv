@@ -10,9 +10,11 @@ module FIR #(WIDTH = 24, n_bits = 4) (clk, reset, in, out);
   logic full, rd, wr;
   logic dummy_two, dummy_three, dummy_four;
   
+  // decider
+  read_write decider(clk, reset, full, rd, wr);
+  
   // divider
   assign data_in = {{n_bits{in[WIDTH-1]}}, in[WIDTH-1:n_bits]};  // divide by 2^(n-bits)
-  read_write decider(clk, reset, full, rd, wr);
   
   // fifo #(parameter DATA_WIDTH=8, ADDR_WIDTH=4) (clk, reset, rd, wr, empty, full, w_data, r_data);
   fifo #(WIDTH, n_bits) buffer(clk, reset, rd, wr, dummy_two, full, data_in, data_out);

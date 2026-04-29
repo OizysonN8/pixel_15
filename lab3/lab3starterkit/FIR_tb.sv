@@ -5,7 +5,7 @@ module FIR_tb ();
 
 	// NEED TO UPDATE SIGNALS TO REFLECT FIR
 	parameter WIDTH = 24;
-	parameter N = 3;
+	parameter N = 1;
 	parameter NUM_TRIALS = 4; // Number of times sample sequence is fed
 	logic [23:0] in, out;
 	logic reset, clk;
