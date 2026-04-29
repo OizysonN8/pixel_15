@@ -5,7 +5,7 @@ vlib work
 #     All Verilog files that are part of this design should have
 #     their own "vlog" line below.
 vlog "./twentyfourAdder.sv"
-vlog "./ROM1port.sv"
+vlog "./ROM1port.v"
 vlog "./reg_file.sv"
 vlog "./read_write.sv"
 vlog "./part3.v"
@@ -13,6 +13,9 @@ vlog "./FIR_tb.sv"
 vlog "./FIR.sv"
 vlog "./fifo.sv"
 vlog "./fifo_ctrl.sv"
+vlog "./fifo_ctrl.sv"
+vlog "./oneBitAdd.sv"
+
 
 # Call vsim to invoke simulator
 #     Make sure the last item on the line is the name of the
