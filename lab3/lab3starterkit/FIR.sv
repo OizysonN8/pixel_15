@@ -8,15 +8,10 @@ module FIR #(WIDTH = 24, n_bits = 4) (clk, reset, in, out);
   
   logic [WIDTH - 1:0] data_in, data_out, inter_one, inter_two;
   logic full, rd, wr;
-  logic dummy, dummy_two, dummy_three, dummy_four;
+  logic dummy_two, dummy_three, dummy_four;
   
-  // module catalog_divider (denom, numer, quotient, remain);
-  // input	[23:0]  denom;
-  // input	[23:0]  numer;
-  // output	[23:0]  quotient;
-  // output	[23:0]  remain;
-  
-  assign data_in = {{n_bits{in[WIDTH-1]}}, in[WIDTH-1:n_bits]};
+  // divider
+  assign data_in = {{n_bits{in[WIDTH-1]}}, in[WIDTH-1:n_bits]};  // divide by 2^(n-bits)
   read_write decider(clk, reset, full, rd, wr);
   
   // fifo #(parameter DATA_WIDTH=8, ADDR_WIDTH=4) (clk, reset, rd, wr, empty, full, w_data, r_data);
@@ -26,6 +21,7 @@ module FIR #(WIDTH = 24, n_bits = 4) (clk, reset, in, out);
   twentyfourAdder interOne(data_in, ~data_out + 1'b1, inter_one, dummy_three);
   twentyfourAdder interTwo(inter_one, inter_two, out, dummy_four);
   
+  // accumulator
   always_ff @(posedge clk) begin
     if (reset) begin
 	   inter_two = '0;
