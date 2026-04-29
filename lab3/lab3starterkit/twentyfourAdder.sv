@@ -17,7 +17,7 @@ module twentyfourAdder (
 	oneBitAdd ba(a[7], b[7], c[7], out[7], c[8]);
 	oneBitAdd jiu(a[8], b[8], c[8], out[8], c[9]);
 	oneBitAdd shi(a[9], b[9], c[9], out[9], c[10]);
-        oneBitAdd shiyi(a[10], b[10], c[10], out[10], c[11]);
+   oneBitAdd shiyi(a[10], b[10], c[10], out[10], c[11]);
 	oneBitAdd shier(a[11], b[11], c[11], out[11], c[12]);
 	oneBitAdd shisan(a[12], b[12], c[12], out[12], c[13]);
 	oneBitAdd shisi(a[13], b[13], c[13], out[13], c[14]);
