@@ -421,11 +421,8 @@ set_global_assignment -name QIP_FILE ROM1port.qip
 set_global_assignment -name VERILOG_FILE part2.v
 set_global_assignment -name VERILOG_FILE ROM1port.v
 set_global_assignment -name VERILOG_FILE part3.v
-set_global_assignment -name QIP_FILE catalog_divider.qip
-set_global_assignment -name VERILOG_FILE catalog_divider.v
 set_global_assignment -name SYSTEMVERILOG_FILE fifo.sv
 set_global_assignment -name SYSTEMVERILOG_FILE fifo_ctrl.sv
-set_global_assignment -name SYSTEMVERILOG_FILE fifo_tb.sv
 set_global_assignment -name SYSTEMVERILOG_FILE FIR.sv
 set_global_assignment -name SYSTEMVERILOG_FILE oneBitAdd.sv
 set_global_assignment -name SYSTEMVERILOG_FILE oneBitAdd_tb.sv

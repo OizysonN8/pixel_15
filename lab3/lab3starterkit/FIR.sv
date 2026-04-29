@@ -1,5 +1,5 @@
 // Finite Impulse Response Filter
-module FIR #(WIDTH = 24, N = 1234) (clk, reset, in, out);
+module FIR #(WIDTH = 24, n_bits = 4) (clk, reset, in, out);
   
   // 16777216 N cannot be bigger than this otherwise our quotient will be zero
   input logic clk, reset;
@@ -15,11 +15,12 @@ module FIR #(WIDTH = 24, N = 1234) (clk, reset, in, out);
   // input	[23:0]  numer;
   // output	[23:0]  quotient;
   // output	[23:0]  remain;
-  catalog_divider div(in, N, data_in, dummy);  // can input N as bus
+  
+  assign data_in = {{n_bits{in[WIDTH-1]}}, in[WIDTH-1:n_bits]};
   read_write decider(clk, reset, full, rd, wr);
   
   // fifo #(parameter DATA_WIDTH=8, ADDR_WIDTH=4) (clk, reset, rd, wr, empty, full, w_data, r_data);
-  fifo #(WIDTH, $clog2(N)) buffer(clk, reset, rd, wr, dummy_two, full, data_in, data_out);
+  fifo #(WIDTH, n_bits) buffer(clk, reset, rd, wr, dummy_two, full, data_in, data_out);
   
   // module twentyfourAdder (input logic [23:0] a, b, output logic [23:0] out, output logic cy);
   twentyfourAdder interOne(data_in, ~data_out + 1'b1, inter_one, dummy_three);
