@@ -36,17 +36,14 @@ module part3 (CLOCK_50, CLOCK2_50, KEY, SW, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XC
 			address_counter = address_counter + 1'b1;
 	end // always_ff
 	
-	wire unfiltereddata_left;
-	wire unfiltereddata_right;
-	wire filtereddata_left;
-	wire filtereddata_right;
+	wire [23:0] unfiltereddata_left, unfiltereddata_right, filtereddata_left, filtereddata_right;
 	
 	assign unfiltereddata_left = SW[9]? read_output : readdata_left;
 	assign unfiltereddata_right = SW[9]? read_output : readdata_right;
 	
 	// clk, reset, in, N, out
-	FIR #(24) filter_left (CLOCK_50, SW[0], unfiltereddata_left, 8, filtereddata_left);
-	FIR #(24) filter_right (CLOCK_50, SW[0], unfiltereddata_right, 8, filtereddata_right);
+	FIR #(24, 4) filter_left (CLOCK_50, SW[0], unfiltereddata_left, filtereddata_left);
+	FIR #(24, 4) filter_right (CLOCK_50, SW[0], unfiltereddata_right, filtereddata_right);
 	
 	assign writedata_left = SW[8]? filtereddata_left : unfiltereddata_left;
 	assign writedata_right = SW[8]? filtereddata_right : unfiltereddata_right;
