@@ -1,23 +1,21 @@
 // Finite Impulse Response Filter
-module FIR #(WIDTH = 24) (clk, reset, in, N, out);
-
+module FIR #(WIDTH = 24, N = 1234) (clk, reset, in, out);
+  
+  // 16777216 N cannot be bigger than this otherwise our quotient will be zero
   input logic clk, reset;
   input logic [WIDTH - 1:0] in;
-  input logic [WIDTH - 1:0] N;
   output logic [WIDTH - 1:0] out;
   
   logic [WIDTH - 1:0] data_in, data_out, inter_one, inter_two;
-  
-  logic dummy, dummy_two, dummy_three, dummy_four;
-  
   logic full, rd, wr;
+  logic dummy, dummy_two, dummy_three, dummy_four;
   
   // module catalog_divider (denom, numer, quotient, remain);
   // input	[23:0]  denom;
   // input	[23:0]  numer;
   // output	[23:0]  quotient;
   // output	[23:0]  remain;
-  catalog_divider div(in, N, data_in, dummy);
+  catalog_divider div(in, N, data_in, dummy);  // can input N as bus
   read_write decider(clk, reset, full, rd, wr);
   
   // fifo #(parameter DATA_WIDTH=8, ADDR_WIDTH=4) (clk, reset, rd, wr, empty, full, w_data, r_data);

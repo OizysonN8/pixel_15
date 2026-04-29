@@ -5,7 +5,7 @@ module twentyfourAdder (
 	output logic cy
 	);
 	
-	logic [23:0] c;
+	logic [24:0] c;
 	assign c[0] = 1'b0;
 	oneBitAdd yi(a[0], b[0], c[0], out[0], c[1]);
 	oneBitAdd er(a[1], b[1], c[1], out[1], c[2]);
