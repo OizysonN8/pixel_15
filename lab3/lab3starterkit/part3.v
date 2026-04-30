@@ -23,7 +23,7 @@ module part3 (CLOCK_50, CLOCK2_50, KEY, SW, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XC
 	// Your code goes here 
 	/////////////////////////////////
 	
-	wire [23:0] read_output;
+	wire [23:0] read_output, unfiltereddata_left, unfiltereddata_right, filtereddata_left, filtereddata_right;
 	reg [17:0] address_counter;
 	
 	// Instantiate ROM 1 Port
@@ -36,15 +36,17 @@ module part3 (CLOCK_50, CLOCK2_50, KEY, SW, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XC
 			address_counter = address_counter + 1'b1;
 	end // always_ff
 	
-	wire [23:0] unfiltereddata_left, unfiltereddata_right, filtereddata_left, filtereddata_right;
-	
+	// chooser between tone or piano music
 	assign unfiltereddata_left = SW[9]? read_output : readdata_left;
 	assign unfiltereddata_right = SW[9]? read_output : readdata_right;
 	
-	// clk, reset, in, N, out
+	// filter
+	// clk, reset, in, out
+	// SW[0] = reset
 	FIR #(24, 4) filter_left (CLOCK_50, SW[0], unfiltereddata_left, filtereddata_left);
 	FIR #(24, 4) filter_right (CLOCK_50, SW[0], unfiltereddata_right, filtereddata_right);
 	
+	// audio sender filtered/unfiltered
 	assign writedata_left = SW[8]? filtereddata_left : unfiltereddata_left;
 	assign writedata_right = SW[8]? filtereddata_right : unfiltereddata_right;
 	assign read = (read_ready && write_ready);

@@ -1,5 +1,6 @@
 onerror {resume}
 quietly WaveActivateNextPane {} 0
+add wave -noupdate /FIR_tb/dut/clk
 add wave -noupdate /FIR_tb/WIDTH
 add wave -noupdate /FIR_tb/N
 add wave -noupdate /FIR_tb/NUM_TRIALS
@@ -15,7 +16,7 @@ add wave -noupdate /FIR_tb/dut/full
 add wave -noupdate /FIR_tb/dut/rd
 add wave -noupdate /FIR_tb/dut/wr
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {8 ps} 0}
+WaveRestoreCursors {{Cursor 1} {54 ps} 0}
 quietly wave cursor active 1
 configure wave -namecolwidth 150
 configure wave -valuecolwidth 204
