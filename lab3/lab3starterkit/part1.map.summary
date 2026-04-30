@@ -1,10 +1,10 @@
-Analysis & Synthesis Status : Successful - Thu Apr 30 15:18:53 2026
+Analysis & Synthesis Status : Successful - Thu Apr 30 16:23:15 2026
 Quartus Prime Version : 17.0.0 Build 595 04/25/2017 SJ Lite Edition
 Revision Name : part1
 Top-level Entity Name : FIR
 Family : Cyclone V
 Logic utilization (in ALMs) : N/A
-Total registers : 69
+Total registers : 68
 Total pins : 50
 Total virtual pins : 0
 Total block memory bits : 384

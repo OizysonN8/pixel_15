@@ -4,25 +4,16 @@ module read_write (clk, reset, full, rd, wr);
   input logic clk, reset, full;
   output logic rd, wr;
 	
-  enum logic [1:0] {WRITE = 2'b01, READ = 2'b10} ps, ns;
+  enum logic{WRITE = 1'b0, READ = 1'b1} ps, ns;
 	
-  always_comb
-  case(ps)
-    WRITE: case (full)
-      1'b1: ns = READ;
-      1'b0: ns = WRITE;
-      default ns = ps;
-	 endcase
-	 READ: case (full)
-	   1'b1: ns = READ;
-		1'b0: ns = WRITE;
-		default ns = ps;
-	 endcase
-  endcase
+  // next state logic
+  assign ns = full ? READ : WRITE;
   
-  assign rd = ps[1];
-  assign wr = ps[0];
+  // output logic
+  assign rd = ps;
+  assign wr = ~ps;
   
+  // Sequential logic
   always_ff @(posedge clk)
 	if (reset)
 		ps <= WRITE;

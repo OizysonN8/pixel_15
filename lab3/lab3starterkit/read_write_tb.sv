@@ -18,6 +18,7 @@ module read_write_tb ();
 								  @(posedge clk);
 					 full = 0; @(posedge clk);
 								  @(posedge clk);
+								  @(posedge clk); 
 	  $stop;
 	end
 	
