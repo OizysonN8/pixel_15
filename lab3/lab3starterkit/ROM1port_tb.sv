@@ -1,0 +1,26 @@
+`timescale 1 ps / 1 ps
+module ROM1port_tb ();
+
+  logic	[15:0]  address;
+  logic	  clock;
+  logic	[23:0]  q;
+  
+  ROM1port dut (.*);
+  
+  // Set up the clock
+	parameter CLOCK_PERIOD=100;
+	initial begin
+		clock <= 0;
+		forever #(CLOCK_PERIOD/2) clock <= ~clock;
+	end
+	
+	initial begin
+		for (int i = 0; i < 48000; i++) begin
+			address = i; @(posedge clock);
+		end
+		$stop;
+	end
+	
+endmodule
+  
+  

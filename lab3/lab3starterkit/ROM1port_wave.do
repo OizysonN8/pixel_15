@@ -1,15 +1,11 @@
 onerror {resume}
 quietly WaveActivateNextPane {} 0
-add wave -noupdate /read_write_tb/clk
-add wave -noupdate /read_write_tb/reset
-add wave -noupdate /read_write_tb/full
-add wave -noupdate /read_write_tb/rd
-add wave -noupdate /read_write_tb/wr
-add wave -noupdate /read_write_tb/dut/ps
-add wave -noupdate /read_write_tb/dut/ns
+add wave -noupdate /ROM1port_tb/dut/clock
+add wave -noupdate /ROM1port_tb/dut/address
+add wave -noupdate /ROM1port_tb/dut/q
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {182 ps} 0}
-quietly wave cursor active 1
+WaveRestoreCursors {{Cursor 1} {0 ps} 0}
+quietly wave cursor active 0
 configure wave -namecolwidth 150
 configure wave -valuecolwidth 100
 configure wave -justifyvalue left
