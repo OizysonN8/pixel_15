@@ -1,4 +1,4 @@
-// Test bench for Quarus IP Rom1Port
+// Test bench for Quartus IP ROM1port
 `timescale 1 ps / 1 ps
 module ROM1port_tb ();
 
@@ -26,6 +26,6 @@ module ROM1port_tb ();
 		$stop;
 	end
 	
-endmodule
+endmodule  // ROM1port_tb
   
   

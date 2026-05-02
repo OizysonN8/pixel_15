@@ -1,8 +1,8 @@
 onerror {resume}
 quietly WaveActivateNextPane {} 0
-add wave -noupdate /ROM1port_tb/dut/clock
-add wave -noupdate /ROM1port_tb/dut/address
-add wave -noupdate /ROM1port_tb/dut/q
+add wave -noupdate -radix binary /ROM1port_tb/dut/clock
+add wave -noupdate -radix unsigned /ROM1port_tb/dut/address
+add wave -noupdate -radix unsigned /ROM1port_tb/dut/q
 TreeUpdate [SetDefaultTree]
 WaveRestoreCursors {{Cursor 1} {0 ps} 0}
 quietly wave cursor active 0
@@ -20,4 +20,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ps
 update
-WaveRestoreZoom {0 ps} {1 ns}
+WaveRestoreZoom {4799200 ps} {4800200 ps}
