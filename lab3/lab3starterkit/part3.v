@@ -1,3 +1,8 @@
+// Routes the external audio or the ROM tone into the audio codec, depending on end-user's choice with SW[9]. HIGH = tone and LOW = external input
+// Routes the filtered or unfiltered audio into the audio codec, depending on the end-user's choice with SW[8]. HIGH = filtered and LOW = unfiltered
+// Inputs: Two 50 megahertz clocks (CLOCK_50 and CLOCK2_50), DE1_SoC Keys (KEY), DE1_SoC Switches (SW), and the audio clocks (AUD_DACLRCK, AUD_ADCLRCK, AUD_BCLK, and AUD_ADCDAT) 
+// Outputs: FPGA I2C clock and audio clocks (FPGA_I2C_SCLK, AUD_XCK, AUD_DACDAT)
+// Bidirectional signals: FPGA I2C Sdat dignal FPGA_I2C_SDAT
 module part3 (CLOCK_50, CLOCK2_50, KEY, SW, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XCK, 
 		        AUD_DACLRCK, AUD_ADCLRCK, AUD_BCLK, AUD_ADCDAT, AUD_DACDAT);
 
@@ -108,5 +113,5 @@ module part3 (CLOCK_50, CLOCK2_50, KEY, SW, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XC
 		AUD_DACDAT
 	);
 
-endmodule
+endmodule  // part3
 

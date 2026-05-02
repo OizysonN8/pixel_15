@@ -1,3 +1,7 @@
+// Routes the external audio into the audio codec
+// Inputs: Two 50 megahertz clocks (CLOCK_50 and CLOCK2_50), DE1_SoC Keys (KEY), and the audio clocks (AUD_DACLRCK, AUD_ADCLRCK, AUD_BCLK, and AUD_ADCDAT) 
+// Outputs: FPGA I2C clock and audio clocks (FPGA_I2C_SCLK, AUD_XCK, AUD_DACDAT)
+// Bidirectional signals: FPGA I2C Sdat dignal FPGA_I2C_SDAT
 module part1 (CLOCK_50, CLOCK2_50, KEY, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XCK, 
 		        AUD_DACLRCK, AUD_ADCLRCK, AUD_BCLK, AUD_ADCDAT, AUD_DACDAT);
 
@@ -22,7 +26,7 @@ module part1 (CLOCK_50, CLOCK2_50, KEY, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XCK,
 	// Your code goes here 
 	/////////////////////////////////
 	
-	// Pass data to Audio CODEC when ready
+	// Pass external audio data to audio CODEC when ready
 	assign writedata_left = readdata_left;
 	assign writedata_right = readdata_right;
 	// Determine read and write readiness
@@ -83,6 +87,6 @@ module part1 (CLOCK_50, CLOCK2_50, KEY, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XCK,
 		AUD_DACDAT
 	);
 
-endmodule
+endmodule  // part1
 
 
