@@ -26,9 +26,10 @@ module part2 (CLOCK_50, CLOCK2_50, KEY, SW, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XC
 	wire [23:0] read_output;
 	reg [17:0] address_counter;
 	
-	// Instantiate ROM 1 Port
+	// Instantiate ROM 1 Port holding annoying.mif
 	ROM1port rom (.address(address_counter), .clock(CLOCK_50), .q(read_output));
 
+	// Cycle through all addresses of rom
 	always @(posedge write_ready) begin
 		if (address_counter > 47998)
 			address_counter <= 18'b0;
@@ -36,8 +37,11 @@ module part2 (CLOCK_50, CLOCK2_50, KEY, SW, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XC
 			address_counter = address_counter + 1'b1;
 	end // always_ff
 	
+	// Switch between rom and input from piano noises
 	assign writedata_left = SW[9]? read_output : readdata_left;
 	assign writedata_right = SW[9]? read_output : readdata_right;
+	
+	// Determine when to read/write
 	assign read = (read_ready && write_ready);
 	assign write = (read_ready && write_ready);
 

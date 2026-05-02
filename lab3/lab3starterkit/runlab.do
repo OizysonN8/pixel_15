@@ -9,7 +9,6 @@ vlog "./part3.v"
 vlog "./FIR_tb.sv"
 vlog "./FIR.sv"
 
-
 # Call vsim to invoke simulator
 #     Make sure the last item on the line is the name of the
 #     testbench module you want to execute.

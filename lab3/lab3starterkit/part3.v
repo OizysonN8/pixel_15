@@ -29,6 +29,7 @@ module part3 (CLOCK_50, CLOCK2_50, KEY, SW, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XC
 	// Instantiate ROM 1 Port
 	ROM1port rom (.address(address_counter), .clock(CLOCK_50), .q(read_output));
 
+	// Cycle through addresses of rom when writing
 	always @(posedge write_ready) begin
 		if (address_counter > 47998)
 			address_counter <= 18'b0;
