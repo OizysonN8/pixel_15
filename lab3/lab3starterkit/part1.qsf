@@ -417,9 +417,7 @@ set_global_assignment -name VERILOG_FILE Altera_UP_SYNC_FIFO.v
 set_global_assignment -name VERILOG_FILE audio_and_video_config.v
 set_global_assignment -name VERILOG_FILE audio_codec.v
 set_global_assignment -name VERILOG_FILE clock_generator.v
-set_global_assignment -name QIP_FILE ROM1port.qip
 set_global_assignment -name VERILOG_FILE part2.v
-set_global_assignment -name VERILOG_FILE ROM1port.v
 set_global_assignment -name VERILOG_FILE part3.v
 set_global_assignment -name SYSTEMVERILOG_FILE FIR.sv
 set_global_assignment -name SYSTEMVERILOG_FILE FIR_tb.sv
@@ -812,4 +810,6 @@ set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HPS_USB_DIR
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HPS_USB_NXT
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HPS_USB_STP
 set_global_assignment -name SYSTEMVERILOG_FILE ROM1port_tb.sv
+set_global_assignment -name MIF_FILE annoying.mif
+set_global_assignment -name QIP_FILE ROM1port.qip
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

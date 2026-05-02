@@ -18,6 +18,8 @@ module ROM1port_tb ();
 		for (int i = 0; i < 48000; i++) begin
 			address = i; @(posedge clock);
 		end
+					     @(posedge clock);
+						  @(posedge clock);
 		$stop;
 	end
 	
