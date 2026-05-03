@@ -1,15 +1,15 @@
 /* This module acts as the controller for the Bit Counter ASMD
  * Externally it takes clock (clk), reset, and start (s) external inpts and
- * outputs signal Done. Coordinating with its accompaying module bit_counter_datapath
+ * outputs signal done. Coordinating with its accompaying module bit_counter_datapath
  * it exchanges input A_is_0 and outputs result_e0, load_A, and shr
  */
 
-module bit_counter_ctrl (clk, reset, A_is_0, s, result_e0, load_A, shift_A, Done);
+module bit_counter_ctrl (clk, reset, A_is_0, s, result_e0, load_A, shift_A, done);
 
 	// port definitions
 	input logic clk, reset, A_is_0, s;
 	// 		 clock, reset, A is logically 0, start
-	output logic result_e0, load_A, shr, Done;
+	output logic result_e0, load_A, shift_A, done;
 	//   reset result as 0, load A, logical shift right, done
 
 	// define state names and variables
@@ -33,9 +33,8 @@ module bit_counter_ctrl (clk, reset, A_is_0, s, result_e0, load_A, shift_A, Done
 	
 	// output assignments
 	assign result_e0 = (ps == S_1);
-	assign result_inc = 0;
 	assign load_A = (ps == S_1) & (~s);
-	assign shr = (ps == S_2);
-	assign Done = (ps == S_3);
+	assign shift_A = (ps == S_2);
+	assign done = (ps == S_3);
 
 endmodule // bit_counter_ctrl
