@@ -4,7 +4,7 @@
  * it exchanges input A_is_0 and outputs result_e0, load_A, and shr
  */
 
-module bit_counter_ctrl (clk, reset, A_is_0, s, result_e0, load_A, shr, Done);
+module bit_counter_ctrl (clk, reset, A_is_0, s, result_e0, load_A, shift_A, Done);
 
 	// port definitions
 	input logic clk, reset, A_is_0, s;
@@ -27,7 +27,7 @@ module bit_counter_ctrl (clk, reset, A_is_0, s, result_e0, load_A, shr, Done);
 	always_comb
 		case (ps)
 		S_1: ns = s ? S_2 : S_1;
-		S_2: ns = (A_is_0) S_3 : S_2;
+		S_2: ns = (A_is_0) ? S_3 : S_2;
 		S_3: ns = s ? S_3 : S_1;
 	endcase // always_comb
 	
