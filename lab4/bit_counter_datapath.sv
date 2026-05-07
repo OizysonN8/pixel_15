@@ -15,7 +15,7 @@ module bit_counter_datapath #(WIDTH = 4) (clk, A, A_is_0, s, result_e0, shift_A,
 	logic a_0;
 	
 	assign A_is_0 = inter_A == '0;
-	assign a_0 = ~inter_A[0];
+	assign a_0 = inter_A[0];
 	
 	// datapath logic
 	always_ff @(posedge clk) begin
