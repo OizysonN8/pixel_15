@@ -22,8 +22,10 @@ module part1 (CLOCK_50, CLOCK2_50, KEY, FPGA_I2C_SCLK, FPGA_I2C_SDAT, AUD_XCK,
 	// Your code goes here 
 	/////////////////////////////////
 	
+	// Pass data to Audio CODEC when ready
 	assign writedata_left = readdata_left;
 	assign writedata_right = readdata_right;
+	// Determine read and write readiness
 	assign read = (read_ready && write_ready);
 	assign write = (read_ready && write_ready);
 

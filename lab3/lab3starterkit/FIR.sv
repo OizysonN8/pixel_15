@@ -1,41 +1,52 @@
 // Finite Impulse Response Filter
-module FIR #(WIDTH = 24, n_bits = 4) (clk, reset, in, out);
-  
-  // 16777216 N cannot be bigger than this otherwise our quotient will be zero
+// Filters out noise in the provided sound signals.
+// Inputs: clock signal (clk), reset signal (reset), raw sound input signal (24 bit and named in)
+// Outputs: filtered sound output signal (24 bit and named out)
+module FIR #(WIDTH = 24, N_BITS = 4) (clk, reset, in, out);
+
+  // signals
   input logic clk, reset;
   input logic [WIDTH - 1:0] in;
   output logic [WIDTH - 1:0] out;
   
-  logic [WIDTH - 1:0] data_in, data_out, inter_one, inter_two, inter_out;
-  logic full, rd, wr;
-  logic empty, dummy_three, dummy_four;
-  
-  // decider
-  read_write decider(clk, reset, full, rd, wr);
+  logic [WIDTH - 1:0] data_in, data_out, inter_one, inter_two;
   
   // divider
-  assign data_in = {{n_bits{in[WIDTH-1]}}, in[WIDTH-1:n_bits]};  // divide by 2^(n-bits)
+  assign data_in = {{N_BITS{in[WIDTH-1]}}, in[WIDTH-1:N_BITS]};  // divide by 2^(n-bits)
   
-  assign data_out = empty? '0 : inter_out;
+  // buffer
+  logic [WIDTH - 1:0] buffer [0:2**N_BITS-1];
+ 
+  // data-exiting-buffer path 
+  assign data_out = buffer[0];
   
-  // fifo #(parameter DATA_WIDTH=8, ADDR_WIDTH=4) (clk, reset, rd, wr, empty, full, w_data, r_data);
-  fifo #(WIDTH, n_bits) buffer(clk, reset, rd, wr, empty, full, data_in, inter_out);
-  
-  // module twentyfourAdder (input logic [23:0] a, b, output logic [23:0] out, output logic cy);
-  twentyfourAdder interOne(data_in, ~data_out + 1'b1, inter_one, dummy_three);
-  twentyfourAdder interTwo(inter_one, inter_two, out, dummy_four);
+  // adding operations
+  assign inter_one = data_in + (~data_out + 1'b1);
+  assign out = inter_one + inter_two;
   
   // accumulator
   always_ff @(posedge clk) begin
     if (reset) begin
-	   inter_two = '0;
-		// out = '0;
-		// data_in = '0;
+	   // clear buffer
+	   for (int i = 0; i < 2**N_BITS; i++) begin
+		  buffer[i] <= '0;
+      end
+		
+	   // clear intermediate signal
+		inter_two <= '0;
+	 end else begin
+		// shift values in buffer
+		for (int i = 0; i < 2**N_BITS-1; i++) begin
+		  buffer[i] <= buffer[i+1];
+      end
+		
+		// add samples to the end
+		buffer[2**N_BITS-1] <= data_in;
+		
+		// accumulator flip flop
+		inter_two <= out;
 	 end
-      // out = inter_out;
-		inter_two = empty? '0 : out;
-		// data_in = {{n_bits{in[WIDTH-1]}}, in[WIDTH-1:n_bits]};  // divide by 2^(n-bits)
-  end
+  end  // always_ff
    
 
 endmodule // FIR
