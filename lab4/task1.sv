@@ -1,7 +1,7 @@
 /* This is a top level module that instantiates both bit_counter_ctrl and 
  * bit_counter_datapath to form a working Bit Counter that can be directly
  * controlled on the DE1-SoC
- * Inputs: KEY[0] is the reset signal, KEY[3] is the start signal, SW[7:0] is the seven bit number to search in
+ * Inputs: KEY[0] is the reset signal, KEY[3] is the start signal, SW[7:0] is the eight bit number to search in
  * Outputs: HEX0 displays the quantity of zeroes in the seven bit number, LEDR[9] indicates we're done searching
  */
 module task1 (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, CLOCK_50);

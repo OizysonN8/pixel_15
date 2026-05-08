@@ -1,4 +1,4 @@
-module task1 (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, CLOCK_50);
+/*module task1 (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, CLOCK_50);
 
 	logic [6:0]  HEX0, HEX1, HEX2, HEX3, HEX4, HEX5;
 	logic [9:0]  LEDR;
@@ -13,4 +13,4 @@ module task1 (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, CLOCK_50);
 	 forever #(CLOCK_PERIOD/2) CLOCK_50 <= ~CLOCK_50;
 	end
 	
-	
+*/

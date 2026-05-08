@@ -1,0 +1,43 @@
+/* This is a top level module that instantiates both BSA_ctrl and BSA_datapath to 
+ * form a working Binary Search ALgorithm that can be directly controlled on the DE1-SoC
+ * Inputs: KEY[0] is the reset signal, KEY[3] is the start signal, SW[7:0] is the eight bit number to search for
+ * Outputs: HEX0 displays the quantity of zeroes in the seven bit number, LEDR[9] indicates we're done searching
+ */
+module task2 (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, CLOCK_50);
+
+	output logic [6:0]  HEX0, HEX1, HEX2, HEX3, HEX4, HEX5;
+	output logic [9:0]  LEDR;
+	input  logic [3:0]  KEY;
+	input  logic [9:0]  SW;
+	input logic         CLOCK_50;
+
+	// turn off unused 7 segment displays
+	assign HEX1 = 7'b1111111;
+	assign HEX2 = 7'b1111111;
+	assign HEX3 = 7'b1111111;
+	assign HEX4 = 7'b1111111;
+	assign HEX5 = 7'b1111111;
+	
+	logic [7:0] A, din;
+	logic [4:0] dout, to_display;
+	logic clk, reset, Start, A_at_addr, max_eq_min, A_lt_dout, max_eq_n_sub_1, min_eq_n_pls_1,
+			initialize, com_n, Found, Done;
+	
+
+	// Module instantiations
+	BSA_ctrl c (.*);
+	BSA_datapath dp (.*);
+	// synchronized reset and s signals. synchronizers themselves not given a reset
+	synch synch_reset (.clk(clk), .reset(), .in(~KEY[0]), .out(reset));
+	synch synch_s (.clk(clk), .reset(), .in(~KEY[3]), .out(Start));
+	seg7 display (to_display, HEX0);
+	
+	// mux for display
+	assign to_display = Found ? dout : 5'b11111;
+	
+	assign clk = CLOCK_50;
+	assign A = SW[7:0];
+	assign LEDR[9] = Done;
+	
+	
+endmodule // task1

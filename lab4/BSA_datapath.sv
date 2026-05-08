@@ -6,8 +6,8 @@
 // the lower half of the search range (min_eq_n_pls_1)
 // Outputs status signals A_at_addr when the item is found, max_eq_min when the search field is empty,
 // and A_lt_dout when the searched item is in the lower half of the search range. 
-module BSA_datapath (clk, A, din, initialize, com_n, A_at_addr, max_eq_min,
-														A_l_dout, max_eq_n_sub_1, min_eq_n_pls_1);
+module BSA_datapath (clk, A, din, dout, initialize, com_n, A_at_addr, max_eq_min,
+							A_lt_dout, max_eq_n_sub_1, min_eq_n_pls_1);
 	
 	// port definitions
 	input logic [7:0] A, din; // data in
@@ -19,11 +19,11 @@ module BSA_datapath (clk, A, din, initialize, com_n, A_at_addr, max_eq_min,
 	logic [4:0] low, mid, high;
 	logic [7:0] A_inter;
 	
-	always_ff (posedge clk) begin
-		if (initailize) begin
+	always_ff @(posedge clk) begin
+		if (initialize) begin
 			low <= 5'b0; 
 			high <= 5'b11111;
-			mid <= (low + high) >> 1);
+			mid <= (low + high) >> 1;
 			A_inter <= A;
 		end
 		else if (max_eq_n_sub_1) begin
