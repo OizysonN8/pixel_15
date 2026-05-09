@@ -18,7 +18,7 @@ module BSA_ctrl (clk, reset, Start, A_at_addr, max_eq_min, A_lt_din, max_eq_n_su
 	// init_max, init_min,
 	input logic clk, reset, Start, A_at_addr, max_eq_min, A_lt_din;
 	output logic max_eq_n_sub_1, min_eq_n_pls_1, initialize, com_n, Found, Done;
-	enum logic [1:0] {S_Idle, S_Search, S_Done} ps, ns;
+	enum logic [1:0] {S_Idle, S_Wait, S_Search, S_Done} ps, ns;
 	
 	// controller logic w/synchronous reset
 	always_ff @(posedge clk) begin
@@ -31,9 +31,11 @@ module BSA_ctrl (clk, reset, Start, A_at_addr, max_eq_min, A_lt_din, max_eq_n_su
 	// next state logic
 	always_comb
 		case (ps)
-		S_Idle: ns = Start ? S_Search : S_Idle;
+		S_Idle: ns = Start ? S_Wait : S_Idle;
+		S_Wait: ns = S_Search;
 		S_Search: ns = (A_at_addr | max_eq_min) ? S_Done : S_Search;
 		S_Done: ns = Start ? S_Done : S_Idle;
+		default ns = ps;
 	endcase // always_comb
 	
 	// output assignments

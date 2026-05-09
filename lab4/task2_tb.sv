@@ -1,4 +1,5 @@
 // Testbench to test task 2 top level module.
+`timescale 1 ps / 1 ps
 module task2_tb ();
 	
 	// DE1-SoC components
