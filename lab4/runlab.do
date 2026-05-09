@@ -4,18 +4,22 @@ vlib work
 # Compile Verilog
 #     All Verilog files that are part of this design should have
 #     their own "vlog" line below.
-vlog "./mux2_1.sv"
-vlog "./mux2_1_tb.sv"
+vlog "./BSA_ctrl.sv"
+vlog "./seg7.sv"
+vlog "./synch.sv"
+vlog "./BSA_datapath.sv"
+vlog "./task2.sv"
+vlog "./task2_tb.sv"
 
 # Call vsim to invoke simulator
 #     Make sure the last item on the line is the name of the
 #     testbench module you want to execute.
-vsim -voptargs="+acc" -t 1ps -lib work mux2_1_tb
+vsim -voptargs="+acc" -t 1ps -lib work task2_tb
 
 # Source the wave do file
 #     This should be the file that sets up the signal window for
 #     the module you are testing.
-do mux2_1_wave.do
+do task2_wave.do
 
 # Set the window types
 view wave
