@@ -311,7 +311,6 @@ set_global_assignment -name SYSTEMVERILOG_FILE bit_counter_ctrl_tb.sv
 set_global_assignment -name SYSTEMVERILOG_FILE bit_counter_datapath.sv
 set_global_assignment -name SYSTEMVERILOG_FILE bit_counter_datapath_tb.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ram32x8_tb.sv
-set_global_assignment -name SYSTEMVERILOG_FILE task2.sv
 set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
 set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
