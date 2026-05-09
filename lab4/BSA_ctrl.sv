@@ -33,7 +33,7 @@ module BSA_ctrl (clk, reset, Start, A_at_addr, max_eq_min, A_lt_dout, max_eq_n_s
 		case (ps)
 		S_Idle: ns = Start ? S_Search : S_Idle;
 		S_Search: ns = (A_at_addr | max_eq_min) ? S_Done : S_Search;
-		S_Done: ns = S_Idle;
+		S_Done: ns = Start ? S_Done : S_Idle;
 	endcase // always_comb
 	
 	// output assignments
@@ -41,7 +41,7 @@ module BSA_ctrl (clk, reset, Start, A_at_addr, max_eq_min, A_lt_dout, max_eq_n_s
 	assign min_eq_n_pls_1 = A_lt_dout & ~max_eq_min & ~A_at_addr & (ps == S_Search);
 	assign initialize = Start & (ps == S_Idle);
 	//assign init_min = Start & (ps == S_Idle);
-	//assign com_n = Start & (ps == S_Idle);
+	assign com_n = ~max_eq_min & (ps == S_Search);
 	assign Found = A_at_addr & (ps == S_Done);  // how to make it stay on? does it match diagram?
 	assign Done = (ps == S_Done);  // only asserted for one clock cycle
 			

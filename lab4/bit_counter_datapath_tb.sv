@@ -10,7 +10,7 @@ module bit_counter_datapath_tb ();
 	logic A_is_0; // there's an a naught and A (two different variables)
 	
 	// module instantiation
-	bit_counter_datapath dut (.*);
+	bit_counter_datapath #(WIDTH) dut (.*);
 	
 	// Set up the clock
 	parameter CLOCK_PERIOD=100;

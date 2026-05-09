@@ -27,10 +27,10 @@ module BSA_datapath (clk, A, din, dout, initialize, com_n, A_at_addr, max_eq_min
 			A_inter <= A;
 		end
 		else if (max_eq_n_sub_1) begin
-			high <= mid - 1;
+			high <= mid - 1'b1;
 		end
 		else if (min_eq_n_pls_1) begin
-			low <= mid + 1;
+			low <= mid + 1'b1;
 		end
 		else if (com_n) begin
 			mid <= (low + high) >> 1;
@@ -39,7 +39,8 @@ module BSA_datapath (clk, A, din, dout, initialize, com_n, A_at_addr, max_eq_min
 	
 	assign A_at_addr = din == A_inter;
 	assign max_eq_min = high == low;
-	assign A_lt_dout = A < dout;
+	assign A_lt_dout = (A < din);
+	assign dout = mid;
 	
 endmodule  // BSA_datapath
 	
