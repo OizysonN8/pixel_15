@@ -33,7 +33,7 @@ module BSA_ctrl (clk, reset, Start, A_at_addr, max_eq_min, A_lt_din, max_eq_n_su
 		case (ps)
 		S_Idle: ns = Start ? S_Wait : S_Idle;
 		S_Wait: ns = S_Search;
-		S_Search: ns = (A_at_addr | max_eq_min) ? S_Done : S_Search;
+		S_Search: ns = (A_at_addr | max_eq_min) ? S_Done : S_Wait;
 		S_Done: ns = Start ? S_Done : S_Idle;
 		default ns = ps;
 	endcase // always_comb

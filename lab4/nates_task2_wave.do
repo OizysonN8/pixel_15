@@ -10,9 +10,10 @@ add wave -noupdate /task2_tb/dut/c/ns
 add wave -noupdate /task2_tb/dut/dp/low
 add wave -noupdate /task2_tb/dut/dp/mid
 add wave -noupdate /task2_tb/dut/dp/high
+add wave -noupdate /task2_tb/dut/c/Start
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {0 ps} 0}
-quietly wave cursor active 0
+WaveRestoreCursors {{Cursor 1} {475 ps} 0}
+quietly wave cursor active 1
 configure wave -namecolwidth 150
 configure wave -valuecolwidth 100
 configure wave -justifyvalue left
