@@ -14,7 +14,7 @@ module task2_tb ();
 	initial begin
 	 CLOCK_50 <= 0;
 	 forever #(CLOCK_PERIOD/2) CLOCK_50 <= ~CLOCK_50;
-	end
+	end  // initial
 	
 	// Module instantiation with DE1-SoC components
 	task2 dut (.*);
@@ -22,10 +22,26 @@ module task2_tb ();
 	initial begin
 		// KEY[0] is reset, KEY[3] is s
 		// SW[7:0] are A
-		KEY = 4'b1110; SW = 10'b0001011010; repeat(5) @(posedge CLOCK_50);
+		// first address
+		KEY = 4'b1110; SW = 10'b0000000010; @(posedge CLOCK_50);
 		KEY = 4'b0111; 							@(posedge CLOCK_50);
-		repeat(16) @(posedge CLOCK_50);
-		
+		wait(LEDR[9] == 1'b1);
+		// middle address
+		KEY = 4'b1110; SW = 10'b0001001010; @(posedge CLOCK_50);
+		wait(LEDR[9] == 1'b0);
+		KEY = 4'b0111; 							@(posedge CLOCK_50);
+		wait(LEDR[9] == 1'b1);
+		// very end address
+		KEY = 4'b1110; SW = 10'b0011001000; @(posedge CLOCK_50);
+		wait(LEDR[9] == 1'b0);
+		KEY = 4'b0111; 							@(posedge CLOCK_50);
+		wait(LEDR[9] == 1'b1);
+		// not found
+		KEY = 4'b1110; SW = 10'b0000000000; @(posedge CLOCK_50);
+		wait(LEDR[9] == 1'b0);
+		KEY = 4'b0111; 							@(posedge CLOCK_50);
+		wait(LEDR[9] == 1'b1);
+														@(posedge CLOCK_50);
 		$stop;
 	end  // initial
 	

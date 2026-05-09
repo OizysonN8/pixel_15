@@ -4,6 +4,11 @@ add wave -noupdate /task2_tb/dut/CLOCK_50
 add wave -noupdate /task2_tb/dut/A
 add wave -noupdate /task2_tb/dut/din
 add wave -noupdate /task2_tb/dut/dout
+add wave -noupdate /task2_tb/dut/HEX0
+add wave -noupdate /task2_tb/dut/HEX1
+add wave -noupdate /task2_tb/dut/SW
+add wave -noupdate {/task2_tb/dut/LEDR[9]}
+add wave -noupdate {/task2_tb/dut/LEDR[0]}
 add wave -noupdate /task2_tb/dut/to_display_zero
 add wave -noupdate /task2_tb/dut/to_display_one
 add wave -noupdate /task2_tb/dut/reset
@@ -20,7 +25,7 @@ add wave -noupdate /task2_tb/dut/Done
 add wave -noupdate /task2_tb/dut/c/ps
 add wave -noupdate /task2_tb/dut/c/ns
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {286 ps} 0}
+WaveRestoreCursors {{Cursor 1} {45 ps} 0}
 quietly wave cursor active 1
 configure wave -namecolwidth 197
 configure wave -valuecolwidth 60

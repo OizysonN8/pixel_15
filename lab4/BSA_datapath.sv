@@ -1,16 +1,17 @@
 // Datapath module for Task 2 (Binary Search Algorithm)
 // Uses the clock to synchronously to determine the address of a piece of data within a sorted ROM
 // Follows Binary Search pattern to deliver O(logn) runtime
-// Receives control signals for when to initialize search range (initialize), cut out the top portion
-// of the search range (max_eq_n_sub_1), and cut out the lower half of the search range (min_eq_n_pls_1)
+// Receives control signals for when to initialize search range (initialize), computer the middle of
+// the search range (com_n), cut out the top portion of the search range (max_eq_n_sub_1), and cut out
+// the lower half of the search range (min_eq_n_pls_1)
 // Outputs status signals A_at_addr when the item is found, max_eq_min when the search field is empty,
 // and A_lt_din when the searched item is in the lower half of the search range. 
-module BSA_datapath (clk, A, din, dout, initialize, A_at_addr, max_eq_min,
+module BSA_datapath (clk, A, din, dout, initialize, com_n, A_at_addr, max_eq_min,
 							A_lt_din, max_eq_n_sub_1, min_eq_n_pls_1);
 	
 	// port definitions
 	input logic [7:0] A, din; // data in
-	input logic clk, initialize, max_eq_n_sub_1, min_eq_n_pls_1; // control signals
+	input logic clk, initialize, com_n, max_eq_n_sub_1, min_eq_n_pls_1; // control signals
 	output logic A_at_addr, max_eq_min, A_lt_din; // status signals
 	output logic [4:0] dout; // data out
 	

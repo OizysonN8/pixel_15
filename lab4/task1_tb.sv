@@ -13,7 +13,7 @@ module task1_tb ();
 	initial begin
 	 CLOCK_50 <= 0;
 	 forever #(CLOCK_PERIOD/2) CLOCK_50 <= ~CLOCK_50;
-	end
+	end  // initial
 	
 	// Module instantiation with DE1-SoC components
 	task1 dut (.*);
@@ -32,6 +32,13 @@ module task1_tb ();
 		// single one
 		KEY[0] = 1'b1; 							@(posedge CLOCK_50);
 							SW = 10'b0000000010; @(posedge CLOCK_50);
+														@(posedge CLOCK_50);
+		KEY[3] = 1'b0;								@(posedge CLOCK_50);
+		KEY[3] = 1'b1;								@(posedge CLOCK_50);
+		wait(LEDR[9] == 1'b1);
+		// all ones
+		KEY[0] = 1'b1; 							@(posedge CLOCK_50);
+							SW = 10'b0011111111; @(posedge CLOCK_50);
 														@(posedge CLOCK_50);
 		KEY[3] = 1'b0;								@(posedge CLOCK_50);
 		KEY[3] = 1'b1;								@(posedge CLOCK_50);

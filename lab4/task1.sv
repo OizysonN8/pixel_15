@@ -20,7 +20,7 @@ module task1 (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, CLOCK_50);
 	assign HEX5 = 7'b1111111;
 	
 	logic [7:0] A;
-	logic [2:0] result;
+	logic [3:0] result;
 	logic clk, reset, A_is_0, a_0, s, result_e0, load_A, shift_A, done; 
 
 	// Module instantiations
@@ -29,7 +29,7 @@ module task1 (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, CLOCK_50);
 	// synchronized reset and s signals. synchronizers themselves not given a reset
 	synch synch_reset (.clk(clk), .reset(), .in(~KEY[0]), .out(reset));
 	synch synch_s (.clk(clk), .reset(), .in(~KEY[3]), .out(s));
-	seg7 display ({1'b0, result}, HEX0);
+	seg7 display (result, HEX0);
 	
 	assign clk = CLOCK_50;
 	assign A = SW[7:0];

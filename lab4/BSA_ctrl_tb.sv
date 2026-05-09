@@ -3,7 +3,7 @@ module BSA_ctrl_tb ();
 
 	// Signals
 	logic clk, reset, Start, A_at_addr, max_eq_min, A_lt_din;
-	logic max_eq_n_sub_1, min_eq_n_pls_1, initialize, Found, Done;
+	logic max_eq_n_sub_1, min_eq_n_pls_1, initialize, com_n, Found, Done;
 	
 	// Set up the clock
 	parameter CLOCK_PERIOD=100;

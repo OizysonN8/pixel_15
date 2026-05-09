@@ -4,7 +4,7 @@
 // Outputs the count (result) and when the value of A is zero.
 module bit_counter_datapath #(WIDTH = 4) (clk, A, A_is_0, s, result_e0, shift_A, result);
 	
-	localparam RESULT_WIDTH = $clog2(WIDTH); // Compile time logarithmic calculation
+	localparam RESULT_WIDTH = $clog2(WIDTH)+1; // Compile time logarithmic calculation
 	input logic clk, s, result_e0, shift_A;
 	input logic [WIDTH-1:0] A;
 	output logic [RESULT_WIDTH-1:0] result;
