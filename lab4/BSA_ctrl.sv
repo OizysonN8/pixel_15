@@ -44,7 +44,7 @@ module BSA_ctrl (clk, reset, Start, A_at_addr, max_eq_min, A_lt_din, max_eq_n_su
 	assign initialize = Start & (ps == S_Idle);
 	//assign init_min = Start & (ps == S_Idle);
 	assign com_n = ~max_eq_min & (ps == S_Search);
-	assign Found = A_at_addr & (ps == S_Done);  // how to make it stay on? does it match diagram?
+	assign Found = A_at_addr & (ps == S_Done);
 	assign Done = (ps == S_Done);  // only asserted for one clock cycle
 			
 endmodule // BSA_ctrl

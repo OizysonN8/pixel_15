@@ -21,17 +21,17 @@ module BSA_datapath (clk, A, din, dout, initialize, com_n, A_at_addr, max_eq_min
 	
 	always_ff @(posedge clk) begin
 		if (initialize) begin
-			low = 5'b0; 
-			high = 5'b11111;
-			mid <= ((high - low) >> 1) + low; // To avoid overflow
-			A_inter <= A;
+			low = 5'b0; // set lower search bound to 0
+			high = 5'b11111; // set upper search bound to 31
+			mid <= ((high - low) >> 1) + low; // To avoid overflow, sets middle
+			A_inter <= A; // Make a copy of input data A
 		end
 		else if (max_eq_n_sub_1) begin
-			high = mid - 1'b1;
+			high = mid - 1'b1; // Set new search bounds to lower half of prev
 			mid <= ((high - low) >> 1) + low;
 		end
 		else if (min_eq_n_pls_1) begin
-			low = mid + 1'b1;
+			low = mid + 1'b1; // Set new search bounds to upper half of prev
 			mid <= ((high - low) >> 1) + low;
 		end
 	end // always_ff

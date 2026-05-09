@@ -35,5 +35,4 @@ module task1 (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, CLOCK_50);
 	assign A = SW[7:0];
 	assign LEDR[9] = done;
 	
-	
 endmodule // task1
