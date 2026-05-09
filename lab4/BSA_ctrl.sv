@@ -39,8 +39,8 @@ module BSA_ctrl (clk, reset, Start, A_at_addr, max_eq_min, A_lt_din, max_eq_n_su
 	endcase // always_comb
 	
 	// output assignments
-	assign max_eq_n_sub_1 = ~A_lt_din & ~max_eq_min & ~A_at_addr & (ps == S_Search);
-	assign min_eq_n_pls_1 = A_lt_din & ~max_eq_min & ~A_at_addr & (ps == S_Search);
+	assign max_eq_n_sub_1 = A_lt_din & ~max_eq_min & ~A_at_addr & (ps == S_Search);
+	assign min_eq_n_pls_1 = ~A_lt_din & ~max_eq_min & ~A_at_addr & (ps == S_Search);
 	assign initialize = Start & (ps == S_Idle);
 	//assign init_min = Start & (ps == S_Idle);
 	assign com_n = ~max_eq_min & (ps == S_Search);

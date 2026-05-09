@@ -4,15 +4,20 @@ add wave -noupdate /task2_tb/HEX0
 add wave -noupdate /task2_tb/HEX1
 add wave -noupdate /task2_tb/KEY
 add wave -noupdate /task2_tb/SW
-add wave -noupdate /task2_tb/dut/c/initialize
 add wave -noupdate /task2_tb/dut/c/ps
 add wave -noupdate /task2_tb/dut/c/ns
 add wave -noupdate /task2_tb/dut/dp/low
 add wave -noupdate /task2_tb/dut/dp/mid
 add wave -noupdate /task2_tb/dut/dp/high
 add wave -noupdate /task2_tb/dut/c/Start
+add wave -noupdate /task2_tb/dut/dp/max_eq_min
+add wave -noupdate /task2_tb/dut/dp/A_lt_din
+add wave -noupdate /task2_tb/dut/dp/A_at_addr
+add wave -noupdate /task2_tb/dut/dp/com_n
+add wave -noupdate /task2_tb/dut/dp/max_eq_n_sub_1
+add wave -noupdate /task2_tb/dut/dp/min_eq_n_pls_1
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {475 ps} 0}
+WaveRestoreCursors {{Cursor 1} {811 ps} 0}
 quietly wave cursor active 1
 configure wave -namecolwidth 150
 configure wave -valuecolwidth 100
@@ -28,4 +33,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ps
 update
-WaveRestoreZoom {0 ps} {1 ns}
+WaveRestoreZoom {41 ps} {1041 ps}
