@@ -22,7 +22,7 @@ module task2_tb ();
 	initial begin
 		// KEY[0] is reset, KEY[3] is s
 		// SW[7:0] are A
-		KEY = 4'b1110; SW = 10'b0001001010; repeat(5) @(posedge CLOCK_50);
+		KEY = 4'b1110; SW = 10'b0001011010; repeat(5) @(posedge CLOCK_50);
 		KEY = 4'b0111; 							@(posedge CLOCK_50);
 		repeat(16) @(posedge CLOCK_50);
 		

@@ -23,16 +23,16 @@ module BSA_datapath (clk, A, din, dout, initialize, com_n, A_at_addr, max_eq_min
 		if (initialize) begin
 			low = 5'b0; 
 			high = 5'b11111;
-			mid <= (low + high) >> 1;
+			mid <= ((high - low) >> 1) + low; // To avoid overflow
 			A_inter <= A;
 		end
 		else if (max_eq_n_sub_1) begin
 			high = mid - 1'b1;
-			mid <= (low + high) >> 1;
+			mid <= ((high - low) >> 1) + low;
 		end
 		else if (min_eq_n_pls_1) begin
 			low = mid + 1'b1;
-			mid <= (low + high) >> 1;
+			mid <= ((high - low) >> 1) + low;
 		end
 	end // always_ff
 	
