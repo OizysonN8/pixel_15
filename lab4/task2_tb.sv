@@ -1,5 +1,5 @@
-// Testbench to test task 1 top level module.
-module task1_tb ();
+// Testbench to test task 2 top level module.
+module task2_tb ();
 	
 	// DE1-SoC components
 	logic [6:0]  HEX0, HEX1, HEX2, HEX3, HEX4, HEX5;
@@ -16,36 +16,17 @@ module task1_tb ();
 	end
 	
 	// Module instantiation with DE1-SoC components
-	task1 dut (.*);
+	task2 dut (.*);
 	
 	initial begin
 		// KEY[0] is reset, KEY[3] is s
 		// SW[7:0] are A
-		// four ones
-		KEY = 4'b1110; SW = 10'b0000000000; @(posedge CLOCK_50);
-		KEY[0] = 1'b1; 							@(posedge CLOCK_50);
-							SW = 10'b0000011110; @(posedge CLOCK_50);
-														@(posedge CLOCK_50);
-		KEY[3] = 1'b0;								@(posedge CLOCK_50);
-		KEY[3] = 1'b1;								@(posedge CLOCK_50);
-		wait(LEDR[9] == 1'b1);
-		// single one
-		KEY[0] = 1'b1; 							@(posedge CLOCK_50);
-							SW = 10'b0000000010; @(posedge CLOCK_50);
-														@(posedge CLOCK_50);
-		KEY[3] = 1'b0;								@(posedge CLOCK_50);
-		KEY[3] = 1'b1;								@(posedge CLOCK_50);
-		wait(LEDR[9] == 1'b1);
-		// zero ones
-		KEY[0] = 1'b1; 							@(posedge CLOCK_50);
-							SW = 10'b0000000000; @(posedge CLOCK_50);
-														@(posedge CLOCK_50);
-		KEY[3] = 1'b0;								@(posedge CLOCK_50);
-		KEY[3] = 1'b1;								@(posedge CLOCK_50);
-		wait(LEDR[9] == 1'b1);
+		KEY = 4'b0111; SW = 10'b0000001000; repeat(2) @(posedge CLOCK_50);
+		KEY = 4'b1110; 							@(posedge CLOCK_50);
+		repeat(8) @(posedge CLOCK_50);
 		
 		$stop;
 	end  // initial
 	
-endmodule  // task1_tb
+endmodule  // task2_tb
 	

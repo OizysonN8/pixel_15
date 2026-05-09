@@ -19,7 +19,7 @@ module task2 (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, CLOCK_50);
 	
 	logic [7:0] A, din;
 	logic [4:0] dout, to_display_zero, to_display_one;
-	logic clk, reset, Start, A_at_addr, max_eq_min, A_lt_dout, max_eq_n_sub_1, min_eq_n_pls_1,
+	logic clk, reset, Start, A_at_addr, max_eq_min, A_lt_din, max_eq_n_sub_1, min_eq_n_pls_1,
 			initialize, com_n, Found, Done;
 	
 
