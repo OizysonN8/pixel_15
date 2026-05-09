@@ -8,8 +8,8 @@ vlog "./BSA_ctrl.sv"
 vlog "./BSA_datapath.sv"
 vlog "./synch.sv"
 vlog "./seg7.sv"
-vlog "./task2.sv"
 vlog "./task2_tb.sv"
+vlog "./task2.sv"
 vlog "./ram32x8.v"
 
 # Call vsim to invoke simulator
