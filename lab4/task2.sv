@@ -1,7 +1,8 @@
 /* This is a top level module that instantiates both BSA_ctrl and BSA_datapath to 
  * form a working Binary Search ALgorithm that can be directly controlled on the DE1-SoC
  * Inputs: KEY[0] is the reset signal, KEY[3] is the start signal, SW[7:0] is the eight bit number to search for
- * Outputs: HEX0 displays the quantity of zeroes in the seven bit number, LEDR[9] indicates we're done searching
+ * Outputs (task2): HEX0 and 1 display the address of the number if found (blank otherwise), LEDR[9] indicates we're done searching, 
+ * LEDR[0] indicates whether we've found the number or not
  */
 module task2 (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, SW, LEDR, CLOCK_50);
 
