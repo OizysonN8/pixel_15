@@ -1,5 +1,6 @@
 /*
 Synchronizes an input with a clock cycle
+Taken from CSE 369
 */
 module synch (
 	input logic clk, reset, in,
