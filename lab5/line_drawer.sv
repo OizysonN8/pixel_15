@@ -24,10 +24,39 @@ module line_drawer(clk, reset, x0, y0, x1, y1, x, y, done);
 	/* You'll need to create some registers to keep track of things
 	 * such as error and direction.
 	 */
-	logic signed [11:0] error;  // example - feel free to change/delete
+	logic signed [11:0] error, deltax, deltay;  // example - feel free to change/delete
+	logic is_steep;
+	logic inter_swap;
 	
 	always_ff @(posedge clk) begin
-		// YOUR CODE HERE
+		is_steep <= abs(y1-y0) > abs(x1-x0)
+		if (is_steep) begin
+			{x0, y0} = {y0, x0}; // swap
+			{x1, y1} = {y1, x1};
+		end
+		if (x0 > x1) begin
+			{x0, x1} = {x1, x0};
+			{y0, y1} = {y1, y0};
+		end 
+		
+		deltax <= {1'b0, x1} - {1'b0, x0};
+		deltay <= ({1'b0, y1} - {1'b0, y0}) & 11'b01111111111;
+		deltay <= (delta[11] == 1'b0) ? deltay : (~deltay + 1);
+		error <= deltax >> 1;
+		error <= (error[11] == 1'b0) ? error : (~error + 1);
+		y <= y0;
+		if (y0 < y1)
+			y_step = 1;
+		else
+			y_step = -1;
+		for (int x
+
+		for x from x0 to x1
+		if is_steep then draw_pixel(y,x) else draw_pixel(x,y)
+		error = error + deltay
+		if error >= 0 then
+		y = y + y_step
+		error = error − deltax
 	end  // always_ff
 	
 endmodule  // line_drawer
