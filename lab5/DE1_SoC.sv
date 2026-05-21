@@ -50,7 +50,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 		.reset			(1'b0), 
 		.x, 
 		.y,
-		.pixel_color	(1'b1), 
+		.pixel_color	(1'b1), // need to modify
 		.pixel_write	(1'b1),
 		.VGA_R, 
 		.VGA_G, 
@@ -63,7 +63,13 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 				
 	logic done;
 
-	line_drawer lines (.clk(CLOCK_50), .reset(1'b0),.x0, .y0, .x1, .y1, .x, .y, .done);
+	line_drawer lines (.clk(CLOCK_50), .reset(1'b0), .x0, .y0, .x1, .y1, .x, .y, .done);
+	
+	// SW[9] = reset
+	// if reset? switch to a circuit that sets every pixel to black: set x and y to that circuit
+	// otherwise we draw line then clear that line and repeat: set x and y to that circuit
+	
+	//  negative, positive, steep and shallow slopes as well as horizontal and vertical lines
 	
 	assign LEDR[9] = done;
 	assign x0 = 0;
