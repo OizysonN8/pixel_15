@@ -3,10 +3,10 @@ module line_drawer_datapath_tb ();
 
 	logic clk;
 	logic [10:0] x0, x1, y0, y1; // data in
-	logic swap_axis, swap_values, Initialize, y_step_1, y_step_neg1, init_xy, init_xy_swapped,
+	logic copy_inputs, swap_axis, swap_values, Initialize, y_step_1, y_step_neg1, init_xy, init_xy_swapped,
 		   update_error, incr_x; // control signals
 	logic is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_x1;
-	logic [10:0] draw_x, draw_y; // data out
+	logic [10:0] x, y; // data out
 	
 	line_drawer_datapath dut (.*);
 	
