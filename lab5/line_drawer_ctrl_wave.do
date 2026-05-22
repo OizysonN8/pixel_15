@@ -14,8 +14,9 @@ add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/swap_
 add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/Initalize
 add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/y_step_1
 add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/y_step_neg1
-add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/write_pixels_swapped
-add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/write_pixels
+add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/init_xy
+add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/init_xy_swapped
+add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/write
 add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/update_error
 add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/incr_x
 add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/Done
@@ -38,4 +39,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ps
 update
-WaveRestoreZoom {0 ps} {1299 ps}
+WaveRestoreZoom {0 ps} {1158 ps}
