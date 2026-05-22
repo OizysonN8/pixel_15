@@ -1,14 +1,16 @@
-// Controller for line drawer.
-// inputs: clock signal (clk), reset signal (reset), start signal (start), is line steep? (is_steep), 
-// starting x coordinate greater than ending x coordinate (x0_gt_x1), 
-// starting y coordinate greater than ending y coordinate (y0_lt_y1), 
-// error greater than or equal to zero (error_ge_0), 
-// x coordinate less than one (x_lt_x1), 
-// outputs: copy original x0, y0, x1, and y1 values (copy_inputs), swap axis with more of a decrement (swap_axis), 
-// swap x and y values (swap_values), initialize the drawer (initialize), 
-// increment y positively (y_step_1), increment y negatively (y_step_neg1), 
-// initialize x and y regularly (init_xy), initialize x and y with swapped values (init_xy_swapped), permission to write pixels (write), 
-// permission to update error (update_error), increment x (incr_x), and finished signal (done)
+/* Controller for line drawer.
+ * inputs: clock signal (clk), 
+ * signal (reset), start signal (start), is line steep? (is_steep), 
+ * starting x coordinate greater than ending x coordinate (x0_gt_x1), 
+ * starting y coordinate greater than ending y coordinate (y0_lt_y1), 
+ * error greater than or equal to zero (error_ge_0), 
+ * x coordinate less than one (x_lt_x1), 
+ * outputs: copy original x0, y0, x1, and y1 values (copy_inputs), swap axis with more of a decrement (swap_axis), 
+ * swap x and y values (swap_values), initialize the drawer (initialize), 
+ * increment y positively (y_step_1), increment y negatively (y_step_neg1), 
+ * initialize x and y regularly (init_xy), initialize x and y with swapped values (init_xy_swapped), permission to write pixels (write), 
+ * permission to update error (update_error), increment x (incr_x), and finished signal (done)
+ */
 module line_drawer_ctrl (clk, reset, start, is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_x1, 
 									copy_inputs, swap_axis, swap_values, initialize, y_step_1, y_step_neg1, init_xy, init_xy_swapped, 
 									write, update_error, incr_x, done);
@@ -31,11 +33,11 @@ module line_drawer_ctrl (clk, reset, start, is_steep, x0_gt_x1, y0_lt_y1, error_
 	// next state logic
 	always_comb
 		case (ps)
-			S_Start: ns = start? S_Swap : S_Start;
+			S_Start: ns = start ? S_Swap : S_Start;
 			S_Swap: ns = S_Init;
 			S_Init: ns = S_Write;
 			S_Write: ns = S_Incr;
-			S_Incr: ns = x_lt_x1? S_Write : S_Done;
+			S_Incr: ns = x_lt_x1 ? S_Write : S_Done;
 			S_Done: ns = start ? S_Done : S_Start;
 		endcase
 		
