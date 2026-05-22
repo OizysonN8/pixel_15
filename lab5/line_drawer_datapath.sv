@@ -1,21 +1,24 @@
 /*
 Datapath for line drawer
 */
-module line_drawer_datapath (clk, x0, x1, y0, y1, is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_x1,
-										swap_axis, swap_values, Initialize, y_step_1, y_step_neg1,
-										write_pixels_swapped, write_pixels, update_error, incr_x, draw_x, draw_y);
+module line_drawer_datapath (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x1, y0_lt_y1, error_ge_0,
+									  x_lt_x1, swap_axis, swap_values, Initialize, y_step_1, y_step_neg1,
+									  init_xy, init_xy_swapped, update_error, incr_x, draw, x, y);
 	
 	input logic clk;
-	inout logic [10:0] x0, x1, y0, y1; // data in
-	input logic swap_axis, swap_values, Initialize, y_step_1, y_step_neg1, write_pixels_swapped,
-					write_pixels, update_error, incr_x; // control signals
-	output logic is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_x1;
-	output logic [10:0] draw_x, draw_y; // data out
+	input logic [10:0] x0, x1, y0, y1; // data in
+	input logic copy_inputs, swap_axis, swap_values, Initialize, y_step_1, y_step_neg1,
+					init_xy, init_xy_swapped, update_error, incr_x; // control signals
+	output logic is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_x1; // status signals
+	output logic [10:0] x, y; // data out buses
+	output logic draw; // data out
 	
+	// Intermediate signals for Datapath RTL
+	logic [10:0] x0c, x1c, y0c, y1c; // copies of data in
 	logic signed [11:0] deltay, deltax, inter_deltay, error;
-	logic [10:0] x, y;
 	logic signed [1:0] y_step;
 	
+	// Intermediate signals for Status Signals
 	logic signed [11:0] diffx, diffy, abs_diffx, abs_diffy;
 	
 	assign diffx = x1 - x0;
@@ -26,27 +29,31 @@ module line_drawer_datapath (clk, x0, x1, y0, y1, is_steep, x0_gt_x1, y0_lt_y1, 
 	// Status signals
 	assign is_steep = abs_diffy > abs_diffx;
 	assign x0_gt_x1 = x0 > x1;
-	assign y0_lt_y1 = y0 > y1;
-	assign error_ge_0 = error <= 11'b0;
+	assign y0_lt_y1 = y0 < y1;
+	assign error_ge_0 = error >= 0;
 	assign x_lt_x1 = x < x1;
 	
-	// datapath logic
+	// datapath RTL logic
 	always_ff @(posedge clk) begin
+		if (copy_inputs) begin
+			x0c = x0;
+			x1c = x1;
+			y0c = y0;
+			y1c = y1;
+		end
 		if (swap_axis) begin
-			{x0, y0} = {y0, x0}; // swap
-			{x1, y1} = {y1, x1};
+			{x0c, y0c} = {y0c, x0c}; // swap
+			{x1c, y1c} = {y1c, x1c};
 		end
 		if (swap_values) begin
-			{x0, x1} = {x1, x0};
-			{y0, y1} = {y1, y0};
+			{x0c, x1c} = {x1c, x0c};
+			{y0c, y1c} = {y1c, y0c};
 		end 
 		if (Initialize) begin
-			inter_deltay <= {1'b0, y1} - {1'b0, y0};
-			deltax <= {1'b0, x1} - {1'b0, x0};
-			deltay <= inter_deltay > 0 ? inter_deltay : (~inter_deltay + 1);
+			deltax <= {1'b0, x1c} - {1'b0, x0c}; // x1c - x0c
+			inter_deltay <= {1'b0, y1c} - {1'b0, y0c}; // y1c - y0c
+			deltay <= (inter_deltay[11] == 0) ? inter_deltay : (~inter_deltay + 1); // abs(inter_deltay)
 			error <= ~(deltax >> 1) + 1;
-			x <= x0;
-			y <= y0;
 		end
 		if (y_step_1) begin
 			y_step <= 1;
@@ -54,13 +61,13 @@ module line_drawer_datapath (clk, x0, x1, y0, y1, is_steep, x0_gt_x1, y0_lt_y1, 
 		if (y_step_neg1) begin
 			y_step <= -1;
 		end
-		if (write_pixels_swapped) begin
-			draw_x <= y;
-			draw_y <= x;
+		if (init_xy) begin
+			x <= x0c;
+			y <= y0c;
 		end
-		if (write_pixels) begin
-			draw_x <= x;
-			draw_y <= y;
+		if (init_xy_swapped) begin
+			x <= y0c;
+			y <= x0c;
 		end
 		if (update_error) begin
 			y <= y + y_step;
@@ -68,6 +75,7 @@ module line_drawer_datapath (clk, x0, x1, y0, y1, is_steep, x0_gt_x1, y0_lt_y1, 
 		end
 		if (incr_x) begin
 			x <= x + 1'b1;
+			error = error + deltay;
 		end
 	end  // always_ff
 	

@@ -3,8 +3,8 @@ module line_drawer_datapath_tb ();
 
 	logic clk;
 	logic [10:0] x0, x1, y0, y1; // data in
-	logic swap_axis, swap_values, Initialize, y_step_1, y_step_neg1, write_pixels_swapped,
-					write_pixels, update_error, incr_x; // control signals
+	logic swap_axis, swap_values, Initialize, y_step_1, y_step_neg1, init_xy, init_xy_swapped,
+		   update_error, incr_x; // control signals
 	logic is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_x1;
 	logic [10:0] draw_x, draw_y; // data out
 	
@@ -17,8 +17,8 @@ module line_drawer_datapath_tb ();
 	assign Initialize = make_easy[2];
 	assign y_step_1 = make_easy[3];
 	assign y_step_neg1 = make_easy[4];
-	assign write_pixels_swapped = make_easy[5];
-	assign write_pixels = make_easy[6];
+	assign init_xy_swapped = make_easy[5];
+	assign init_xy = make_easy[6];
 	assign update_error = make_easy[7];
 	assign incr_x = make_easy[8];
 	
