@@ -4,6 +4,8 @@ vlib work
 # Compile Verilog
 #     All Verilog files that are part of this design should have
 #     their own "vlog" line below.
+vlog "./line_drawer_ctrl.sv"
+vlog "./line_drawer_datapath.sv"
 vlog "./line_drawer.sv"
 vlog "./line_drawer_tb.sv"
 
