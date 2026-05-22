@@ -2,8 +2,8 @@
 module line_drawer_ctrl_tb ();
 
 	// logic variables
-	logic clk, reset, Start, is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_1;
-	logic copy_inputs, swap_axis, swap_values, Initalize, y_step_1, y_step_neg1, init_xy, init_xy_swapped, write, update_error, incr_x, Done;
+	logic clk, reset, start, is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_x1;
+	logic copy_inputs, swap_axis, swap_values, initialize, y_step_1, y_step_neg1, init_xy, init_xy_swapped, write, update_error, incr_x, done;
 	
 	// module declarations
 	line_drawer_ctrl dut (.*);
@@ -14,15 +14,15 @@ module line_drawer_ctrl_tb ();
 	
 	// test 
 	initial begin
-		reset = 1; Start = 0; is_steep = 0; x0_gt_x1 = 0; y0_lt_y1 = 0; error_ge_0 = 0; x_lt_1 = 0; @(posedge clk);  // ns: S_Start
+		reset = 1; start = 0; is_steep = 0; x0_gt_x1 = 0; y0_lt_y1 = 0; error_ge_0 = 0; x_lt_x1 = 0; @(posedge clk);  // ns: S_Start
 		reset = 0;																											  @(posedge clk);  // S_Start
-		reset = 0; Start = 1;																							  @(posedge clk);  // S_Start, copy_inputs
-									 is_steep = 1; x0_gt_x1 = 1; y0_lt_y1 = 1; error_ge_0 = 1; x_lt_1 = 1; @(posedge clk);  // S_Swap, swap axis and values
+		reset = 0; start = 1;																							  @(posedge clk);  // S_Start, copy_inputs
+									 is_steep = 1; x0_gt_x1 = 1; y0_lt_y1 = 1; error_ge_0 = 1; x_lt_x1 = 1; @(posedge clk);  // S_Swap, swap axis and values
 																																  @(posedge clk);  // S_Init, y_step_1, init_xy
 																																  @(posedge clk);  // S_Write, write
 																																  @(posedge clk);  // S_Incr, update_error, incr_x
 																																  @(posedge clk);  // S_Write, is_steep
-																												  x_lt_1 = 0; @(posedge clk);  // S_Incr, update_error
+																												  x_lt_x1 = 0; @(posedge clk);  // S_Incr, update_error
 																																  @(posedge clk);  // S_Done
 																																
 									 is_steep = 0; x0_gt_x1 = 0; y0_lt_y1 = 0; error_ge_0 = 0;				@(posedge clk);  // S_Start, copy_inputs

@@ -41,17 +41,14 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 	assign HEX3 = '1;
 	assign HEX4 = '1;
 	assign HEX5 = '1;
-	assign LEDR[8:0] = SW[8:0];
-	
-	logic [10:0] x0, y0, x1, y1, x, y;
 	
 	VGA_framebuffer fb (
 		.clk50			(CLOCK_50), 
 		.reset			(1'b0), 
-		.x, 
-		.y,
+		.x(x), 
+		.y(y),
 		.pixel_color	(1'b1), // need to modify
-		.pixel_write	(1'b1),
+		.pixel_write	(write),
 		.VGA_R, 
 		.VGA_G, 
 		.VGA_B, 
@@ -60,21 +57,13 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 		.VGA_VS,
 		.VGA_BLANK_n	(VGA_BLANK_N), 
 		.VGA_SYNC_n		(VGA_SYNC_N));
+		
+	logic write, reset, start;
+	logic [10:0]	x, y;
 				
-	logic done;
-
-	line_drawer lines (.clk(CLOCK_50), .reset(1'b0), .x0, .y0, .x1, .y1, .x, .y, .done);
-	
-	// SW[9] = reset
-	// if reset? switch to a circuit that sets every pixel to black: set x and y to that circuit
-	// otherwise we draw line then clear that line and repeat: set x and y to that circuit
-	
-	//  negative, positive, steep and shallow slopes as well as horizontal and vertical lines
-	
-	assign LEDR[9] = done;
-	assign x0 = 0;
-	assign y0 = 0;
-	assign x1 = 240;
-	assign y1 = 240;
+	synch s1 (.clk(CLOCK_50), .reset, .in(KEY[0]), .out(start));
+	synch s2 (.clk(CLOCK_50), .reset, .in(KEY[1]), .out(reset));
+	line_drawer lines (.clk(CLOCK_50), .reset(reset), .start(start),
+							.x0(50), .y0(50), .x1(600), .y1(400), .x(x), .y(y), .write(write), .done(LEDR[0]));
 
 endmodule  // DE1_SoC

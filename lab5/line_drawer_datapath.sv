@@ -2,12 +2,12 @@
 Datapath for line drawer
 */
 module line_drawer_datapath (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x1, y0_lt_y1, error_ge_0,
-									  x_lt_x1, swap_axis, swap_values, Initialize, y_step_1, y_step_neg1,
+									  x_lt_x1, swap_axis, swap_values, initialize, y_step_1, y_step_neg1,
 									  init_xy, init_xy_swapped, update_error, incr_x, x, y);
 	
 	input logic clk;
 	input logic [10:0] x0, x1, y0, y1; // data in
-	input logic copy_inputs, swap_axis, swap_values, Initialize, y_step_1, y_step_neg1,
+	input logic copy_inputs, swap_axis, swap_values, initialize, y_step_1, y_step_neg1,
 					init_xy, init_xy_swapped, update_error, incr_x; // control signals
 	output logic is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_x1; // status signals
 	output logic [10:0] x, y; // data out buses
@@ -48,7 +48,7 @@ module line_drawer_datapath (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x
 			{x0c, x1c} = {x1c, x0c};
 			{y0c, y1c} = {y1c, y0c};
 		end 
-		if (Initialize) begin
+		if (initialize) begin
 			deltax = {1'b0, x1c} - {1'b0, x0c}; // x1c - x0c
 			inter_deltay = {1'b0, y1c} - {1'b0, y0c}; // y1c - y0c
 			deltay = (inter_deltay[11] == 0) ? inter_deltay : (~inter_deltay + 12'b1); // abs(inter_deltay)

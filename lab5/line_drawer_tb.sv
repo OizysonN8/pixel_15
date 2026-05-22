@@ -2,10 +2,10 @@
 module line_drawer_tb ();
 
 	// inputs
-	logic clk, reset;
+	logic clk, reset, start;
 	logic [10:0]	x0, y0, x1, y1;
 	// outputs
-	logic done;
+	logic write, done;
 	logic [10:0]	x, y;
 	
 	line_drawer dut (.*);
