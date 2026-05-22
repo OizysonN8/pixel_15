@@ -27,8 +27,8 @@ module line_drawer_datapath (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x
 	
 	// Status signals
 	assign is_steep = abs_diffy > abs_diffx;
-	assign x0_gt_x1 = x0 > x1;
-	assign y0_lt_y1 = y0 < y1;
+	assign x0_gt_x1 = x0c > x1c;
+	assign y0_lt_y1 = y0c < y1c;
 	assign error_ge_0 = error >= 0;
 	assign x_lt_x1 = x < x1;
 	
@@ -49,32 +49,32 @@ module line_drawer_datapath (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x
 			{y0c, y1c} = {y1c, y0c};
 		end 
 		if (Initialize) begin
-			deltax <= {1'b0, x1c} - {1'b0, x0c}; // x1c - x0c
-			inter_deltay <= {1'b0, y1c} - {1'b0, y0c}; // y1c - y0c
-			deltay <= (inter_deltay[11] == 0) ? inter_deltay : (~inter_deltay + 12'b1); // abs(inter_deltay)
-			error <= ~(deltax >> 1) + 12'b1;
+			deltax = {1'b0, x1c} - {1'b0, x0c}; // x1c - x0c
+			inter_deltay = {1'b0, y1c} - {1'b0, y0c}; // y1c - y0c
+			deltay = (inter_deltay[11] == 0) ? inter_deltay : (~inter_deltay + 12'b1); // abs(inter_deltay)
+			error = ~(deltax >> 1) + 12'b1;
 		end
 		if (y_step_1) begin
-			y_step <= 2'b01;
+			y_step = 2'b01;
 		end
 		if (y_step_neg1) begin
-			y_step <= 2'b10;
+			y_step = 2'b10;
 		end
 		if (init_xy) begin
-			x <= x0c;
-			y <= y0c;
+			x = x0c;
+			y = y0c;
 		end
 		if (init_xy_swapped) begin
-			x <= y0c;
-			y <= x0c;
+			x = y0c;
+			y = x0c;
 		end
 		if (update_error) begin
-			y <= y + y_step;
-			error <= error - deltax;
+			y = y + y_step;
+			error = error - deltax;
 		end
 		if (incr_x) begin
-			x <= x + 1'b1;
-			error <= error + deltay;
+			x = x + 1'b1;
+			error = error + deltay;
 		end
 	end  // always_ff
 	

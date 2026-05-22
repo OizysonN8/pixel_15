@@ -5,40 +5,62 @@ module line_drawer_datapath_tb ();
 	logic [10:0] x0, x1, y0, y1; // data in
 	logic copy_inputs, swap_axis, swap_values, Initialize, y_step_1, y_step_neg1, init_xy, init_xy_swapped,
 		   update_error, incr_x; // control signals
-	logic is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_x1;
+	logic is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_x1; // status signals
 	logic [10:0] x, y; // data out
 	
 	line_drawer_datapath dut (.*);
-	
-	// self explanatory array name (jk, it actually makes managing the inputs easier)
-	logic [8:0] make_easy;
-	assign swap_axis = make_easy[0];
-	assign swap_values = make_easy[1];
-	assign Initialize = make_easy[2];
-	assign y_step_1 = make_easy[3];
-	assign y_step_neg1 = make_easy[4];
-	assign init_xy_swapped = make_easy[5];
-	assign init_xy = make_easy[6];
-	assign update_error = make_easy[7];
-	assign incr_x = make_easy[8];
 	
 	// clock
 	initial clk = 0;
    always #50 clk = ~clk;
 	
 	initial begin
-		x0 = 11'b01010101010; x1 = 11'b10101010101; y0 = 11'b00001111000; y1 = 11'b11110000111; // data in
-		// test in the following order: (nothing enabled), swap_axis, swap_values, Initialize, y_step_1, y_step_neg1, write_pixels_swapped, write_pixels, update_error, incr_x
-		make_easy = 0; @(posedge clk);
-							@(posedge clk);
-		for (int i = 1; i < 1024; i *= 2) begin
-			make_easy = i; @(posedge clk);
-								@(posedge clk);
-		end
-		make_easy = 8'b00000011; @(posedge clk);  // swap axis and values simultaneously
-										 @(posedge clk);
-		make_easy = 8'b11000000; @(posedge clk);  // update error and incr x simulaneously
-										 @(posedge clk);
+		x0 = 11'b00000110010; x1 = 11'b01001011000; y0 = 11'b00000110010; y1 = 11'b01001011000; // data in (50,50) -> (600, 600)
+		{copy_inputs, swap_axis, swap_values, Initialize, y_step_1, y_step_neg1, init_xy, init_xy_swapped,
+		 update_error, incr_x} <= 10'b0000000000; // initialize all control signals to 0.
+		 @(posedge clk);
+		 
+		 // S_Start
+		 copy_inputs <= 1;
+		 @(posedge clk);
+		 
+		 // S_Swap
+		 copy_inputs <= 0;
+		 if (is_steep)
+			swap_axis <= 1;
+		 if (x0_gt_x1)
+			swap_values <= 1;
+		 @(posedge clk);
+		 
+		 // S_Init
+		 swap_axis <= 0; swap_values <= 0; Initialize <= 1;
+		 if (y0_lt_y1) 
+			y_step_1 <= 1;
+		 else
+			y_step_neg1 <= 1;
+		 if (is_steep)
+			init_xy_swapped <= 1;
+		 else
+			init_xy <= 1;
+		 @(posedge clk);
+		 
+		 do begin
+			 // S_Write
+			 {Initialize,y_step_1, y_step_neg1, init_xy, init_xy_swapped, incr_x, update_error} = 5'b0000000;
+			 // Deassert all signals from prev state
+			 @(posedge clk); 
+			 
+			 // S_Incr
+			 if (error_ge_0)
+				update_error <= 1;
+			 incr_x <= 1;
+			 @(posedge clk);
+		 end
+		 while (x_lt_x1);
+		 
+		 // S_Done
+		 @(posedge clk);
+		
 		$stop;
 	end
 endmodule  // line_drawer_datapath_tb
