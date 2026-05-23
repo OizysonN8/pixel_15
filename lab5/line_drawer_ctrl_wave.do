@@ -2,16 +2,16 @@ onerror {resume}
 quietly WaveActivateNextPane {} 0
 add wave -noupdate -expand -group {Input Values} /line_drawer_ctrl_tb/dut/clk
 add wave -noupdate -expand -group {Input Values} /line_drawer_ctrl_tb/dut/reset
-add wave -noupdate -expand -group {Input Values} /line_drawer_ctrl_tb/Start
+add wave -noupdate -expand -group {Input Values} /line_drawer_ctrl_tb/dut/start
 add wave -noupdate -expand -group {Input Values} /line_drawer_ctrl_tb/dut/is_steep
 add wave -noupdate -expand -group {Input Values} /line_drawer_ctrl_tb/dut/x0_gt_x1
 add wave -noupdate -expand -group {Input Values} /line_drawer_ctrl_tb/dut/y0_lt_y1
+add wave -noupdate -expand -group {Input Values} /line_drawer_ctrl_tb/dut/x_lt_x1
 add wave -noupdate -expand -group {Input Values} /line_drawer_ctrl_tb/dut/error_ge_0
-add wave -noupdate -expand -group {Input Values} /line_drawer_ctrl_tb/dut/x_lt_1
 add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/copy_inputs
 add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/swap_axis
 add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/swap_values
-add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/Initalize
+add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/initialize
 add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/y_step_1
 add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/y_step_neg1
 add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/init_xy
@@ -19,7 +19,7 @@ add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/init_xy_s
 add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/write
 add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/update_error
 add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/incr_x
-add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/Done
+add wave -noupdate -expand -group {Output Values} /line_drawer_ctrl_tb/dut/done
 add wave -noupdate -expand -group {State Variables} /line_drawer_ctrl_tb/dut/ps
 add wave -noupdate -expand -group {State Variables} /line_drawer_ctrl_tb/dut/ns
 TreeUpdate [SetDefaultTree]
@@ -39,4 +39,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ps
 update
-WaveRestoreZoom {0 ps} {1158 ps}
+WaveRestoreZoom {350 ps} {1508 ps}
