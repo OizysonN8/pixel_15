@@ -45,8 +45,8 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 	VGA_framebuffer fb (
 		.clk50			(CLOCK_50), 
 		.reset			(1'b0), 
-		.x(x), 
-		.y(y),
+		.x					(draw_x), 
+		.y					(draw_y),
 		.pixel_color	(SW[0]), // need to modify
 		.pixel_write	(write),
 		.VGA_R, 
@@ -60,12 +60,12 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 		
 	logic write, reset, start;
 	logic [10:0] 	x1, x0, y1, y0;
-	logic [10:0]	x, y;
+	logic [10:0]	draw_x, draw_y;
 				
 	synch s1 (.clk(CLOCK_50), .reset, .in(~KEY[0]), .out(start));
 	synch s2 (.clk(CLOCK_50), .reset, .in(~KEY[1]), .out(reset));
 	line_drawer lines (.clk(CLOCK_50), .reset(reset), .start(start),
-							.x0(x0), .y0(y0), .x1(x1), .y1(y1), .x(x), .y(y), .write(write), .done(LEDR[0]));
+							.x0(x0), .y0(y0), .x1(x1), .y1(y1), .draw_x(draw_x), .draw_y(draw_y), .write(write), .done(LEDR[0]));
 							
 	// Switch between test cases
 	always_ff @(posedge CLOCK_50) begin
@@ -76,9 +76,9 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 			y1 = 240;
 		end else if (SW[3:1] == 3'b001) begin // Vertical Line - DEFUNCT
 			x0 = 320;
-			y0 = 440;
+			y0 = 40;
 			x1 = 320;
-			y1 = 40;
+			y1 = 440;
 		end else if (SW[3:1] == 3'b010) begin // Steep negative slope - DEFUNCT
 			x0 = 420;
 			y0 = 413;
@@ -90,10 +90,10 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 			x1 = 493;
 			y1 = 340;
 		end else if (SW[3:1] == 3'b100) begin // Steep positive slope - DEFUNCT
-			x0 = 420;
-			y0 = 67;
-			x1 = 220;
-			y1 = 413;
+			x0 = 220;
+			y0 = 413;
+			x1 = 420;
+			y1 = 67;
 		end else if (SW[3:1] == 3'b101) begin // Gradual positive slope - DEFUNCT
 			x0 = 147;
 			y0 = 340;

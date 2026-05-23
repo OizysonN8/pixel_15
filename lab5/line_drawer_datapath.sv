@@ -3,18 +3,18 @@ Datapath for line drawer
 */
 module line_drawer_datapath (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x1, y0_lt_y1, error_ge_0,
 									  x_lt_x1, swap_axis, swap_values, initialize, y_step_1, y_step_neg1,
-									  init_xy, init_xy_swapped, update_error, incr_x, x, y);
+									  init_xy, init_xy_swapped, update_error, incr_x, draw_x, draw_y);
 	
 	input logic clk;
 	input logic [10:0] x0, x1, y0, y1; // data in
 	input logic copy_inputs, swap_axis, swap_values, initialize, y_step_1, y_step_neg1,
 					init_xy, init_xy_swapped, update_error, incr_x; // control signals
 	output logic is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_x1; // status signals
-	output logic [10:0] x, y; // data out buses
+	output logic [10:0] draw_x, draw_y; // data out buses
 	
 	// Intermediate signals for Datapath RTL
 	logic [10:0] x0c, x1c, y0c, y1c; // copies of data in
-	logic signed [11:0] deltay, deltax, inter_deltay, error;
+	logic signed [11:0] deltay, deltax, inter_deltay, error, x, y;
 	logic signed [1:0] y_step;
 	
 	// Intermediate signals for Status Signals
@@ -56,24 +56,28 @@ module line_drawer_datapath (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x
 		end
 		if (y_step_1) begin
 			y_step = 2'b01;
+			x = {1'b0, x0c};
+			y = {1'b0, y0c};
 		end
 		if (y_step_neg1) begin
-			y_step = 2'b10;
+			y_step = 2'b11;
+			x = {1'b0, x0c};
+			y = {1'b0, y0c};
 		end
 		if (init_xy) begin
-			x = x0c;
-			y = y0c;
+			draw_x = x[10:0];
+			draw_y = y[10:0];
 		end
 		if (init_xy_swapped) begin
-			x = y0c;
-			y = x0c;
+			draw_x = y[10:0];
+			draw_y = x[10:0];
 		end
 		if (update_error) begin
 			y = y + y_step;
 			error = error - deltax;
 		end
 		if (incr_x) begin
-			x = x + 1'b1;
+			x = x + '1;
 			error = error + deltay;
 		end
 	end  // always_ff

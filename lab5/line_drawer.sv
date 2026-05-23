@@ -16,11 +16,11 @@
  *		done	- flag that line has finished drawing
  *
  */
-module line_drawer(clk, reset, start, x0, y0, x1, y1, x, y, write, done);
+module line_drawer(clk, reset, start, x0, y0, x1, y1, draw_x, draw_y, write, done);
 	input logic clk, reset, start;
 	input logic [10:0]	x0, y0, x1, y1;
 	output logic write, done;
-	output logic [10:0]	x, y;
+	output logic [10:0]	draw_x, draw_y;
 	
 	// status signals
 	logic is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_x1;

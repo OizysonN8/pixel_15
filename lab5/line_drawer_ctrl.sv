@@ -20,7 +20,7 @@ module line_drawer_ctrl (clk, reset, start, is_steep, x0_gt_x1, y0_lt_y1, error_
 	output logic copy_inputs, swap_axis, swap_values, initialize, y_step_1, y_step_neg1, init_xy, init_xy_swapped, write, update_error, incr_x, done;
 	
 	// states
-	enum logic [2:0] {S_Start, S_Swap, S_Init, S_Prep, S_Write, S_Done} ps, ns;
+	enum logic [2:0] {S_Start, S_Swap, S_Init, S_Prep, S_Bullshit, S_Write, S_Done} ps, ns;
 	
 	// controller logic with synchronous reset
 	always_ff @(posedge clk) begin
@@ -34,10 +34,11 @@ module line_drawer_ctrl (clk, reset, start, is_steep, x0_gt_x1, y0_lt_y1, error_
 	always_comb
 		case (ps)
 			S_Start: ns = start ? S_Swap : S_Start;
-			S_Swap: ns = S_Init;
+			S_Swap: ns = S_Bullshit;
+			S_Bullshit: ns = S_Init;
 			S_Init: ns = S_Prep;
 			S_Prep: ns = S_Write;
-			S_Write: ns = x_lt_x1 ? S_Write : S_Done;
+			S_Write: ns = x_lt_x1 ? S_Prep : S_Done;
 			S_Done: ns = start ? S_Done : S_Start;
 		endcase
 		
@@ -45,7 +46,7 @@ module line_drawer_ctrl (clk, reset, start, is_steep, x0_gt_x1, y0_lt_y1, error_
 	assign copy_inputs = start & (ps == S_Start);
 	
 	assign swap_axis = is_steep & (ps == S_Swap);
-	assign swap_values = x0_gt_x1 & (ps == S_Swap);
+	assign swap_values = x0_gt_x1 & (ps == S_Bullshit);
 	
 	assign initialize = ps == S_Init;
 	assign y_step_1 = y0_lt_y1 & (ps == S_Init);

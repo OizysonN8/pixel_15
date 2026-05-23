@@ -6,7 +6,7 @@ module line_drawer_tb ();
 	logic [10:0]	x0, y0, x1, y1;
 	// outputs
 	logic write, done;
-	logic [10:0]	x, y;
+	logic [10:0]	draw_x, draw_y;
 	
 	line_drawer dut (.*);
 	
@@ -19,7 +19,12 @@ module line_drawer_tb ();
 		reset = 1; start = 0; x0 = 11'b00000000000; y0 = 11'b00000000000; x1 = 11'b00000000000; y1 = 11'b00000000000; @(posedge clk);
 		// gradual tests, x changes more than y
 		// positive right, up: num cycles is abs(x1-x0+1)
-		reset = 0; x0 = 11'd320; y0 = 11'd40; x1 = 11'd320; y1 = 11'd440;  @(posedge clk); // (0, 4) to (24, 2)
+		reset = 0; x0 = 11'd220; y0 = 11'd413; x1 = 11'd420; y1 = 11'd67;  @(posedge clk);
+		start = 1; @(posedge clk);
+		start = 0;
+		
+		wait(done);
+		reset = 0; x0 = 11'd147; y0 = 11'd340; x1 = 11'd493; y1 = 11'd140;  @(posedge clk);
 		start = 1; @(posedge clk);
 		start = 0;
 		
