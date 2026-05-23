@@ -18,15 +18,18 @@ module line_drawer_ctrl_tb ();
 																																						 // present states from now on
 		reset = 0;																											  @(posedge clk);  // S_Start
 		reset = 0; start = 1;																							  @(posedge clk);  // S_Start, copy_inputs
-									 is_steep = 1; x0_gt_x1 = 1; y0_lt_y1 = 1; error_ge_0 = 1; x_lt_x1 = 1; @(posedge clk);  // S_Swap, swap axis and values
+									 is_steep = 1; x0_gt_x1 = 1; y0_lt_y1 = 1; error_ge_0 = 1; x_lt_x1 = 1; @(posedge clk);  // S_SwapA, swap axis 
+																																	@(posedge clk);  // S_SwapV, and values
 																																  @(posedge clk);  // S_Init, y_step_1
 																																  @(posedge clk);  // S_Prep, init swapped
 																																  @(posedge clk);  // S_Write, update_error, incr_x
+																																  @(posedge clk);	// S_Prep, init swapped
 																												  x_lt_x1 = 0; @(posedge clk);  // S_Write, update_error, incr_x
 																																  @(posedge clk);  // S_Done
 					  start = 0; 																							  @(posedge clk);  // S_Done																										
 					  start = 1; is_steep = 0; x0_gt_x1 = 0; y0_lt_y1 = 0; error_ge_0 = 0;				@(posedge clk);  // S_Start, copy_inputs
-																																@(posedge clk);  // S_Swap
+																																@(posedge clk);  // S_SwapA
+																																@(posedge clk);  // S_SwapV
 																																@(posedge clk);  // S_Init, y_step_neg1
 																																@(posedge clk);  // S_Prep, init regular
 																																@(posedge clk);  // S_Write, write
