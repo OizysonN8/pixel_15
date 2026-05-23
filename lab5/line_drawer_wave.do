@@ -12,7 +12,7 @@ add wave -noupdate -expand -group {Control Signals} /line_drawer_tb/dut/ctrler/s
 add wave -noupdate -expand -group {Control Signals} /line_drawer_tb/dut/ctrler/swap_values
 add wave -noupdate -expand -group {Control Signals} /line_drawer_tb/dut/ctrler/initialize
 add wave -noupdate -expand -group {Control Signals} /line_drawer_tb/dut/ctrler/y_step_1
-add wave -noupdate -expand -group {Control Signals} -radix binary /line_drawer_tb/dut/ctrler/y_step_neg1
+add wave -noupdate -expand -group {Control Signals} -radix decimal /line_drawer_tb/dut/ctrler/y_step_neg1
 add wave -noupdate -expand -group {Control Signals} /line_drawer_tb/dut/ctrler/init_xy
 add wave -noupdate -expand -group {Control Signals} /line_drawer_tb/dut/ctrler/init_xy_swapped
 add wave -noupdate -expand -group {Control Signals} /line_drawer_tb/dut/ctrler/update_error
@@ -22,8 +22,8 @@ add wave -noupdate -expand -group {Status Signals} /line_drawer_tb/dut/ctrler/x0
 add wave -noupdate -expand -group {Status Signals} /line_drawer_tb/dut/ctrler/y0_lt_y1
 add wave -noupdate -expand -group {Status Signals} /line_drawer_tb/dut/ctrler/error_ge_0
 add wave -noupdate -expand -group {Status Signals} /line_drawer_tb/dut/ctrler/x_lt_x1
-add wave -noupdate -expand -group {Data Out} -radix decimal /line_drawer_tb/draw_x
-add wave -noupdate -expand -group {Data Out} -radix decimal /line_drawer_tb/draw_y
+add wave -noupdate -expand -group {Data Out} -radix decimal /line_drawer_tb/dut/data/x
+add wave -noupdate -expand -group {Data Out} -radix decimal /line_drawer_tb/dut/data/y
 add wave -noupdate -expand -group {Data In (Copies)} -radix decimal /line_drawer_tb/dut/data/x0c
 add wave -noupdate -expand -group {Data In (Copies)} -radix decimal /line_drawer_tb/dut/data/x1c
 add wave -noupdate -expand -group {Data In (Copies)} -radix decimal /line_drawer_tb/dut/data/y0c
@@ -37,14 +37,12 @@ add wave -noupdate -expand -group {Intermediate Signals} /line_drawer_tb/dut/dat
 add wave -noupdate -expand -group {Intermediate Signals} /line_drawer_tb/dut/data/diffy
 add wave -noupdate -expand -group {Intermediate Signals} /line_drawer_tb/dut/data/abs_diffx
 add wave -noupdate -expand -group {Intermediate Signals} /line_drawer_tb/dut/data/abs_diffy
-add wave -noupdate -expand -group {Intermediate Signals} -radix decimal /line_drawer_tb/dut/data/y
-add wave -noupdate -expand -group {Intermediate Signals} -radix decimal /line_drawer_tb/dut/data/x
 add wave -noupdate -expand -group {Status Indicators} /line_drawer_tb/write
 add wave -noupdate -expand -group {Status Indicators} /line_drawer_tb/done
 add wave -noupdate -expand -group {Controller State} /line_drawer_tb/dut/ctrler/ps
 add wave -noupdate -expand -group {Controller State} /line_drawer_tb/dut/ctrler/ns
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {435 ps} 0}
+WaveRestoreCursors {{Cursor 1} {517 ps} 0}
 quietly wave cursor active 1
 configure wave -namecolwidth 273
 configure wave -valuecolwidth 100

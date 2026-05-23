@@ -6,7 +6,7 @@ module line_drawer_tb ();
 	logic [10:0]	x0, y0, x1, y1;
 	// outputs
 	logic write, done;
-	logic [10:0]	draw_x, draw_y;
+	logic [10:0]	x, y;
 	
 	line_drawer dut (.*);
 	

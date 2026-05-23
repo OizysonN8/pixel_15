@@ -3,19 +3,19 @@ Datapath for line drawer
 */
 module line_drawer_datapath (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x1, y0_lt_y1, error_ge_0,
 									  x_lt_x1, swap_axis, swap_values, initialize, y_step_1, y_step_neg1,
-									  init_xy, init_xy_swapped, update_error, incr_x, draw_x, draw_y);
+									  init_xy, init_xy_swapped, update_error, incr_x, x, y);
 	
 	input logic clk;
 	input logic [10:0] x0, x1, y0, y1; // data in
 	input logic copy_inputs, swap_axis, swap_values, initialize, y_step_1, y_step_neg1,
 					init_xy, init_xy_swapped, update_error, incr_x; // control signals
 	output logic is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_x1; // status signals
-	output logic [10:0] draw_x, draw_y; // data out buses
+	output logic [10:0] x, y; // data out buses
 	
 	// Intermediate signals for Datapath RTL
 	logic [10:0] x0c, x1c, y0c, y1c; // copies of data in
-	logic signed [11:0] deltay, deltax, inter_deltay, error, x, y;
-	logic signed [1:0] y_step;
+	logic signed [11:0] deltay, deltax, inter_deltay, error;
+	logic y_step;
 	
 	// Intermediate signals for Status Signals
 	logic signed [11:0] diffx, diffy, abs_diffx, abs_diffy;
@@ -30,7 +30,7 @@ module line_drawer_datapath (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x
 	assign x0_gt_x1 = x0c > x1c;
 	assign y0_lt_y1 = y0c < y1c;
 	assign error_ge_0 = error >= 0;
-	assign x_lt_x1 = x < x1c;
+	assign x_lt_x1 = x0c < x1c;
 	
 	// datapath RTL logic
 	always_ff @(posedge clk) begin
@@ -55,29 +55,29 @@ module line_drawer_datapath (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x
 			error = ~(deltax >> 1) + 12'b1;
 		end
 		if (y_step_1) begin
-			y_step = 2'b01;
-			x = {1'b0, x0c};
-			y = {1'b0, y0c};
+			y_step = 1'b1;
 		end
 		if (y_step_neg1) begin
-			y_step = 2'b11;
-			x = {1'b0, x0c};
-			y = {1'b0, y0c};
+			y_step = 1'b0;
 		end
 		if (init_xy) begin
-			draw_x = x[10:0];
-			draw_y = y[10:0];
+			x = x0c;
+			y = y0c;
 		end
 		if (init_xy_swapped) begin
-			draw_x = y[10:0];
-			draw_y = x[10:0];
+			x = y0c;
+			y = x0c;
 		end
 		if (update_error) begin
-			y = y + y_step;
+			if (y_step) begin
+				y0c = y0c + y_step;
+			end else begin
+				y0c = y0c - 1'b1;
+			end
 			error = error - deltax;
 		end
 		if (incr_x) begin
-			x = x + '1;
+			x0c = x0c + 1'b1;
 			error = error + deltay;
 		end
 	end  // always_ff
