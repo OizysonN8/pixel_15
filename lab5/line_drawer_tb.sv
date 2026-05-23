@@ -5,7 +5,7 @@ module line_drawer_tb ();
 	logic clk, reset, start;
 	logic [10:0]	x0, y0, x1, y1;
 	// outputs
-	logic write, done;
+	logic ready, write, done;
 	logic [10:0]	draw_x, draw_y;
 	
 	line_drawer dut (.*);

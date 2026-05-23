@@ -3,7 +3,8 @@ module line_drawer_ctrl_tb ();
 
 	// logic variables
 	logic clk, reset, start, is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_x1;
-	logic copy_inputs, swap_axis, swap_values, initialize, y_step_1, y_step_neg1, init_xy, init_xy_swapped, write, update_error, incr_x, done;
+	logic ready, copy_inputs, swap_axis, swap_values, initialize, y_step_1, y_step_neg1, set_xy,
+			set_xy_swapped, write, update_error, incr_x, done;
 	
 	// module declarations
 	line_drawer_ctrl dut (.*);

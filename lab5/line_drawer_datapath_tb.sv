@@ -3,7 +3,7 @@ module line_drawer_datapath_tb ();
 
 	logic clk;
 	logic [10:0] x0, x1, y0, y1; // data in
-	logic copy_inputs, swap_axis, swap_values, initialize, y_step_1, y_step_neg1, init_xy, init_xy_swapped,
+	logic copy_inputs, swap_axis, swap_values, initialize, y_step_1, y_step_neg1, set_xy, set_xy_swapped,
 		   update_error, incr_x; // control signals
 	logic is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_x1; // status signals
 	logic [10:0] draw_x, draw_y; // data out
@@ -16,7 +16,7 @@ module line_drawer_datapath_tb ();
 	
 	initial begin
 		x0 = 11'd320; x1 = 11'd320; y0 = 11'd40; y1 = 11'd440; // data in (50,50) -> (600, 600)
-		{copy_inputs, swap_axis, swap_values, initialize, y_step_1, y_step_neg1, init_xy, init_xy_swapped,
+		{copy_inputs, swap_axis, swap_values, initialize, y_step_1, y_step_neg1, set_xy, set_xy_swapped,
 		 update_error, incr_x} <= 10'b0000000000; // initialize all control signals to 0.
 		 @(posedge clk);
 		 
@@ -39,14 +39,14 @@ module line_drawer_datapath_tb ();
 		 else
 			y_step_neg1 <= 1;
 		 if (is_steep)
-			init_xy_swapped <= 1;
+			set_xy_swapped <= 1;
 		 else
-			init_xy <= 1;
+			set_xy <= 1;
 		 @(posedge clk);
 		 
 		 do begin
 			 // S_Write
-			 {initialize,y_step_1, y_step_neg1, init_xy, init_xy_swapped, incr_x, update_error} = 5'b0000000;
+			 {initialize,y_step_1, y_step_neg1, set_xy, set_xy_swapped, incr_x, update_error} = 5'b0000000;
 			 // Deassert all signals from prev state
 			 @(posedge clk); 
 			 
