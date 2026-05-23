@@ -8,7 +8,7 @@ add wave -noupdate -expand -group {Data In} /line_drawer_datapath_tb/dut/y1
 add wave -noupdate -expand -group {Control Signals} /line_drawer_datapath_tb/dut/copy_inputs
 add wave -noupdate -expand -group {Control Signals} /line_drawer_datapath_tb/dut/swap_axis
 add wave -noupdate -expand -group {Control Signals} /line_drawer_datapath_tb/dut/swap_values
-add wave -noupdate -expand -group {Control Signals} /line_drawer_datapath_tb/dut/Initialize
+add wave -noupdate -expand -group {Control Signals} /line_drawer_datapath_tb/initialize
 add wave -noupdate -expand -group {Control Signals} /line_drawer_datapath_tb/dut/y_step_1
 add wave -noupdate -expand -group {Control Signals} /line_drawer_datapath_tb/dut/y_step_neg1
 add wave -noupdate -expand -group {Control Signals} /line_drawer_datapath_tb/dut/init_xy
@@ -36,7 +36,7 @@ add wave -noupdate -expand -group {Intermediate Signals} /line_drawer_datapath_t
 add wave -noupdate -expand -group {Intermediate Signals} /line_drawer_datapath_tb/dut/abs_diffx
 add wave -noupdate -expand -group {Intermediate Signals} /line_drawer_datapath_tb/dut/abs_diffy
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {586 ps} 0}
+WaveRestoreCursors {{Cursor 1} {215 ps} 0}
 quietly wave cursor active 1
 configure wave -namecolwidth 273
 configure wave -valuecolwidth 100

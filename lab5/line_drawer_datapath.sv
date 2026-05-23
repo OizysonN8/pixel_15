@@ -30,7 +30,7 @@ module line_drawer_datapath (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x
 	assign x0_gt_x1 = x0c > x1c;
 	assign y0_lt_y1 = y0c < y1c;
 	assign error_ge_0 = error >= 0;
-	assign x_lt_x1 = x < x1;
+	assign x_lt_x1 = x < x1c;
 	
 	// datapath RTL logic
 	always_ff @(posedge clk) begin

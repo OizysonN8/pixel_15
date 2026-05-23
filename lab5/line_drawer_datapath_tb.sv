@@ -11,11 +11,11 @@ module line_drawer_datapath_tb ();
 	line_drawer_datapath dut (.*);
 	
 	// clock
-	initial clk = 0;
+	initial clk = 1;
    always #50 clk = ~clk;
 	
 	initial begin
-		x0 = 11'b00000110010; x1 = 11'b01001011000; y0 = 11'b00000110010; y1 = 11'b01001011000; // data in (50,50) -> (600, 600)
+		x0 = 11'd320; x1 = 11'd320; y0 = 11'd40; y1 = 11'd440; // data in (50,50) -> (600, 600)
 		{copy_inputs, swap_axis, swap_values, initialize, y_step_1, y_step_neg1, init_xy, init_xy_swapped,
 		 update_error, incr_x} <= 10'b0000000000; // initialize all control signals to 0.
 		 @(posedge clk);
@@ -27,9 +27,9 @@ module line_drawer_datapath_tb ();
 		 // S_Swap
 		 copy_inputs <= 0;
 		 if (is_steep)
-			swap_axis <= 1;
+			swap_axis = 1;
 		 if (x0_gt_x1)
-			swap_values <= 1;
+			swap_values = 1;
 		 @(posedge clk);
 		 
 		 // S_Init

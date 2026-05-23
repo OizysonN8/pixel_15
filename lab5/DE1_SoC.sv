@@ -79,22 +79,22 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 			y0 = 440;
 			x1 = 320;
 			y1 = 40;
-		end else if (SW[3:1] == 3'b010) begin // Steep positive slope - DEFUNCT
+		end else if (SW[3:1] == 3'b010) begin // Steep negative slope - DEFUNCT
 			x0 = 420;
 			y0 = 413;
 			x1 = 220;
 			y1 = 67;
-		end else if (SW[3:1] == 3'b011) begin // Gradual positive slope - DEFUNCT
+		end else if (SW[3:1] == 3'b011) begin // Gradual negative slope - WORKS
 			x0 = 147;
 			y0 = 140;
 			x1 = 493;
 			y1 = 340;
-		end else if (SW[3:1] == 3'b100) begin // Steep negative slope - DEFUNCT
+		end else if (SW[3:1] == 3'b100) begin // Steep positive slope - DEFUNCT
 			x0 = 420;
 			y0 = 67;
 			x1 = 220;
 			y1 = 413;
-		end else if (SW[3:1] == 3'b101) begin // Gradual negative slope - DEFUNCT
+		end else if (SW[3:1] == 3'b101) begin // Gradual positive slope - DEFUNCT
 			x0 = 147;
 			y0 = 340;
 			x1 = 493;

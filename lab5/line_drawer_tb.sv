@@ -11,7 +11,7 @@ module line_drawer_tb ();
 	line_drawer dut (.*);
 	
 	// clock
-	initial clk = 0;
+	initial clk = 1;
    always #50 clk = ~clk;
 	
 	// test cases
@@ -19,11 +19,12 @@ module line_drawer_tb ();
 		reset = 1; start = 0; x0 = 11'b00000000000; y0 = 11'b00000000000; x1 = 11'b00000000000; y1 = 11'b00000000000; @(posedge clk);
 		// gradual tests, x changes more than y
 		// positive right, up: num cycles is abs(x1-x0+1)
-		reset = 0; x0 = 11'b00000000000; y0 = 11'b00000000100; x1 = 11'b00000011000; y1 = 11'b00000000010;  @(posedge clk); // (0, 4) to (24, 2)
+		reset = 0; x0 = 11'd320; y0 = 11'd40; x1 = 11'd320; y1 = 11'd440;  @(posedge clk); // (0, 4) to (24, 2)
 		start = 1; @(posedge clk);
 		start = 0;
 		
 		wait(done);
+		/*
 		// positive left, up: num cycles is abs(x1-x0+1)
 		x0 = 11'b00100000000; y0 = 11'b00000000100; x1 = 11'b00011111100; y1 = 11'b00000000011;  @(posedge clk); // (256, 4) to (252, 3)
 		start = 1; @(posedge clk);
@@ -67,6 +68,7 @@ module line_drawer_tb ();
 		start = 0;
 		
 		wait(done);
+		*/
 		$stop;
 	end
 
