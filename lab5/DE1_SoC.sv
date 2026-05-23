@@ -70,35 +70,35 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 	// Switch between test cases
 	always_ff @(posedge CLOCK_50) begin
 		if (SW[3:1] == 3'b000) begin // Horizontal line - WORKS
-			x0 = 120;
-			y0 = 240;
-			x1 = 520;
+			x1 = 120;
 			y1 = 240;
+			x0 = 520;
+			y0 = 240;
 		end else if (SW[3:1] == 3'b001) begin // Vertical Line - DEFUNCT
-			x0 = 320;
-			y0 = 40;
 			x1 = 320;
-			y1 = 440;
+			y1 = 40;
+			x0 = 320;
+			y0 = 440;
 		end else if (SW[3:1] == 3'b010) begin // Steep negative slope - DEFUNCT
-			x0 = 420;
-			y0 = 413;
-			x1 = 220;
-			y1 = 67;
-		end else if (SW[3:1] == 3'b011) begin // Gradual negative slope - WORKS
-			x0 = 147;
-			y0 = 140;
-			x1 = 493;
-			y1 = 340;
-		end else if (SW[3:1] == 3'b100) begin // Steep positive slope - DEFUNCT
-			x0 = 220;
-			y0 = 413;
 			x1 = 420;
-			y1 = 67;
-		end else if (SW[3:1] == 3'b101) begin // Gradual positive slope - DEFUNCT
-			x0 = 147;
-			y0 = 340;
-			x1 = 493;
+			y1 = 413;
+			x0 = 220;
+			y0 = 67;
+		end else if (SW[3:1] == 3'b011) begin // Gradual negative slope - WORKS
+			x1 = 147;
 			y1 = 140;
+			x0 = 493;
+			y0 = 340;
+		end else if (SW[3:1] == 3'b100) begin // Steep positive slope - DEFUNCT
+			x1 = 220;
+			y1 = 413;
+			x0 = 420;
+			y0 = 67;
+		end else if (SW[3:1] == 3'b101) begin // Gradual positive slope - DEFUNCT
+			x1 = 147;
+			y1 = 340;
+			x0 = 493;
+			y0 = 140;
 		end
 	end
 

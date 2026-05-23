@@ -77,7 +77,7 @@ module line_drawer_datapath (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x
 			error = error - deltax;
 		end
 		if (incr_x) begin
-			x = x + '1;
+			x = x + 2'b01;
 			error = error + deltay;
 		end
 	end  // always_ff
