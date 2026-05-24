@@ -24,11 +24,11 @@ module line_drawer_tb ();
 		start = 0;
 		
 		wait(done);
+		/*
 		reset = 0; x0 = 11'd147; y0 = 11'd340; x1 = 11'd493; y1 = 11'd140;  @(posedge clk);
 		start = 1; @(posedge clk);
 		start = 0;
 		
-		wait(done);
 		/*
 		// positive left, up: num cycles is abs(x1-x0+1)
 		x0 = 11'b00100000000; y0 = 11'b00000000100; x1 = 11'b00011111100; y1 = 11'b00000000011;  @(posedge clk); // (256, 4) to (252, 3)
