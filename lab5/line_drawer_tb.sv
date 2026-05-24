@@ -24,6 +24,11 @@ module line_drawer_tb ();
 		start = 0;
 		
 		wait(done);
+		reset = 0; x0 = 11'd319; y0 = 11'd241; x1 = 11'd321; y1 = 11'd239;  @(posedge clk);
+		start = 1; @(posedge clk);
+		start = 0;
+		
+		wait(done);
 		/*
 		reset = 0; x0 = 11'd147; y0 = 11'd340; x1 = 11'd493; y1 = 11'd140;  @(posedge clk);
 		start = 1; @(posedge clk);

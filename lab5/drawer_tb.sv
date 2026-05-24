@@ -14,9 +14,8 @@ module drawer_tb ();
 	initial begin
 		reset = 1; done = 0; ready = 1; @(posedge clk);
 		reset = 0; 							  @(posedge clk);
-		for (int i = 0; i < 3500; i++) begin
-							  @(posedge clk);
-			done = ~done; ready = ~ready;  @(posedge clk);
+		for (int i = 0; i < 5000; i++) begin
+			done = ~done; ready = ~ready; @(posedge clk);
 			
 		end
 		$stop;

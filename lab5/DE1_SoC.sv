@@ -64,7 +64,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 		.VGA_BLANK_n	(VGA_BLANK_N), 
 		.VGA_SYNC_n		(VGA_SYNC_N));
 				
-	// synch s1 (.clk(CLOCK_50), .reset, .in(~KEY[0]), .out(start));
+	// synch s1 (.clk(clk[whichClock]), .reset, .in(~KEY[0]), .out(start));
 	synch s2 (.clk(CLOCK_50), .reset, .in(~KEY[1]), .out(reset));
 	line_drawer lines (.clk(CLOCK_50), .reset(reset), .ready(ready), .start(start),
 							.x0(x0), .y0(y0), .x1(x1), .y1(y1), .draw_x(draw_x), .draw_y(draw_y), .write(write), .done(done));
