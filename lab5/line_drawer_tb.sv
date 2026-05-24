@@ -19,7 +19,7 @@ module line_drawer_tb ();
 		reset = 1; start = 0; x0 = 11'b00000000000; y0 = 11'b00000000000; x1 = 11'b00000000000; y1 = 11'b00000000000; @(posedge clk);
 		// gradual tests, x changes more than y
 		// positive right, up: num cycles is abs(x1-x0+1)
-		reset = 0; x0 = 11'd220; y0 = 11'd413; x1 = 11'd420; y1 = 11'd67;  @(posedge clk);
+		reset = 0; x0 = 11'd420; y0 = 11'd67; x1 = 11'd220; y1 = 11'd413;  @(posedge clk);
 		start = 1; @(posedge clk);
 		start = 0;
 		
