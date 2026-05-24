@@ -42,18 +42,16 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 	assign HEX4 = '1;
 	assign HEX5 = '1;
 	
-	logic write, reset, ready, start, draw, done;
+	logic write, reset, ready, start, done;
 	logic [10:0] 	x1, x0, y1, y0;
 	logic [10:0]	draw_x, draw_y;
-	
-	drawer star (CLOCK_50, reset, ready, done, start, draw, x0, y0, x1, y1);
 	
 	VGA_framebuffer fb (
 		.clk50			(CLOCK_50), 
 		.reset			(1'b0), 
 		.x					(draw_x), 
 		.y					(draw_y),
-		.pixel_color	(draw), // need to modify
+		.pixel_color	(1'b1),
 		.pixel_write	(write),
 		.VGA_R, 
 		.VGA_G, 
@@ -64,27 +62,27 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 		.VGA_BLANK_n	(VGA_BLANK_N), 
 		.VGA_SYNC_n		(VGA_SYNC_N));
 				
-	// synch s1 (.clk(CLOCK_50), .reset, .in(~KEY[0]), .out(start));
+	synch s1 (.clk(CLOCK_50), .reset, .in(~KEY[0]), .out(start));
 	synch s2 (.clk(CLOCK_50), .reset, .in(~KEY[1]), .out(reset));
 	line_drawer lines (.clk(CLOCK_50), .reset(reset), .ready(ready), .start(start),
 							.x0(x0), .y0(y0), .x1(x1), .y1(y1), .draw_x(draw_x), .draw_y(draw_y), .write(write), .done(done));
 							
 	assign LEDR[9] = ready;
 	assign LEDR[0] = done;
+	
 	// Switch between test cases
-	/*
 	always_ff @(posedge CLOCK_50) begin
 		if (SW[3:1] == 3'b000) begin // Horizontal line - WORKS
 			x1 = 492;
 			y1 = 68;
 			x0 = 148;
 			y0 = 240;
-		end else if (SW[3:1] == 3'b001) begin // Vertical Line - DEFUNCT
+		end else if (SW[3:1] == 3'b001) begin // Vertical Line - WORKS
 			x1 = 148;
 			y1 = 240;
 			x0 = 492;
 			y0 = 412;
-		end else if (SW[3:1] == 3'b010) begin // Steep negative slope - DEFUNCT
+		end else if (SW[3:1] == 3'b010) begin // Steep negative slope - WORKS
 			x1 = 492;
 			y1 = 412;
 			x0 = 320;
@@ -94,18 +92,17 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 			y1 = 68;
 			x0 = 148;
 			y0 = 412;
-		end else if (SW[3:1] == 3'b100) begin // Steep positive slope - DEFUNCT
+		end else if (SW[3:1] == 3'b100) begin // Steep positive slope - WORKS
 			x1 = 148;
 			y1 = 412;
 			x0 = 492;
 			y0 = 68;
-		end else if (SW[3:1] == 3'b101) begin // Gradual positive slope - DEFUNCT
+		end else if (SW[3:1] == 3'b101) begin // Gradual positive slope - WORKS
 			x1 = 147;
 			y1 = 340;
 			x0 = 493;
 			y0 = 140;
 		end
 	end
-	*/
 
 endmodule  // DE1_SoC
