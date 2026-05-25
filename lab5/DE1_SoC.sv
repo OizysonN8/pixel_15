@@ -45,7 +45,8 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 	assign HEX5 = '1;
 	
 	logic write, reset, ready, start, draw, done; // external inputs, status indicators
-	logic [10:0] 	x1, x0, y1, y0; // data in
+	logic busy, reset_start; // status indicators for reset
+	logic [10:0] 	x1, x0, y1, y0, y_reset; // data in
 	logic [10:0]	draw_x, draw_y; // data out
 	
 	drawer star (CLOCK_50, reset, ready, done, start, draw, x0, y0, x1, y1);
@@ -68,8 +69,12 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 				
 	synch s2 (.clk(CLOCK_50), .reset, .in(~KEY[1]), .out(reset));
 	
-	line_drawer lines (.clk(CLOCK_50), .reset(reset), .ready(ready), .start(start),
-							.x0(x0), .y0(y0), .x1(x1), .y1(y1), .draw_x(draw_x), .draw_y(draw_y), .write(write), .done(done));
+	reset_VGA reset_signals (.clk(CLOCK_50), .reset(reset), .done(done), .start(reset_start), .busy(busy), .y(y_reset));
+	
+	
+	line_drawer lines (.clk(CLOCK_50), .reset(1'b0), .ready(ready), .start((busy ? reset_start : start)),
+							.x0((busy ? 11'd0 : x0)), .y0((busy ? y_reset : y0)), .x1((busy ? 11'd639 : x1)), .y1((busy ? y_reset : y1)),
+							.draw_x(draw_x), .draw_y(draw_y), .write(write), .done(done));
 							
 	assign LEDR[9] = ready;
 	assign LEDR[0] = done;

@@ -11,10 +11,10 @@ add wave -noupdate -expand -group {Control Signals} /line_drawer_tb/dut/ctrler/c
 add wave -noupdate -expand -group {Control Signals} /line_drawer_tb/dut/ctrler/swap_axis
 add wave -noupdate -expand -group {Control Signals} /line_drawer_tb/dut/ctrler/swap_values
 add wave -noupdate -expand -group {Control Signals} /line_drawer_tb/dut/ctrler/initialize
-add wave -noupdate -expand -group {Control Signals} /line_drawer_tb/dut/ctrler/set_xy
-add wave -noupdate -expand -group {Control Signals} /line_drawer_tb/dut/ctrler/set_xy_swapped
 add wave -noupdate -expand -group {Control Signals} /line_drawer_tb/dut/ctrler/y_step_1
 add wave -noupdate -expand -group {Control Signals} -radix binary /line_drawer_tb/dut/ctrler/y_step_neg1
+add wave -noupdate -expand -group {Control Signals} /line_drawer_tb/dut/data/set_xy
+add wave -noupdate -expand -group {Control Signals} /line_drawer_tb/dut/data/set_xy_swapped
 add wave -noupdate -expand -group {Control Signals} /line_drawer_tb/dut/ctrler/update_error
 add wave -noupdate -expand -group {Control Signals} /line_drawer_tb/dut/ctrler/incr_x
 add wave -noupdate -expand -group {Status Signals} /line_drawer_tb/dut/ctrler/is_steep
@@ -44,7 +44,7 @@ add wave -noupdate -expand -group {Status Indicators} /line_drawer_tb/done
 add wave -noupdate -expand -group {Controller State} /line_drawer_tb/dut/ctrler/ps
 add wave -noupdate -expand -group {Controller State} /line_drawer_tb/dut/ctrler/ns
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {139256 ps} 0}
+WaveRestoreCursors {{Cursor 1} {70014 ps} 0}
 quietly wave cursor active 1
 configure wave -namecolwidth 273
 configure wave -valuecolwidth 100
@@ -60,4 +60,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ps
 update
-WaveRestoreZoom {139186 ps} {139938 ps}
+WaveRestoreZoom {69786 ps} {70538 ps}
