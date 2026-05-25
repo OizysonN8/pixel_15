@@ -12,7 +12,8 @@ module reset_VGA (
 	);
 	
 	logic init_y, incr_y; /// control signals
-	logic y_ge_480; // status signals
+	logic y_ge_479; // status signals
+	
 	
 	// controller
 	
@@ -28,24 +29,29 @@ module reset_VGA (
 	always_comb
 		case (ps)
 			S_Reset: ns = (reset) ? S_Erase : S_Reset;
-			S_Erase: ns = (done && !y_ge_480) ? S_Finished : S_Erase;
+			S_Erase: ns = (done && y_ge_479) ? S_Finished : S_Erase;
 			S_Finished: ns = (reset) ? S_Finished : S_Reset;
 		endcase
 		
 	assign init_y = (ps == S_Reset) && reset;
-	assign incr_y = (ps == S_Erase) && !y_ge_480;
-	assign busy = (ps == S_Reset) && !reset;
+	assign incr_y = (ps == S_Erase) && done && !y_ge_479;
+	assign busy = (ps != S_Reset) || reset;
+	
+	// Delay start by one cycle so y has updated before line_drawer sees it
+    always_ff @(posedge clk) begin
+        start <= init_y || incr_y;
+    end
 	
 	// datapath
 	
-	assign y_ge_480 = y > 480;
+	assign y_ge_479 = y >= 479;
 	
 	// RTL
 	always_ff @(posedge clk) begin
 		if (init_y)
-			y <= '0;
+			y <= 11'b0;
 		else if (incr_y)
-			y <= y + 1'b1;
+			y <= y + 11'b1;
 	end  // always_ff
 	
 endmodule // reset_VGA

@@ -53,10 +53,10 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 	
 	VGA_framebuffer fb (
 		.clk50			(CLOCK_50), 
-		.reset			(reset), 
+		.reset			(1'b0), 
 		.x					(draw_x), 
 		.y					(draw_y),
-		.pixel_color	(draw), // need to modify
+		.pixel_color	(busy ? 1'b0 : draw), // need to modify
 		.pixel_write	(write),
 		.VGA_R, 
 		.VGA_G, 
@@ -67,7 +67,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 		.VGA_BLANK_n	(VGA_BLANK_N), 
 		.VGA_SYNC_n		(VGA_SYNC_N));
 				
-	synch s2 (.clk(CLOCK_50), .reset, .in(~KEY[1]), .out(reset));
+	synch s2 (.clk(CLOCK_50), .reset(1'b0), .in(~KEY[1]), .out(reset));
 	
 	reset_VGA reset_signals (.clk(CLOCK_50), .reset(reset), .done(done), .start(reset_start), .busy(busy), .y(y_reset));
 	
@@ -77,6 +77,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 							.draw_x(draw_x), .draw_y(draw_y), .write(write), .done(done));
 							
 	assign LEDR[9] = ready;
+	assign LEDR[8] = busy; // busy sanity check
 	assign LEDR[0] = done;
 
 endmodule  // DE1_SoC
