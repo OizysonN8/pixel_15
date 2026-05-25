@@ -71,6 +71,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 	assign LEDR[0] = done;
 	
 	// Switch between test cases
+	/*
 	always_ff @(posedge CLOCK_50) begin
 		if (SW[3:1] == 3'b000) begin // Horizontal line - WORKS
 			x1 = 492;
@@ -104,5 +105,25 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 			y0 = 140;
 		end
 	end
+	*/
+	
+	always_ff @(posedge CLOCK_50) begin
+    if (SW[3:1] == 3'b000) begin // Star 7 - Line 1 (steep positive slope)
+        x0 = 320; y0 = 36;
+        x1 = 440; y1 = 405;
+    end else if (SW[3:1] == 3'b001) begin // Star 7 - Line 2 (gradual negative slope)
+        x0 = 440; y0 = 405;
+        x1 = 126; y1 = 177;
+    end else if (SW[3:1] == 3'b010) begin // Star 7 - Line 3 (horizontal)
+        x0 = 126; y0 = 177;
+        x1 = 514; y1 = 177;
+    end else if (SW[3:1] == 3'b011) begin // Star 7 - Line 4 (gradual positive slope)
+        x0 = 514; y0 = 177;
+        x1 = 200; y1 = 405;
+    end else if (SW[3:1] == 3'b100) begin // Star 7 - Line 5 (steep negative slope)
+        x0 = 200; y0 = 405;
+        x1 = 320; y1 = 36;
+    end
+end
 
 endmodule  // DE1_SoC
