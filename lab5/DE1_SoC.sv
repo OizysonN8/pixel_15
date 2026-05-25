@@ -50,7 +50,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 	
 	VGA_framebuffer fb (
 		.clk50			(CLOCK_50), 
-		.reset			(1'b0), 
+		.reset			(reset), 
 		.x					(draw_x), 
 		.y					(draw_y),
 		.pixel_color	(draw), // need to modify

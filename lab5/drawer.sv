@@ -7,7 +7,7 @@ module drawer (clk, reset, ready, done, start, draw, x0, y0, x1, y1);
 	output logic start, draw;
 	output logic [10:0] x1, x0, y1, y0;
 	// FSM states
-	enum logic [3:0] {ONE = 4'b0000, TWO = 4'b0001, THREE = 4'b0010, FOUR = 4'b0011, FIVE = 4'b0100, SIX = 4'b0101, SEVEN = 4'b0110, EIGHT = 4'b0111, NINE = 4'b1000, TEN = 4'b1001, ERASE = 4'b1010, INCR = 4'b1011, RESTART = 4'b1100} ps, ns;
+	enum logic [3:0] {ONE, TWO, THREE, FOUR, FIVE, SIX, SEVEN, EIGHT, NINE, TEN, ERASE, INCR, RESTART, HOLD} ps, ns;
 	// declaration of arrays and binary logic
 	logic [10:0] x_star_values [4:0];
 	logic [10:0] y_star_values [4:0];
@@ -15,6 +15,7 @@ module drawer (clk, reset, ready, done, start, draw, x0, y0, x1, y1);
 	logic [10:0] y_sparkle_values [9:0];
 	logic [10:0] changer;
 	logic draw_star;
+	logic [7:0] del;
 	
 	// hard coded star values
 	// verilog hated it when I assigned all the variables in one line;
@@ -33,8 +34,8 @@ module drawer (clk, reset, ready, done, start, draw, x0, y0, x1, y1);
 	// hard coded sparkle values
 	assign x_sparkle_values[0] = 11'd341 + changer;
 	assign x_sparkle_values[1] = 11'd376 + changer;
-	assign x_sparkle_values[2] = 11'd319 - changer;
-	assign x_sparkle_values[3] = 11'd284 - changer;
+	assign x_sparkle_values[2] = 11'd299 - changer;
+	assign x_sparkle_values[3] = 11'd264 - changer;
 	assign x_sparkle_values[4] = 11'd341 + changer;
 	assign x_sparkle_values[5] = 11'd376 + changer;
 	assign x_sparkle_values[6] = 11'd320;
@@ -48,15 +49,15 @@ module drawer (clk, reset, ready, done, start, draw, x0, y0, x1, y1);
 	assign y_sparkle_values[3] = 11'd240;
 	assign y_sparkle_values[4] = (11'd1)*(x_sparkle_values[4]-11'd320) + 11'd240;
 	assign y_sparkle_values[5] = (11'd1)*(x_sparkle_values[5]-11'd320) + 11'd240;
-	assign y_sparkle_values[6] = 11'd239 - changer;
-	assign y_sparkle_values[7] = 11'd204 - changer;
+	assign y_sparkle_values[6] = 11'd219 - changer;
+	assign y_sparkle_values[7] = 11'd184 - changer;
 	assign y_sparkle_values[8] = -(11'd1)*(x_sparkle_values[8]-11'd320) + 11'd240;
 	assign y_sparkle_values[9] = -(11'd1)*(x_sparkle_values[9]-11'd320) + 11'd240;
 	
 	// draw star or sparkles
 	assign draw_star = ps < SIX? 1'b1 : 1'b0;  // now drawing star
 	// start signal to drawer
-	assign start = ready? 1'b1 : 1'b0;  // start drawing when we aren't changing values
+	assign start = (ready & ps != ERASE & ps != INCR & ps != RESTART & ps != HOLD)? 1'b1 : 1'b0;  // start drawing when we aren't changing values
 	
 	// start and end points
 	assign x0 = (draw_star? x_star_values[ps] : x_sparkle_values[(ps-SIX)*2]); // x start point: draw star or sparkles
@@ -66,6 +67,7 @@ module drawer (clk, reset, ready, done, start, draw, x0, y0, x1, y1);
 	
 	always_comb begin  // state decider
 		case(ps)
+			HOLD: ns = (del == '1)? ONE : HOLD;
 			ONE: ns = (done)? TWO : ONE;
 			TWO: ns = (done)? THREE : TWO;
 			THREE: ns = (done)? FOUR : THREE;
@@ -76,10 +78,9 @@ module drawer (clk, reset, ready, done, start, draw, x0, y0, x1, y1);
 			EIGHT: ns = (done)? NINE : EIGHT;
 			NINE: ns = (done)? TEN : NINE;
 			TEN: ns = (done)? (draw? ERASE : ((11'd171 > changer)? INCR : RESTART)) : TEN;
-			ERASE: ns = ONE;
-			INCR: ns = ONE;
-			RESTART: ns = ONE; // HOLD;
-		default: ns = ps;
+			ERASE: ns = HOLD;
+			INCR: ns = HOLD;
+			RESTART: ns = HOLD; // HOLD;
 		endcase
 	end
 	
@@ -90,6 +91,7 @@ module drawer (clk, reset, ready, done, start, draw, x0, y0, x1, y1);
 			ps = ONE;
 			changer = 11'd0;
 			draw = 1'b1;
+			del = '0;
 		end
 		else begin
 			ps = ns;
@@ -106,6 +108,9 @@ module drawer (clk, reset, ready, done, start, draw, x0, y0, x1, y1);
 		// draw or erase
 		if (ps == ERASE) begin
 			draw = 1'b0;
+		end
+		if (ps == HOLD) begin
+		    del = del + 1'b1;
 		end
 	end  // always_ff
 endmodule

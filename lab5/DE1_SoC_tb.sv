@@ -21,9 +21,12 @@ module DE1_SoC_tb ();
    always #50 CLOCK_50 = ~CLOCK_50;
 	
 	initial begin
-		for (int i = 0; i < 5000; i++) begin
+		KEY = 4'b1101; SW = 10'b0000000000; @(posedge CLOCK_50);
+		KEY = 4'b1111; 							@(posedge CLOCK_50);
+		for (int i = 0; i < 10000; i++) begin
 			@(posedge CLOCK_50);
 		end
+		$stop;
 	end
 	
 endmodule
