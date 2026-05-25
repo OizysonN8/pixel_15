@@ -44,6 +44,7 @@ module line_drawer_ctrl (clk, reset, ready, start, is_steep, x0_gt_x1, y0_lt_y1,
 			S_Write: ns = x_lt_x1 ? S_Prep : S_Done;
 			S_Done: ns = start ? S_Done : S_Start;
 		endcase
+	// always_comb
 		
 	// output assignments
 	assign ready = (ps == S_Start);

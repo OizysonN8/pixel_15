@@ -8,6 +8,7 @@ module line_drawer_datapath_tb ();
 	logic is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_x1; // status signals
 	logic [10:0] draw_x, draw_y; // data out
 	
+	// module instantiation
 	line_drawer_datapath dut (.*);
 	
 	// clock

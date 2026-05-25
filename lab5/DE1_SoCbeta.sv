@@ -22,6 +22,7 @@
 module DE1_SoCbeta (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50, 
 	VGA_R, VGA_G, VGA_B, VGA_BLANK_N, VGA_CLK, VGA_HS, VGA_SYNC_N, VGA_VS);
 	
+	// input and output logic
 	output logic [6:0] HEX0, HEX1, HEX2, HEX3, HEX4, HEX5;
 	output logic [9:0] LEDR;
 	input logic [3:0] KEY;
@@ -36,6 +37,7 @@ module DE1_SoCbeta (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 	output VGA_SYNC_N;
 	output VGA_VS;
 	
+	// HEX displays
 	assign HEX0 = '1;
 	assign HEX1 = '1;
 	assign HEX2 = '1;
@@ -46,7 +48,7 @@ module DE1_SoCbeta (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 	logic write, reset, ready, start, done; // external inputs, status indicators
 	logic [10:0] 	x1, x0, y1, y0; // hard-coded data in
 	logic [10:0]	draw_x, draw_y; // data out
-	
+	// framebuffer
 	VGA_framebuffer fb (
 		.clk50			(CLOCK_50), 
 		.reset			(1'b0), 
@@ -62,9 +64,10 @@ module DE1_SoCbeta (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 		.VGA_VS,
 		.VGA_BLANK_n	(VGA_BLANK_N), 
 		.VGA_SYNC_n		(VGA_SYNC_N));
-				
+	// synchronizers	
 	synch s1 (.clk(CLOCK_50), .reset, .in(~KEY[0]), .out(start));
 	synch s2 (.clk(CLOCK_50), .reset, .in(~KEY[1]), .out(reset));
+	// line drawer
 	line_drawer lines (.clk(CLOCK_50), .reset(reset), .ready(ready), .start(start),
 							.x0(x0), .y0(y0), .x1(x1), .y1(y1), .draw_x(draw_x), .draw_y(draw_y), .write(write), .done(done));
 							

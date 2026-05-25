@@ -1,6 +1,7 @@
 // Test bench for DE1_SoC
 module DE1_SoC_tb ();
 
+	// inputs and outputs
 	logic [6:0] HEX0, HEX1, HEX2, HEX3, HEX4, HEX5;
 	logic [9:0] LEDR;
 	logic [3:0] KEY;
@@ -14,7 +15,7 @@ module DE1_SoC_tb ();
 	logic VGA_HS;
 	logic VGA_SYNC_N;
 	logic VGA_VS;
-	
+	// module instantiation
 	DE1_SoC dut (.*);
 	
 	// clock
@@ -28,6 +29,6 @@ module DE1_SoC_tb ();
 			@(posedge CLOCK_50);
 		end
 		$stop;
-	end
+	end  // initial
 	
 endmodule // DE1_SoC_tb

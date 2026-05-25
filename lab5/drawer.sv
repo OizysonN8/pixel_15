@@ -1,8 +1,17 @@
 /* Module implementation of a growing star animation. Functions most similar to
  * an ASMD, with both a "controller" and "datapath" in this module. 
+ * inputs:
  * clk - takes DE1-SoC's CLOCK_50
  * reset - resets the ASMD to ONE state. 
- * ready - 
+ * ready - ready signal from line drawer to symbolize we're ready to draw a line.
+ * done - done signal from line drawer to symbolzie we're done drawing a line.
+ * outputs:
+ * start - start signal to line drawer to start drawing.
+ * draw - signal to indicate whether to draw a white line or black line.
+ *	x0 	- x coordinate of the first end point
+ *	y0 	- y coordinate of the first end point
+ *	x1 	- x coordinate of the second end point
+ *	y1 	- y coordinate of the second end point
  */
 module drawer (clk, reset, ready, done, start, draw, x0, y0, x1, y1);
 	
@@ -87,7 +96,7 @@ module drawer (clk, reset, ready, done, start, draw, x0, y0, x1, y1);
 			INCR: ns = HOLD;
 			RESTART: ns = HOLD; // HOLD;
 		endcase
-	end
+	end  // always_comb
 	
 	// clock
 	always_ff @(posedge clk) begin
@@ -118,4 +127,4 @@ module drawer (clk, reset, ready, done, start, draw, x0, y0, x1, y1);
 		    del = del + 1'b1;
 		end
 	end  // always_ff
-endmodule
+endmodule  // drawer

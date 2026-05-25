@@ -1,6 +1,6 @@
 /* Top level module of the FPGA that takes the onboard resources 
  * as input and outputs the lines drawn from the VGA port.
- * Implementation of task 3. Features shrinking star algorithms
+ * Implementation of task 3. Features growing star algorithms
  *
  * Inputs:
  *   KEY 			- On board keys of the FPGA
@@ -49,6 +49,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 	logic [10:0] 	x1, x0, y1, y0, y_reset; // data in
 	logic [10:0]	draw_x, draw_y; // data out
 	
+	// star drawer instantiation
 	drawer star (CLOCK_50, reset, ready, done, start, draw, x0, y0, x1, y1);
 	
 	VGA_framebuffer fb (
@@ -67,11 +68,13 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW, CLOCK_50,
 		.VGA_BLANK_n	(VGA_BLANK_N), 
 		.VGA_SYNC_n		(VGA_SYNC_N));
 				
+	// synchronizer
 	synch s2 (.clk(CLOCK_50), .reset(1'b0), .in(~KEY[1]), .out(reset));
 	
+	// clearer
 	reset_VGA reset_signals (.clk(CLOCK_50), .reset(reset), .done(done), .start(reset_start), .busy(busy), .y(y_reset));
 	
-	
+	// line drawer
 	line_drawer lines (.clk(CLOCK_50), .reset(1'b0), .ready(ready), .start((busy ? reset_start : start)),
 							.x0((busy ? 11'd0 : x0)), .y0((busy ? y_reset : y0)), .x1((busy ? 11'd639 : x1)), .y1((busy ? y_reset : y1)),
 							.draw_x(draw_x), .draw_y(draw_y), .write(write), .done(done));

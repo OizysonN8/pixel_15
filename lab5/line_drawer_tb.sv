@@ -9,6 +9,7 @@ module line_drawer_tb ();
 	logic ready, write, done;
 	logic [10:0]	draw_x, draw_y;
 	
+	// module instantiation
 	line_drawer dut (.*);
 	
 	// clock

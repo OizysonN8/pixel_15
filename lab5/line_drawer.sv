@@ -28,9 +28,9 @@ module line_drawer(clk, reset, ready, start, x0, y0, x1, y1, draw_x, draw_y, wri
 	// control signals
 	logic copy_inputs, swap_axis, swap_values, initialize, y_step_1, y_step_neg1, set_xy,
 			set_xy_swapped, update_error, incr_x;
-	
+	// controller instantiation
 	line_drawer_ctrl ctrler (.*);
-	
+	// datapath instantiation
 	line_drawer_datapath data (.*);
 	
 endmodule  // line_drawer

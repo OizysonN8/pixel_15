@@ -3,6 +3,7 @@
  * reset - signal to start the reset
  * done - signal when line_drawer has finished
  * start - signal to line_drawer to write
+ * busy - show we're erasing
  * finished - status indicator that reset is finished
  */
 module reset_VGA (
@@ -32,6 +33,7 @@ module reset_VGA (
 			S_Erase: ns = (done && y_ge_479) ? S_Finished : S_Erase;
 			S_Finished: ns = (reset) ? S_Finished : S_Reset;
 		endcase
+	// always_comb
 		
 	assign init_y = (ps == S_Reset) && reset;
 	assign incr_y = (ps == S_Erase) && done && !y_ge_479;
@@ -40,7 +42,7 @@ module reset_VGA (
 	// Delay start by one cycle so y has updated before line_drawer sees it
     always_ff @(posedge clk) begin
         start <= init_y || incr_y;
-    end
+    end  // always_ff
 	
 	// datapath
 	

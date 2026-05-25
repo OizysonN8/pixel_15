@@ -7,6 +7,7 @@ module drawer_tb ();
 	logic start, draw; 
 	logic [10:0] x1, x0, y1, y0;
 	
+	// module instantiation
 	drawer dut (.*);
 	
 	// clock
@@ -24,4 +25,4 @@ module drawer_tb ();
 	end // initial
 	
 
-endmodule 
+endmodule  // drawer_tb

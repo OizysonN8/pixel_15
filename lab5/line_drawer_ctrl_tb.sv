@@ -6,7 +6,7 @@ module line_drawer_ctrl_tb ();
 	logic ready, copy_inputs, swap_axis, swap_values, initialize, y_step_1, y_step_neg1, set_xy,
 			set_xy_swapped, write, update_error, incr_x, done;
 	
-	// module declarations
+	// module instantiations
 	line_drawer_ctrl dut (.*);
 	
 	// clock
@@ -37,7 +37,7 @@ module line_drawer_ctrl_tb ();
 																																@(posedge clk);  // S_Done
 		$stop;
 																													
-	end
+	end // initial
 	
 	
 	
