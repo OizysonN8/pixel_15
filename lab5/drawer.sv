@@ -34,14 +34,14 @@ module drawer (clk, reset, ready, done, start, draw, x0, y0, x1, y1);
 	// hard coded sparkle values
 	assign x_sparkle_values[0] = 11'd341 + changer;
 	assign x_sparkle_values[1] = 11'd376 + changer;
-	assign x_sparkle_values[2] = 11'd299 - changer;
-	assign x_sparkle_values[3] = 11'd264 - changer;
+	assign x_sparkle_values[2] = 11'd289 - changer;
+	assign x_sparkle_values[3] = 11'd254 - changer;
 	assign x_sparkle_values[4] = 11'd341 + changer;
 	assign x_sparkle_values[5] = 11'd376 + changer;
 	assign x_sparkle_values[6] = 11'd320;
 	assign x_sparkle_values[7] = 11'd320;
-	assign x_sparkle_values[8] = 11'd339 - changer;
-	assign x_sparkle_values[9] = 11'd304 - changer;
+	assign x_sparkle_values[8] = 11'd299 - changer;
+	assign x_sparkle_values[9] = 11'd284 - changer;
 	
 	assign y_sparkle_values[0] = -(11'd1)*(x_sparkle_values[0]-11'd320) + 11'd240;
 	assign y_sparkle_values[1] = -(11'd1)*(x_sparkle_values[1]-11'd320) + 11'd240;
