@@ -1,8 +1,10 @@
+// Test bench for our drawer animation module
+// Simply gives it 5000 clock cycles to cycle
 module drawer_tb ();
 
 	logic clk;
-	logic reset, ready, done;
-	logic start, draw;
+	logic reset, ready, done; // external inputs
+	logic start, draw; 
 	logic [10:0] x1, x0, y1, y0;
 	
 	drawer dut (.*);
@@ -19,7 +21,7 @@ module drawer_tb ();
 			
 		end
 		$stop;
-	end
+	end // initial
 	
 
-endmodule
+endmodule 

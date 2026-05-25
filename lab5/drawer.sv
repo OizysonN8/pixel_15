@@ -1,4 +1,6 @@
-// star animation
+/* Module implementation of a growing star animation. Functions most similar to
+ * an ASMD, with both a "controller" and "datapath" in this module. 
+ */
 module drawer (clk, reset, ready, done, start, draw, x0, y0, x1, y1);
 	
 	// inputs and outputs

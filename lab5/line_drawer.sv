@@ -17,10 +17,10 @@
  *
  */
 module line_drawer(clk, reset, ready, start, x0, y0, x1, y1, draw_x, draw_y, write, done);
-	input logic clk, reset, start;
-	input logic [10:0]	x0, y0, x1, y1;
-	output logic ready, write, done;
-	output logic [10:0]	draw_x, draw_y;
+	input logic clk, reset, start; // external inputs
+	input logic [10:0]	x0, y0, x1, y1; // data in
+	output logic ready, write, done; // status signals
+	output logic [10:0]	draw_x, draw_y; // data out
 	
 	// status signals
 	logic is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_x1;

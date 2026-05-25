@@ -1,7 +1,7 @@
 /*
 Datapath for line drawer
 */
-module line_drawer_datapath (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x1, y0_lt_y1, error_ge_0,
+module line_drawer_datapath_jace (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x1, y0_lt_y1, error_ge_0,
 									  x_lt_x1, swap_axis, swap_values, initialize, y_step_1, y_step_neg1,
 									  set_xy, set_xy_swapped, update_error, incr_x, draw_x, draw_y);
 	
@@ -82,5 +82,5 @@ module line_drawer_datapath (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x
 		end
 	end  // always_ff
 	
-endmodule  // line_drawer
+endmodule  // line_drawer_data_path_jace
 	

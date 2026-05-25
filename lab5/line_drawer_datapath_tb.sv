@@ -62,5 +62,6 @@ module line_drawer_datapath_tb ();
 		 @(posedge clk);
 		
 		$stop;
-	end
+	end // initial
+	
 endmodule  // line_drawer_datapath_tb
