@@ -1,7 +1,8 @@
-/*
-Synchronizes an input with a clock cycle
-Taken from CSE 369
-*/
+/* Synchronizes an input with a clock cycle
+ * Taken from CSE 369
+ * clk - a clock to be synchronized to
+ * reset, in, out
+ */
 module synch (
 	input logic clk, reset, in,
 	output logic out);

@@ -8,7 +8,7 @@ vlog "./line_drawer_ctrl.sv"
 vlog "./line_drawer_datapath.sv"
 vlog "./line_drawer.sv"
 vlog "./line_drawer_tb.sv"
-vlog "./line_drawer_tb_jace.sv"
+# vlog "./line_drawer_tb_jace.sv"
 
 # Call vsim to invoke simulator
 #     Make sure the last item on the line is the name of the

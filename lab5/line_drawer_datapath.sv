@@ -1,14 +1,26 @@
-/*
-Datapath for line drawer
-*/
+/* Datapath for line drawer
+ * inputs: clock signal (clk),
+ * input data: two pairs of end coordinates of a line (x0, y0, x1, y1)
+ * output data: coordinate to be written to (draw_x, draw_y)
+ * signal is line steep? (is_steep), 
+ * starting x coordinate greater than ending x coordinate (x0_gt_x1), 
+ * starting y coordinate greater than ending y coordinate (y0_lt_y1), 
+ * error greater than or equal to zero (error_ge_0), 
+ * x coordinate less than one (x_lt_x1), 
+ * outputs: copy original x0, y0, x1, and y1 values (copy_inputs), swap axis with more of a decrement (swap_axis), 
+ * swap x and y values (swap_values), initialize the drawer (initialize), 
+ * increment y positively (y_step_1), increment y negatively (y_step_neg1), 
+ * initialize x and y regularly (set_xy), initialize x and y with swapped values (set_xy_swapped),
+ * permission to update error (update_error), increment x (incr_x),
+ */
 module line_drawer_datapath (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x1, y0_lt_y1, error_ge_0,
 									  x_lt_x1, swap_axis, swap_values, initialize, y_step_1, y_step_neg1,
-									  init_xy, init_xy_swapped, update_error, incr_x, x, y);
+									  set_xy, set_xy_swapped, update_error, incr_x, draw_x, draw_y);
 	
 	input logic clk;
 	input logic [10:0] x0, x1, y0, y1; // data in
 	input logic copy_inputs, swap_axis, swap_values, initialize, y_step_1, y_step_neg1,
-					init_xy, init_xy_swapped, update_error, incr_x; // control signals
+					set_xy, set_xy_swapped, update_error, incr_x; // control signals
 	output logic is_steep, x0_gt_x1, y0_lt_y1, error_ge_0, x_lt_x1; // status signals
 	output logic [10:0] x, y; // data out buses
 	
@@ -60,6 +72,7 @@ module line_drawer_datapath (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x
 		if (y_step_neg1) begin
 			y_step = 1'b0;
 		end
+<<<<<<< HEAD
 		if (init_xy) begin
 			x = x0c;
 			y = y0c;
@@ -67,6 +80,15 @@ module line_drawer_datapath (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x
 		if (init_xy_swapped) begin
 			x = y0c;
 			y = x0c;
+=======
+		if (set_xy) begin
+			draw_x = x[10:0];
+			draw_y = y[10:0];
+		end
+		if (set_xy_swapped) begin
+			draw_x = y[10:0];
+			draw_y = x[10:0];
+>>>>>>> working-line-drawer
 		end
 		if (update_error) begin
 			if (y_step) begin
@@ -76,8 +98,13 @@ module line_drawer_datapath (clk, x0, x1, y0, y1, copy_inputs, is_steep, x0_gt_x
 			end
 			error = error - deltax;
 		end
+<<<<<<< HEAD
 		if (incr_x) begin
 			x0c = x0c + 1'b1;
+=======
+		if (incr_x) begin
+			x = x + 2'b01;
+>>>>>>> working-line-drawer
 			error = error + deltay;
 		end
 	end  // always_ff
