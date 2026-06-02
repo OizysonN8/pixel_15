@@ -12,9 +12,7 @@ module rendering_engine (game_state, tile_info, R, G, B, x, y, pixel_write)
 	
 	// logic to draw end screen
 	
-	// draw big square
-	// draw select square if applicable
-	// draw small squares (each tile)
+	
 	
 	// mux for R G B x y and pixel_write
 	
