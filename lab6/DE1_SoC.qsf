@@ -690,3 +690,4 @@ set_global_assignment -name SYSTEMVERILOG_FILE vga_files/DE1_SoC.sv
 set_global_assignment -name SYSTEMVERILOG_FILE vga_files/video_driver.sv
 set_global_assignment -name VERILOG_FILE vga_files/altera_up_avalon_video_vga_timing.v
 set_global_assignment -name VERILOG_FILE vga_files/CLOCK25_PLL.v
+set_global_assignment -name SYSTEMVERILOG_FILE board_renderer_ctrl_tb.sv

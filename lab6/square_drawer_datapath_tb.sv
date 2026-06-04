@@ -7,6 +7,7 @@ module square_drawer_datapath_tb ();
 	logic y0c_geq_y1c;
 	logic [10:0] x0c, x1c, y0c, y1c; // copies of data in
 	
+	// module instantiation with ports
 	square_drawer_datapath dut (.*);
 	
 	// clock
