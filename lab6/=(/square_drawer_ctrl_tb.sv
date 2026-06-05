@@ -5,6 +5,7 @@ module square_drawer_ctrl_tb ();
 	logic clk, reset, start, line_rdy, line_done, y0c_geq_y1c;
 	logic copy_inputs, line_start, incr_y0, ready, done;
 	
+	// module instantiation with ports
 	square_drawer_ctrl dut (.*);
 	
 	// clock
