@@ -18,9 +18,9 @@ module DE1_SoCbeta (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
     logic [7:0]  re_R, re_G, re_B;
     logic [10:0] re_x, re_y;
     logic        re_pixel_write;
+	 logic [3:0] relative_pos;
 	 
-	 board_renderer br (CLOCK_50, 3'b100, re_x, re_y, re_R, re_G, re_B);
-	 	  
+	 // board_renderer br (CLOCK_50, 3'b100, x, y, relative_pos);
 
     video_driver #(.WIDTH(640), .HEIGHT(480))
         v1 (.CLOCK_50, .reset, .x, .y, .r, .g, .b,

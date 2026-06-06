@@ -672,35 +672,25 @@ set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[7]
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_SYNC_N
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_VS
 set_global_assignment -name SYSTEMVERILOG_FILE rendering_engine.sv
-set_global_assignment -name QIP_FILE rom16x24.qip
 set_global_assignment -name SYSTEMVERILOG_FILE board_renderer.sv
-<<<<<<< HEAD
-set_global_assignment -name SYSTEMVERILOG_FILE line_drawer.sv
-set_global_assignment -name SYSTEMVERILOG_FILE line_drawer_ctrl.sv
-set_global_assignment -name SYSTEMVERILOG_FILE line_drawer_datapath.sv
-set_global_assignment -name SYSTEMVERILOG_FILE square_drawer_ctrl.sv
-set_global_assignment -name SYSTEMVERILOG_FILE square_drawer_ctrl_tb.sv
-set_global_assignment -name SYSTEMVERILOG_FILE square_drawer_datapath.sv
-set_global_assignment -name SYSTEMVERILOG_FILE square_drawer_datapath_tb.sv
-set_global_assignment -name SYSTEMVERILOG_FILE square_drawer.sv
-set_global_assignment -name SYSTEMVERILOG_FILE square_drawer_tb.sv
-=======
->>>>>>> 41bbf422d7d9446df02d4c3863cbe184bd243e0a
-
-set_global_assignment -name SYSTEMVERILOG_FILE vga_files/DE1_SoC.sv
-set_global_assignment -name SYSTEMVERILOG_FILE vga_files/video_driver.sv
-set_global_assignment -name VERILOG_FILE vga_files/altera_up_avalon_video_vga_timing.v
-<<<<<<< HEAD
 set_global_assignment -name QIP_FILE vga_files/CLOCK25_PLL.qip
 set_global_assignment -name QIP_FILE start_screen_rom.qip
-set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
-=======
 set_global_assignment -name VERILOG_FILE vga_files/CLOCK25_PLL.v
 set_global_assignment -name SYSTEMVERILOG_FILE board_renderer_tb.sv
 set_global_assignment -name MIF_FILE tilecolors.mif
 set_global_assignment -name MIF_FILE selTEST.mif
-set_global_assignment -name QIP_FILE romselfortest.qip
+<<<<<<< HEAD
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+=======
+set_global_assignment -name QIP_FILE romselfortest.qip
+
+set_global_assignment -name SYSTEMVERILOG_FILE vga_files/DE1_SoC.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ram16x4rw.sv
+set_global_assignment -name SYSTEMVERILOG_FILE vga_files/video_driver.sv
+>>>>>>> 58a95e5a6805f39fb7aa3ffd71414f5344b36072
 set_global_assignment -name SYSTEMVERILOG_FILE vga_files/DE1_SoCbeta.sv
-set_global_assignment -name SYSTEMVERILOG_FILE synchModified.sv
->>>>>>> 41bbf422d7d9446df02d4c3863cbe184bd243e0a
+set_global_assignment -name VERILOG_FILE vga_files/altera_up_avalon_video_vga_timing.v
+set_global_assignment -name SYSTEMVERILOG_FILE ram16x1rw.sv
+set_global_assignment -name SYSTEMVERILOG_FILE task2.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rom16x24.sv
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
