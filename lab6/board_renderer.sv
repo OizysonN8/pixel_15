@@ -73,6 +73,3 @@ module board_renderer (clk, num_rows, x, y, r, g, b);
 	
 	
 endmodule  // board_renderer
-	
-	
->>>>>>> 41bbf422d7d9446df02d4c3863cbe184bd243e0a
