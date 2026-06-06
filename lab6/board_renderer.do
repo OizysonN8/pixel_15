@@ -6,8 +6,6 @@ vlib work
 #     their own "vlog" line below.
 vlog "./board_renderer.sv"
 vlog "./board_renderer_tb.sv"
-vlog "./rom16x24.v"
-vlog "./romselfortest.v"
 
 # Call vsim to invoke simulator
 #     Make sure the last item on the line is the name of the
