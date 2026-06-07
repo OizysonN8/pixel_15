@@ -1,31 +1,75 @@
 module rendering_engine (
     input  logic        clk, reset,
     input  logic [1:0]  game_state,
-    input  logic [5:0][4:0] tile_info,
+	 input  logic [3:0]  addr_sel,
     input  logic [9:0]  scan_x,
     input  logic [9:0]  scan_y,
     output logic [7:0]  R, G, B
 );
 
-	 // is_sel from comparing relative_pos to selection location from game state
-	 
-	 logic [3:0] relative_pos, tile_num;
-	 logic within_board, on_tile;
-	 board_renderer rn (3'b100, scan_x, scan_y, relative_pos, within_board, on_tile);
+	 /**********************************
+	  * TOGGLE SCREEN AND COLOUR LOGIC *
+	  **********************************/
+	  
+	 // obtain tile pixel colours
+	 logic [3:0] colour_num, tile_num, ss_colour_num;
+	 logic [23:0] colours;
+	 rom16x24 colourstore (.clk(clk),
+								  .addr(colour_num),
+								  .dout(colours)
+								  );  // input: tile_num output: rgb value to unpack into colours
+	 logic [7:0] inter_r, inter_g, inter_b;
+	 logic [7:0]  board_r, board_g, board_b;
+	 logic [7:0]  ss_R, ss_G, ss_B;
+	 assign inter_r = colours[23:16];
+	 assign inter_g = colours[15:8];
+	 assign inter_b = colours[7:0];
+
+	 // Select colour number and RGB values
+    always_comb begin
+        case (game_state)
+            2'b00 : begin // start screen
+					 colour_num = ss_colour_num;
+                R = ss_R; G = ss_G; B = ss_B;
+            end
+				2'b10 : begin // game screen
+					 colour_num = tile_num;
+                R = board_r; G = board_g; B = board_b;
+            end
+				default : begin 
+					colour_num = tile_num;
+				   R = 8'hFF; B = 8'hFF; G = 8'hFF;
+				end
+        endcase
+    end
+
+	 /*****************************
+	  * LOGIC FOR THE GAME SCREEN *
+	  *****************************/
+	  
+	 logic [3:0] relative_pos;
+	 logic within_board, on_tile, is_sel;
+	 board_renderer rn (
+			.num_rows(3'b100), 
+			.x(scan_x), 
+			.y(scan_y), 
+			.relative_pos(relative_pos), 
+			.within_board(within_board), 
+			.on_tile(on_tile)
+	 );
 	 
 	 // wren, waddr, win from game state
-	 ram16x4rw pos_to_num (wren, relative_pos, waddr, win, tile_num);
+	 ram16x4rw pos_to_num (.wren(),
+								  .raddr(relative_pos),
+								  .waddr(),
+								  .win(),
+								  .rout(tile_num),
+								  .wout()
+                          );
 	 
-	 // obtain tile pixel colors
-	 logic [23:0] colors;
-	 rom16x24 colorstore (tile_num, clk, colors);  // input: tile_num output: rgb value to unpack into colors
-	 logic [7:0] inter_r, inter_g, inter_b;
-	 assign inter_r = colors[23:16];
-	 assign inter_g = colors[15:8];
-	 assign inter_b = colors[7:0];
+	 // is_sel from comparing relative_pos to selection location from game state
+	 assign is_sel = relative_pos == addr_sel;
 	 
-	 // determine board/tile pixel colors
-	 logic [7:0]  board_r, board_g, board_b;
 	 always_comb begin		
 		if (on_tile) begin
 			if (is_sel) begin
@@ -53,73 +97,29 @@ module rendering_engine (
 		end
 	 end
 	 
+	 /******************************
+	  * LOGIC FOR THE START SCREEN *
+	  ******************************/
+	  
 	 // start screen pixel information
-    logic ss_start;
-    logic [7:0]  ss_R, ss_G, ss_B;
-    logic [13:0] ss_addr_next;
-    logic [23:0] ss_data_in;
+    logic [13:0] ss_addr;
 	 
 	 // start screen instantiation
+	 /*
     start_screen_rom ss_rom (
-        .address (ss_addr_next),
+        .address (ss_addr),
         .clock   (clk),
-        .q       (ss_data_in)
+        .q       (ss_colour_num)
     );
-
+	 */
+	 
 	 // fill screen instantiation
     fill_screen fill_scrn (
-        .start_screen (ss_start),
         .reset        (reset),
         .clk          (clk),
-        .data_in      (ss_data_in),
         .scan_x       (scan_x),
         .scan_y       (scan_y),
-        .R            (ss_R),   .G (ss_G),   .B (ss_B),
-        .addr_next    (ss_addr_next)
+        .addr         (ss_addr)
     );
-	
-    assign ss_start = (game_state == 2'b00);
-
-    always_comb begin
-        R = 8'hFF; G = 8'hFF; B = 8'hFF; // default white
-
-        case (game_state)
-            2'b00: begin // start screen
-                R = ss_R; G = ss_G; B = ss_B;
-            end
-            // 2'b01: end screen — add later
-            // 2'b10: gameplay  — add later
-				2'b10: begin // start screen
-                R = board_r; G = board_g; B = board_b;
-            end
-            default: ;
-        endcase
-    end
-	  
-	// romselfortest sksksk (tile_num, clk, is_sel);  // input: tile_num output: binary value indicating is tile selected? into is_sel
-	
-	// datapath RTL logic
-	/*
-	always_ff @(posedge clk) begin
-		r = 8'd0;
-		g = 8'd0;
-		b = 8'd0;
-		if (within_board) begin
-			r = 8'd255;
-			g = 8'd255;
-			b = 8'd255;
-		end
-		if (on_tile) begin
-			r = inter_r;
-			g = inter_g;
-			b = inter_b;
-		end
-		if (is_sel) begin
-			r = 8'd17;
-			g = 8'd85;
-			b = 8'd204;
-		end
-	end
-	*/
 
 endmodule // rendering_engine

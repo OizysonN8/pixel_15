@@ -1,0 +1,31 @@
+`timescale 1 ps / 1 ps
+// Test bench for the rendering engine
+module rendering_engine_tb ();
+	logic        clk, reset;
+	logic [1:0]  game_state;
+	logic [3:0]  addr_sel;
+	logic [9:0]  scan_x;
+	logic [9:0]  scan_y;
+	logic [7:0]  R, G, B;
+
+	// module instantiation
+	rendering_engine dut (.*);
+	
+	// clock
+	initial clk = 1;
+   always #50 clk = ~clk;
+	
+	initial begin
+		reset <= 1; game_state <= 2'b10; addr_sel <= 4'b1111; @(posedge clk);
+		reset <= 0;
+		for (int i = 0; i < 640; i++) begin
+			for (int j = 0; j < 480; j++) begin
+				scan_x = i; scan_y = j; @(posedge clk);
+			end
+		end
+		$stop;
+	end  // initial
+
+
+
+endmodule // rendering_engine_tb

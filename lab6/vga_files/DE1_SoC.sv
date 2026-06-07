@@ -24,8 +24,8 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
     rendering_engine re (
         .clk        (CLOCK_50),
         .reset      (reset),
-        .game_state (2'b00),
-        .tile_info  ('0),
+        .game_state (2'b10),
+		  .addr_sel   (4'b0011),
         .scan_x     (x),        // CHANGED: pass video_driver scan position in
         .scan_y     (y),// CHANGED: zero-extend 9-bit y to 10-bit
         .R          (re_R),   .G (re_G),   .B (re_B)
