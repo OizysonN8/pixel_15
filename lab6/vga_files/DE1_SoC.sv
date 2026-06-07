@@ -15,6 +15,8 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
     logic [7:0] r, g, b;
 
     logic [7:0] re_R, re_G, re_B;
+	 
+	 logic [3:0] relative_pos, tile_num;
 
     video_driver #(.WIDTH(640), .HEIGHT(480))
         v1 (.CLOCK_50, .reset, .x, .y, .r, .g, .b,
@@ -22,14 +24,27 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
             .VGA_CLK, .VGA_HS, .VGA_SYNC_N, .VGA_VS);
 
     rendering_engine re (
-        .clk        (CLOCK_50),
-        .reset      (reset),
-        .game_state (2'b10),
-		  .addr_sel   (4'b0011),
-        .scan_x     (x),        // CHANGED: pass video_driver scan position in
-        .scan_y     (y),// CHANGED: zero-extend 9-bit y to 10-bit
-        .R          (re_R),   .G (re_G),   .B (re_B)
+        .clk          (CLOCK_50),
+        .reset        (reset),
+        .game_state   (2'b10),
+		  .addr_sel     (4'b0011),
+		  .relative_pos (relative_pos),
+		  .tile_num     (tile_num),
+        .scan_x       (x),        // CHANGED: pass video_driver scan position in
+        .scan_y       (y),// CHANGED: zero-extend 9-bit y to 10-bit
+        .R            (re_R),
+		  .G            (re_G),
+		  .B            (re_B)
     );
+	 
+	 // Stored game state
+	 ram16x4rw pos_to_num (.wren(),
+								  .raddr(relative_pos),
+								  .waddr(),
+								  .win(),
+								  .rout(tile_num),
+								  .wout()
+                          );
 
     // CHANGED: combinational — r/g/b respond to x/y within same CLOCK_25 cycle
     assign r = re_R;

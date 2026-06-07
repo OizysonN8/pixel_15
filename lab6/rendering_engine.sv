@@ -1,9 +1,10 @@
 module rendering_engine (
     input  logic        clk, reset,
     input  logic [1:0]  game_state,
-	 input  logic [3:0]  addr_sel,
+	 input  logic [3:0]  addr_sel, tile_num,
     input  logic [9:0]  scan_x,
     input  logic [9:0]  scan_y,
+	 output logic [3:0]  relative_pos, 
     output logic [7:0]  R, G, B
 );
 
@@ -12,7 +13,7 @@ module rendering_engine (
 	  **********************************/
 	  
 	 // obtain tile pixel colours
-	 logic [3:0] colour_num, tile_num, ss_colour_num;
+	 logic [3:0] colour_num, ss_colour_num;
 	 logic [23:0] colours;
 	 rom16x24 colourstore (.clk(clk),
 								  .addr(colour_num),
@@ -47,7 +48,6 @@ module rendering_engine (
 	  * LOGIC FOR THE GAME SCREEN *
 	  *****************************/
 	  
-	 logic [3:0] relative_pos;
 	 logic within_board, on_tile, is_sel;
 	 board_renderer rn (
 			.num_rows(3'b100), 
@@ -57,15 +57,6 @@ module rendering_engine (
 			.within_board(within_board), 
 			.on_tile(on_tile)
 	 );
-	 
-	 // wren, waddr, win from game state
-	 ram16x4rw pos_to_num (.wren(),
-								  .raddr(relative_pos),
-								  .waddr(),
-								  .win(),
-								  .rout(tile_num),
-								  .wout()
-                          );
 	 
 	 // is_sel from comparing relative_pos to selection location from game state
 	 assign is_sel = relative_pos == addr_sel;

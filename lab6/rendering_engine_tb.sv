@@ -3,7 +3,7 @@
 module rendering_engine_tb ();
 	logic        clk, reset;
 	logic [1:0]  game_state;
-	logic [3:0]  addr_sel;
+	logic [3:0]  addr_sel, relative_pos, tile_num;
 	logic [9:0]  scan_x;
 	logic [9:0]  scan_y;
 	logic [7:0]  R, G, B;
