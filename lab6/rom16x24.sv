@@ -35,13 +35,9 @@ module rom16x24 (
     
 	 // Switch into slower clock domain...
 	 // should be registered... but not working when registered
-	 /*
 	 always_ff @(posedge clk)
 		dout <= memory_array[addr];
-	 */
-	
-	 assign dout = memory_array[addr];
-
+	 
 endmodule // rom16x24
 	
 	

@@ -1,5 +1,5 @@
 module rendering_engine (
-    input  logic        clk, reset,
+    input  logic        clk, slow_clk, reset,
     input  logic [1:0]  game_state,
 	 input  logic [3:0]  addr_sel, tile_num,
     input  logic [9:0]  scan_x,
@@ -15,7 +15,7 @@ module rendering_engine (
 	 // obtain tile pixel colours
 	 logic [3:0] colour_num, ss_colour_num, es_colour_num;
 	 logic [23:0] colours;
-	 rom16x24 colourstore (.clk(clk),
+	 rom16x24 colourstore (.clk(slow_clk),
 								  .addr(colour_num),
 								  .dout(colours)
 								  );  // input: tile_num output: rgb value to unpack into colours
@@ -98,7 +98,7 @@ module rendering_engine (
 	  ***************************************/
 	  
     logic [13:0] scr_addr;
-	 /*
+	 
     screen_rom ss_rom (
         .address (scr_addr),
         .clock   (clk),
@@ -110,7 +110,7 @@ module rendering_engine (
         .clock   (clk),
         .q       (es_colour_num)
     );
-	 */
+	 
 	 // fill screen instantiation
     fill_screen fill_scrn (
         .reset        (reset),

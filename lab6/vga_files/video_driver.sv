@@ -1,7 +1,7 @@
 module video_driver
 	#(parameter WIDTH = 640, parameter HEIGHT = 480)
-	(CLOCK_50, reset, x, y, r, g, b, VGA_R, VGA_G, VGA_B, VGA_BLANK_N, VGA_CLK, VGA_HS, VGA_SYNC_N, VGA_VS); 
-	input  logic CLOCK_50;
+	(CLOCK_50, CLOCK_25, reset, x, y, r, g, b, VGA_R, VGA_G, VGA_B, VGA_BLANK_N, VGA_CLK, VGA_HS, VGA_SYNC_N, VGA_VS); 
+	input  logic CLOCK_50, CLOCK_25;
 	input  logic reset;
 	output logic [9:0] x;
 	output logic [8:0] y;
@@ -30,20 +30,10 @@ module video_driver
 	logic vga_data_enable;
 	
 	logic read_enable_last;
-	logic CLOCK_25;
-	logic locked; // ignore - is PLL locked?
 	logic [9:0] xt;
 	logic [8:0] yt;
 	logic [9:0] xd;
 	logic [8:0] yd;
-	
-	// For operation on the hardware, use an onboard PLL (a clock generator).
-	CLOCK25_PLL c25_gen (.refclk(CLOCK_50), .rst(reset), .outclk_0(CLOCK_25), .locked);	
-	// For simulation, comment out the module declaration above and uncomment the lines below.
-	//initial
-	//	CLOCK_25 <= 0;
-	//always @(posedge CLOCK_50)
-	//	CLOCK_25 <= ~CLOCK_25;
 	
 	always @(posedge CLOCK_25) begin
 		if(reset) begin

@@ -1,7 +1,7 @@
 `timescale 1 ps / 1 ps
 // Test bench for the rendering engine
 module rendering_engine_tb ();
-	logic        clk, reset;
+	logic        clk, slow_clk, reset;
 	logic [1:0]  game_state;
 	logic [3:0]  addr_sel, relative_pos, tile_num;
 	logic [9:0]  scan_x;
@@ -14,6 +14,9 @@ module rendering_engine_tb ();
 	// clock
 	initial clk = 1;
    always #50 clk = ~clk;
+	
+	initial slow_clk = 1;
+	always #100 slow_clk = ~slow_clk;
 	
 	initial begin
 		reset <= 1; game_state <= 2'b10; addr_sel <= 4'b1111; @(posedge clk);
