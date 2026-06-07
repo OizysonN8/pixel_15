@@ -13,7 +13,7 @@ module rendering_engine (
 	  **********************************/
 	  
 	 // obtain tile pixel colours
-	 logic [3:0] colour_num, ss_colour_num;
+	 logic [3:0] colour_num, ss_colour_num, es_colour_num;
 	 logic [23:0] colours;
 	 rom16x24 colourstore (.clk(clk),
 								  .addr(colour_num),
@@ -22,6 +22,7 @@ module rendering_engine (
 	 logic [7:0] inter_r, inter_g, inter_b;
 	 logic [7:0]  board_r, board_g, board_b;
 	 logic [7:0]  ss_R, ss_G, ss_B;
+	 logic [7:0]  es_R, es_G, es_B;
 	 assign inter_r = colours[23:16];
 	 assign inter_g = colours[15:8];
 	 assign inter_b = colours[7:0];
@@ -33,9 +34,13 @@ module rendering_engine (
 					 colour_num = ss_colour_num;
                 R = ss_R; G = ss_G; B = ss_B;
             end
-				2'b10 : begin // game screen
+				2'b01 : begin // game screen
 					 colour_num = tile_num;
                 R = board_r; G = board_g; B = board_b;
+            end
+				2'b10 : begin // end screen
+					 colour_num = es_colour_num;
+                R = es_R; G = es_G; B = es_B;
             end
 				default : begin 
 					colour_num = tile_num;
@@ -88,29 +93,31 @@ module rendering_engine (
 		end
 	 end
 	 
-	 /******************************
-	  * LOGIC FOR THE START SCREEN *
-	  ******************************/
+	 /***************************************
+	  * LOGIC FOR THE START AND END SCREENS *
+	  ***************************************/
 	  
-	 // start screen pixel information
-    logic [13:0] ss_addr;
-	 
-	 // start screen instantiation
+    logic [13:0] scr_addr;
 	 /*
-    start_screen_rom ss_rom (
-        .address (ss_addr),
+    screen_rom ss_rom (
+        .address (scr_addr),
         .clock   (clk),
         .q       (ss_colour_num)
     );
-	 */
 	 
+	 screen_rom es_rom (
+        .address (scr_addr),
+        .clock   (clk),
+        .q       (es_colour_num)
+    );
+	 */
 	 // fill screen instantiation
     fill_screen fill_scrn (
         .reset        (reset),
         .clk          (clk),
         .scan_x       (scan_x),
         .scan_y       (scan_y),
-        .addr         (ss_addr)
+        .addr         (scr_addr)
     );
 
 endmodule // rendering_engine

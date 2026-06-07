@@ -26,7 +26,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
     rendering_engine re (
         .clk          (CLOCK_50),
         .reset        (reset),
-        .game_state   (2'b10),
+        .game_state   (2'b01),
 		  .addr_sel     (4'b0011),
 		  .relative_pos (relative_pos),
 		  .tile_num     (tile_num),
@@ -38,10 +38,10 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
     );
 	 
 	 // Stored game state
-	 ram16x4rw pos_to_num (.wren(),
+	 ram16x4rw pos_to_num (.wren('0),
 								  .raddr(relative_pos),
-								  .waddr(),
-								  .win(),
+								  .waddr('0),
+								  .win('0),
 								  .rout(tile_num),
 								  .wout()
                           );
