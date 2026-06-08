@@ -37,7 +37,7 @@ module game_state_ctrl (
 		case (ps)
 			S_Idle: ns = start? S_Ck_Win : S_Idle;
 			S_Ck_Win: ns = curr_gt_prev_by_1? (addr_eq_15 & curr_eq_15? S_Win : S_Ck_Win) : S_Find_Blk;
-			S_Win: ns = start? S_Win : S_Idle;
+			S_Win: ns = start? S_Idle : S_Win;
 			S_Find_Blk: ns = curr_eq_15? S_Options : S_Find_Blk;
 			S_Options: ns = S_Select;
 			S_Select: ns = ck_valid? (switch_sel? S_Select : (select? S_Swap_R : S_Select)) : S_Select;
