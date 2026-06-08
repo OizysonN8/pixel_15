@@ -10,6 +10,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 	output VGA_BLANK_N, VGA_CLK, VGA_HS, VGA_SYNC_N, VGA_VS;
 
 	logic reset, start, switch_sel, select;
+	logic reset_inter, start_inter, switch_sel_inter, select_inter;
 	logic CLOCK_25;
 	logic [9:0] x;  // sc;an x from video_driver — fed into rendering_engine
 	logic [8:0] y;  // scan y from video_driver — fed into rendering_engine
@@ -23,22 +24,42 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 	synch rt (.clk(CLOCK_50), 
 				 .reset('0), 
 				 .in(~KEY[3]),
-				 .out(reset));
+				 .out(reset_inter));
+				 
+	pulse rtp (.clk(CLOCK_50), 
+			 .reset('0), 
+			 .in(reset_inter),
+			 .out(reset));
 	
 	synch st (.clk(CLOCK_50), 
 				 .reset('0), 
 				 .in(~KEY[2]),
-				 .out(start));
+				 .out(start_inter));
+	
+	pulse stp (.clk(CLOCK_50), 
+			 .reset('0), 
+			 .in(start_inter),
+			 .out(start));
 	
 	synch sl (.clk(CLOCK_50), 
 				 .reset('0), 
 				 .in(~KEY[1]),
-				 .out(switch_sel));
+				 .out(switch_sel_inter));
+				 
+	pulse slp (.clk(CLOCK_50), 
+			 .reset('0), 
+			 .in(switch_sel_inter),
+			 .out(switch_sel));
 	
 	synch sel (.clk(CLOCK_50), 
 				 .reset('0), 
 				 .in(~KEY[0]),
-				 .out(select));
+				 .out(select_inter));
+				 
+	pulse selp (.clk(CLOCK_50), 
+			 .reset('0), 
+			 .in(select_inter),
+			 .out(select));
 				 
 	logic start_screen, game_screen, win_screen;
 	logic [1:0] do_what;
