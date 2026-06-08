@@ -9,9 +9,9 @@ module fill_screen (
 	);
 
 	always_comb begin
-		if (scan_x > 192 && scan_x < 448 && scan_y > 175 && scan_y < 303) begin
+		if (scan_x >= 192 && scan_x < 448 && scan_y >= 176 && scan_y < 304) begin
 		// if coordinate is within smaller frame
-			addr = (scan_x - 192) + (scan_y - 175) * 256;
+			addr = 15'((scan_x - 192) + (scan_y - 176) * 10'd256);
 		end else begin
 			addr = 14'b0;
 		end
