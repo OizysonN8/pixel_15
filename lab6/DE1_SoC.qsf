@@ -685,6 +685,13 @@ set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_RO
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_global_assignment -name MIF_FILE start_screen.mif
 set_global_assignment -name MIF_FILE end_screen.mif
-set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
 set_global_assignment -name QIP_FILE start_screen_rom.qip
 set_global_assignment -name QIP_FILE end_screen_rom.qip
+set_global_assignment -name SYSTEMVERILOG_FILE game_state_ctrl.sv
+set_global_assignment -name SYSTEMVERILOG_FILE game_state_ctrl_tb.sv
+set_global_assignment -name SYSTEMVERILOG_FILE game_state_datapath.sv
+set_global_assignment -name SYSTEMVERILOG_FILE game_state_datapath_tb.sv
+set_global_assignment -name SYSTEMVERILOG_FILE synch.sv
+set_global_assignment -name SYSTEMVERILOG_FILE DE1_SoC_tb.sv
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name SYSTEMVERILOG_FILE ram16x4rw_tb.sv

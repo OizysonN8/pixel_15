@@ -15,15 +15,14 @@ module game_state_datapath (
 	output logic curr_gt_prev_by_1, 
 					addr_eq_15, curr_eq_15, 
 					blk_top_row, blk_r_col, blk_bot_row, blk_l_col, 
-					ck_valid, switch_sel, select,	
-	output logic [4:0] prev,
-	output logic [3:0] addr, addr_sel, tile_num_out, 
-	output logic [1:0] option_num,
-	output logic wren
+					ck_valid,
 	
-					 
+	output logic [3:0] addr, addr_sel, tile_num_out, 
+	output logic wren
 );
+	logic [4:0] prev;
 	logic [3:0] options [0:3];
+	logic [1:0] option_num;
 	logic [3:0] addr_temp, valid, tile_num_temp;
 	
 	
@@ -39,7 +38,7 @@ module game_state_datapath (
 	   end
 		if (incr_addr) begin
 			addr <= addr + 1'b1;
-			prev <= tile_num_in;
+			prev <= {1'b0, tile_num_in};
 	   end
 		if (load_temp) begin
 			addr_temp <= addr;
