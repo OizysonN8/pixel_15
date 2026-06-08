@@ -18,7 +18,7 @@ module fourLFSR_tb ();
     // in your simulation.
     reset <= 1; 			@(posedge clk);
 	 reset <= 0;			@(posedge clk);
-	 for (int i = 0; i < 16; i++) begin
+	 for (int i = 0; i < 19; i++) begin
 								@(posedge clk);
 	 end
     $stop;  // pause the simulation

@@ -16,9 +16,14 @@ module fourLFSR (
 	assign out = ps;
 	assign beginning = (ps == 4'b0000);
 
-	always_ff @(posedge clk)
-	if (reset)
-		ps <= 4'b0000;
-	else
-		ps <= ns;
+	always_ff @(posedge clk) begin
+		if (reset)
+			ps <= 4'b0000;
+		else if (ps == 4'b1000)
+			ps <= 4'b1111;
+		else if (ps == 4'b1111)
+			ps <= 4'b0000;
+		else	
+			ps <= ns;
+	end  // always_ff
 endmodule    // fourLFSR
