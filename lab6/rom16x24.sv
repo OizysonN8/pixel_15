@@ -15,21 +15,21 @@ module rom16x24 (
     
     // Initialize memory array from MIF data
     initial begin
-			memory_array[0]  = 24'hF4CCCC; // Light pink
-			memory_array[1]  = 24'hEA9999; // Soft red/pink
-			memory_array[2]  = 24'hE06666; // Medium red
-			memory_array[3]  = 24'hCC0000; // Dark red
-			memory_array[4]  = 24'hFFF2CC; // Light yellow
-			memory_array[5]  = 24'hFFE599; // Soft yellow
-			memory_array[6]  = 24'hFFD966; // Medium yellow
-			memory_array[7]  = 24'hF1C232; // Dark yellow/gold
-			memory_array[8]  = 24'hFCE5CD; // Light peach/orange
-			memory_array[9]  = 24'hF9CB9C; // Soft orange
-			memory_array[10] = 24'hF6B26B; // Medium orange
-			memory_array[11] = 24'hE69138; // Dark orange
-			memory_array[12] = 24'hD9EAD3; // Light green
-			memory_array[13] = 24'hB6D7A8; // Soft green
-			memory_array[14] = 24'h93C47D; // Medium green
+			memory_array[ 0] = 24'hD9C9F0; // Light purple
+			memory_array[ 1] = 24'hA07DC4; // Soft purple
+			memory_array[ 2] = 24'h6B4FA0; // Medium purple
+			memory_array[ 3] = 24'h4B2E83; // UW Spirit purple (dark)
+			memory_array[ 4] = 24'hF5EFDC; // Light gold/cream
+			memory_array[ 5] = 24'hE0CFA9; // Soft gold
+			memory_array[ 6] = 24'hC9B687; // Medium gold
+			memory_array[ 7] = 24'hB7A57A; // UW Husky gold (dark)
+			memory_array[ 8] = 24'hFDE8F6; // Very light pink (near white-pink)
+			memory_array[ 9] = 24'hF4A8DC; // Soft pink (clearly pastel)
+			memory_array[10] = 24'hEE68C0; // Medium pink (vivid mid)
+			memory_array[11] = 24'hE93CAC; // UW Accent pink (full neon)
+			memory_array[12] = 24'hDEFAF9; // Very light teal (near white-teal)
+			memory_array[13] = 24'h86E8E4; // Soft teal (clearly pastel)
+			memory_array[14] = 24'h2AD2C9; // UW Accent teal (full neon)
 			memory_array[15] = 24'hFFFFFF; // White
     end
     

@@ -22,6 +22,7 @@ ADDRESS_RADIX=UNS;
 DATA_RADIX=HEX;
 
 CONTENT BEGIN
-	0    :   01;
-	[1..255]  :   00;
+	[0..132]  :   00;
+	133  :   05;
+	[134..255]  :   00;
 END;
