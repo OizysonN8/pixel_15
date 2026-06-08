@@ -7,8 +7,8 @@ add wave -noupdate /fourLFSR_tb/dut/ps
 add wave -noupdate /fourLFSR_tb/dut/ns
 add wave -noupdate /fourLFSR_tb/dut/beginning
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {0 ps} 0}
-quietly wave cursor active 0
+WaveRestoreCursors {{Cursor 1} {209 ps} 0}
+quietly wave cursor active 1
 configure wave -namecolwidth 150
 configure wave -valuecolwidth 100
 configure wave -justifyvalue left
