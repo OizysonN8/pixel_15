@@ -61,7 +61,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 			 .in(select_inter),
 			 .out(select));
 			 
-	fourLFSR (.clk(CLOCK_50), 
+	fourLFSR random_four (.clk(CLOCK_50), 
 			    .reset(reset),
 				 .out(lfsr_out));
 				 
