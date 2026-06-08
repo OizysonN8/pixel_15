@@ -9,7 +9,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 	output [7:0] VGA_R, VGA_G, VGA_B;
 	output VGA_BLANK_N, VGA_CLK, VGA_HS, VGA_SYNC_N, VGA_VS;
 
-	logic reset;
+	logic reset, start, switch_sel, select;
 	logic CLOCK_25;
 	logic [9:0] x;  // sc;an x from video_driver — fed into rendering_engine
 	logic [8:0] y;  // scan y from video_driver — fed into rendering_engine
@@ -17,15 +17,61 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 
 	logic [7:0] re_R, re_G, re_B;
 
-	logic [3:0] relative_pos, tile_num;
+	logic [3:0] relative_pos, tile_num, addr, addr_sel, tile_num_out, tile_num_in;
+	logic wren;
+	
+	synch rt (.clk(CLOCK_50), 
+				 .reset('0), 
+				 .in(~KEY[3]),
+				 .out(reset));
+	
+	synch st (.clk(CLOCK_50), 
+				 .reset('0), 
+				 .in(~KEY[2]),
+				 .out(start));
+	
+	synch sl (.clk(CLOCK_50), 
+				 .reset('0), 
+				 .in(~KEY[1]),
+				 .out(switch_sel));
+	
+	synch sel (.clk(CLOCK_50), 
+				 .reset('0), 
+				 .in(~KEY[0]),
+				 .out(select));
+				 
+	logic start_screen, game_screen, win_screen;
+	logic [1:0] do_what;
+	
+	always_comb
+		case({start_screen, game_screen, win_screen})
+			3'b100: do_what = 2'b00;
+			3'b010: do_what = 2'b01;
+			3'b001: do_what = 2'b10;
+			default do_what = 2'b00;
+		endcase
+	// always_comb
+	
+	game_state state (.clk(CLOCK_50), 
+				  .reset(reset), 
+				  .start(start),
+				  .switch_sel(switch_sel),
+				  .select(select),
+				  .tile_num_in(tile_num_in),
+				  .start_screen(start_screen), 
+				  .game_screen(game_screen), 
+				  .win_screen(win_screen),
+				  .addr(addr), 
+				  .addr_sel(addr_sel),
+				  .tile_num_out(tile_num_out), 
+				  .wren(wren)
+					);
 	 
 	// For operation on the hardware, use an onboard PLL (a clock generator).
-	CLOCK25_PLL c25_gen (.refclk(CLOCK_50), .rst(reset), .outclk_0(CLOCK_25), .locked());	
+	// CLOCK25_PLL c25_gen (.refclk(CLOCK_50), .rst(reset), .outclk_0(CLOCK_25), .locked());	
 	// For simulation, comment out the module declaration above and uncomment the lines below.
-	//initial
-	//	CLOCK_25 <= 0;
-	//always @(posedge CLOCK_50)
-	//	CLOCK_25 <= ~CLOCK_25;
+	initial CLOCK_25 <= 0;
+	always @(posedge CLOCK_50) CLOCK_25 <= ~CLOCK_25;
 
 	video_driver #(.WIDTH(640), .HEIGHT(480))
 	  v1 (.CLOCK_50, .CLOCK_25, .reset, .x, .y, .r, .g, .b,
@@ -36,8 +82,8 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 	  .clk          (CLOCK_50),
 	  .slow_clk		 (CLOCK_25),
 	  .reset        (reset),
-	  .game_state   (SW[1:0]),
-	  .addr_sel     (4'b0011),
+	  .game_state   (do_what),
+	  .addr_sel     (addr_sel),
 	  .relative_pos (relative_pos),
 	  .tile_num     (tile_num),
 	  .scan_x       (x),        // CHANGED: pass video_driver scan position in
@@ -46,14 +92,15 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 	  .G            (re_G),
 	  .B            (re_B)
 	);
-
+	
 	// Stored game state
-	ram16x4rw pos_to_num (.wren('0),
+	ram16x4rw pos_to_num (.clk(CLOCK_50),
+							  .wren(wren),
 							  .raddr(relative_pos),
-							  .waddr('0),
-							  .win('0),
+							  .waddr(addr),
+							  .win(tile_num_out),
 							  .rout(tile_num),
-							  .wout()
+							  .wout(tile_num_in)
 							  );
 
 	// CHANGED: combinational — r/g/b respond to x/y within same CLOCK_25 cycle
@@ -63,6 +110,5 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 
 	assign HEX0 = '1; assign HEX1 = '1; assign HEX2 = '1;
 	assign HEX3 = '1; assign HEX4 = '1; assign HEX5 = '1;
-	assign reset = 0;
 
 	endmodule  // DE1_SoC
