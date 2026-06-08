@@ -44,10 +44,10 @@ module game_state_ctrl_tb ();
 					  bigolbus = 11'b00000000011; @(posedge clk);  // S_Ck_Win
 					  bigolbus = 11'b00000000111; @(posedge clk);  // S_Ck_Win, incr_addr
 					  bigolbus = 11'b00000001011; @(posedge clk);  // S_Ck_Win, incr_addr
-					  bigolbus = 11'b00000001111; @(posedge clk);  // S_Ck_Win
+					  bigolbus = 11'b00000001110; @(posedge clk);  // S_Ck_Win
 					  // win case
 															@(posedge clk);  // S_Win
-					  bigolbus = 11'b00000001110; @(posedge clk);  // S_Win
+					  bigolbus = 11'b00000001111; @(posedge clk);  // S_Win
 					  bigolbus = 11'b00000000001; @(posedge clk);  // S_Idle
 					  // not win case
 					  bigolbus = 11'b00000000001; @(posedge clk);  // S_Ck_Win, init_addr_find
