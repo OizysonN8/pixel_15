@@ -24,7 +24,7 @@ module DE1_SoC_tb ();
    always #50 CLOCK_50 = ~CLOCK_50;
 	
 	initial begin
-		KEY = 4'b0111; SW = 10'b0000000000; @(posedge CLOCK_50);
+		KEY = 4'b0111; SW = 10'b0000000001; @(posedge CLOCK_50);
 		KEY = 4'b1111; 							@(posedge CLOCK_50);
 		KEY = 4'b1011; 							@(posedge CLOCK_50);
 		KEY = 4'b1111; 							@(posedge CLOCK_50);

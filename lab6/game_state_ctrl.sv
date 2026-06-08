@@ -15,9 +15,9 @@ module game_state_ctrl (
 					 read, 
 					 read_and_write,
 					 almost,
-					 end_turn
-					 
-);
+					 end_turn			 
+	);
+	
 	// addr = relative position
 	// tile_num = num
 	
@@ -36,7 +36,7 @@ module game_state_ctrl (
 	always_comb
 		case (ps)
 			S_Idle: ns = start ? (randomize ? S_Randomize : S_Ck_Win) : S_Idle;
-			S_Random: ns = addr_eq_15 ? S_Ck_Win : S_Randomize;
+			S_Randomize: ns = addr_eq_15 ? S_Ck_Win : S_Randomize;
 			S_Ck_Win: ns = curr_gt_prev_by_1? (addr_eq_15 & curr_eq_15? S_Win : S_Ck_Win) : S_Find_Blk;
 			S_Win: ns = start? S_Idle : S_Win;
 			S_Find_Blk: ns = curr_eq_15? S_Options : S_Find_Blk;

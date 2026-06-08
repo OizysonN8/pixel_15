@@ -1,6 +1,7 @@
 module game_state_datapath_tb ();
 
 	logic clk, start_timer, init_addr_ck, 
+					 init_addr_rand,
 					 init_addr_find, 
 					 incr_addr, load_temp,
 					 top_valid, top_not_valid, load_top, r_valid, r_not_valid, load_r, bot_valid, bot_not_valid, load_bot, l_valid, l_not_valid, load_l, set_sel_top,
@@ -9,7 +10,7 @@ module game_state_datapath_tb ();
 					 read_and_write,
 					 almost,
 					 end_turn;
-	logic [3:0] tile_num_in;
+	logic [3:0] tile_num_in, lfsr_in;
 	// only prev is signed	
 
 	logic curr_gt_prev_by_1, 

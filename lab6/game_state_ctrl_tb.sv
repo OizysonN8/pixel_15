@@ -1,6 +1,6 @@
 module game_state_ctrl_tb ();
 
-	logic clk, reset, start, 
+	logic clk, reset, start, randomize,
 					curr_gt_prev_by_1, 
 					addr_eq_15, curr_eq_15, 
 					blk_top_row, blk_r_col, blk_bot_row, blk_l_col, 
@@ -8,6 +8,7 @@ module game_state_ctrl_tb ();
 					
 	logic start_screen, game_screen, win_screen, 
 					 start_timer, init_addr_ck, 
+					 init_addr_rand,
 					 init_addr_find, 
 					 incr_addr, load_temp,
 					 top_valid, top_not_valid, load_top, r_valid, r_not_valid, load_r, bot_valid, bot_not_valid, load_bot, l_valid, l_not_valid, load_l, set_sel_top,

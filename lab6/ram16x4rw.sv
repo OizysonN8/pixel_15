@@ -5,7 +5,7 @@
  * Outputs: word to send out as a three bit bus (rout)
 */
 module ram16x4rw (
-	input logic clk, wren,
+	input logic wren,
 	input logic [3:0] raddr, waddr,
 	input logic [3:0] win,
 	output logic [3:0] rout, wout

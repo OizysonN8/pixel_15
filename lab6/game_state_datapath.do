@@ -6,6 +6,7 @@ vlib work
 #     their own "vlog" line below.
 vlog "./game_state_datapath.sv"
 vlog "./game_state_datapath_tb.sv"
+vlog "./fourLFSR.sv"
 
 
 # Call vsim to invoke simulator

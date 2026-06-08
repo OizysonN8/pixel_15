@@ -20,6 +20,8 @@ vlog "./vga_files/altera_up_avalon_video_vga_timing.v"
 vlog "./start_screen_rom.v"
 vlog "./end_screen_rom.v"
 vlog "./fill_screen.sv"
+vlog "./fourLFSR.sv"
+vlog "./pulse.sv"
 
 
 # Call vsim to invoke simulator

@@ -18,7 +18,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 
 	logic [7:0] re_R, re_G, re_B;
 
-	logic [3:0] relative_pos, tile_num, addr, addr_sel, tile_num_out, tile_num_in;
+	logic [3:0] relative_pos, tile_num, addr, addr_sel, tile_num_out, tile_num_in, lfsr_out;
 	logic wren;
 	
 	synch rt (.clk(CLOCK_50), 
@@ -60,6 +60,10 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 			 .reset('0), 
 			 .in(select_inter),
 			 .out(select));
+			 
+	fourLFSR (.clk(CLOCK_50), 
+			    .reset(reset),
+				 .out(lfsr_out));
 				 
 	logic start_screen, game_screen, win_screen;
 	logic [1:0] do_what;
@@ -76,8 +80,10 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 	game_state state (.clk(CLOCK_50), 
 				  .reset(reset), 
 				  .start(start),
+				  .lfsr_in(lfsr_out),
 				  .switch_sel(switch_sel),
 				  .select(select),
+				  .randomize(SW[0]),
 				  .tile_num_in(tile_num_in),
 				  .start_screen(start_screen), 
 				  .game_screen(game_screen), 
@@ -115,14 +121,13 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 	);
 	
 	// Stored game state
-	ram16x4rw pos_to_num (.clk(CLOCK_50),
-							  .wren(wren),
-							  .raddr(relative_pos),
-							  .waddr(addr),
-							  .win(tile_num_out),
-							  .rout(tile_num),
-							  .wout(tile_num_in)
-							  );
+	ram16x4rw pos_to_num (.wren(wren),
+							    .raddr(relative_pos),
+							    .waddr(addr),
+							    .win(tile_num_out),
+							    .rout(tile_num),
+							    .wout(tile_num_in)
+							    );
 
 	// CHANGED: combinational — r/g/b respond to x/y within same CLOCK_25 cycle
 	assign r = re_R;

@@ -26,6 +26,7 @@ add wave -noupdate /game_state_datapath_tb/dut/read_and_write
 add wave -noupdate /game_state_datapath_tb/dut/almost
 add wave -noupdate /game_state_datapath_tb/dut/end_turn
 add wave -noupdate /game_state_datapath_tb/dut/tile_num_in
+add wave -noupdate /game_state_datapath_tb/dut/lfsr_in
 add wave -noupdate /game_state_datapath_tb/dut/curr_gt_prev_by_1
 add wave -noupdate /game_state_datapath_tb/dut/addr_eq_15
 add wave -noupdate /game_state_datapath_tb/dut/curr_eq_15
@@ -34,8 +35,6 @@ add wave -noupdate /game_state_datapath_tb/dut/blk_r_col
 add wave -noupdate /game_state_datapath_tb/dut/blk_bot_row
 add wave -noupdate /game_state_datapath_tb/dut/blk_l_col
 add wave -noupdate /game_state_datapath_tb/dut/ck_valid
-add wave -noupdate /game_state_datapath_tb/dut/switch_sel
-add wave -noupdate /game_state_datapath_tb/dut/select
 add wave -noupdate /game_state_datapath_tb/dut/prev
 add wave -noupdate /game_state_datapath_tb/dut/addr
 add wave -noupdate /game_state_datapath_tb/dut/tile_num_out
@@ -47,7 +46,7 @@ add wave -noupdate /game_state_datapath_tb/dut/options
 add wave -noupdate /game_state_datapath_tb/dut/addr_sel
 add wave -noupdate /game_state_datapath_tb/dut/tile_num_temp
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {1981 ps} 0}
+WaveRestoreCursors {{Cursor 1} {114 ps} 0}
 quietly wave cursor active 1
 configure wave -namecolwidth 308
 configure wave -valuecolwidth 100
@@ -63,4 +62,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ps
 update
-WaveRestoreZoom {1681 ps} {2460 ps}
+WaveRestoreZoom {0 ps} {779 ps}
