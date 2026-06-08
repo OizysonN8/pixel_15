@@ -44,6 +44,7 @@ module game_state_datapath (
 	   end
 		if (incr_addr) begin
 			addr <= addr + 1'b1;
+			tile_num_out <= lfsr_in;
 			prev <= {1'b0, tile_num_in};
 	   end
 		if (load_temp) begin

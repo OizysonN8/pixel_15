@@ -5,9 +5,9 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 	input logic [3:0] KEY;
 	input logic [9:0] SW;
 
-	input CLOCK_50;
-	output [7:0] VGA_R, VGA_G, VGA_B;
-	output VGA_BLANK_N, VGA_CLK, VGA_HS, VGA_SYNC_N, VGA_VS;
+	input logic CLOCK_50;
+	output logic [7:0] VGA_R, VGA_G, VGA_B;
+	output logic VGA_BLANK_N, VGA_CLK, VGA_HS, VGA_SYNC_N, VGA_VS;
 
 	logic reset, start, switch_sel, select;
 	logic reset_inter, start_inter, switch_sel_inter, select_inter;

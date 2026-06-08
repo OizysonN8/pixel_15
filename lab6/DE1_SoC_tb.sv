@@ -7,7 +7,7 @@ module DE1_SoC_tb ();
 	logic [9:0] LEDR;
 	logic [3:0] KEY;
 	logic [9:0] SW;
-	logic CLOCK_50;
+	logic CLOCK_50, CLOCK_25;
 	logic [7:0] VGA_R;
 	logic [7:0] VGA_G;
 	logic [7:0] VGA_B;
@@ -23,13 +23,19 @@ module DE1_SoC_tb ();
 	initial CLOCK_50 = 1;
    always #50 CLOCK_50 = ~CLOCK_50;
 	
+	initial CLOCK_25 <= 0;
+	always @(posedge CLOCK_50) CLOCK_25 <= ~CLOCK_25;
+	
 	initial begin
-		KEY = 4'b0111; SW = 10'b0000000001; @(posedge CLOCK_50);
-		KEY = 4'b1111; 							@(posedge CLOCK_50);
+	   KEY = 4'b1111; SW = 10'b0000000000; repeat(5) @(posedge CLOCK_50);
+		KEY = 4'b0111; SW = 10'b0000000000; @(posedge CLOCK_50);
+		KEY = 4'b1111; 							repeat(4) @(posedge CLOCK_50);
 		KEY = 4'b1011; 							@(posedge CLOCK_50);
 		KEY = 4'b1111; 							@(posedge CLOCK_50);
-		for (int i = 0; i < 10000; i++) begin
-			@(posedge CLOCK_50);
+		repeat(50) @(posedge CLOCK_50);
+		repeat(4) begin
+			KEY = 4'b1101; @(posedge CLOCK_50);
+			KEY = 4'b1111; @(posedge CLOCK_50);
 		end
 		$stop;
 	end  // initial

@@ -31,9 +31,9 @@ module ram16x4rw (
 		memory_array[10] = 4'b1010; // 10
 		memory_array[11] = 4'b1011; // 11
 		memory_array[12] = 4'b1100; // 12
-		memory_array[13] = 4'b1111; // 13
-		memory_array[14] = 4'b1110; // 14
-		memory_array[15] = 4'b1101; // 15
+		memory_array[13] = 4'b1101; // 13
+		memory_array[14] = 4'b1111; // 14
+		memory_array[15] = 4'b1110; // 15
 	end
 
 	always @(*) begin
