@@ -1,13 +1,13 @@
 module game_state_ctrl (
 
-	input logic clk, reset, start, 
+	input logic clk, reset, start, randomize,
 					curr_gt_prev_by_1, 
 					addr_eq_15, curr_eq_15, 
 					blk_top_row, blk_r_col, blk_bot_row, blk_l_col, 
 					ck_valid, switch_sel, select,
 					
 	output logic start_screen, game_screen, win_screen, 
-					 start_timer, init_addr_ck, 
+					 init_addr_rand, init_addr_ck, 
 					 init_addr_find, 
 					 incr_addr, load_temp,
 					 top_valid, top_not_valid, load_top, r_valid, r_not_valid, load_r, bot_valid, bot_not_valid, load_bot, l_valid, l_not_valid, load_l, set_sel_top,
@@ -22,7 +22,7 @@ module game_state_ctrl (
 	// tile_num = num
 	
 	// states
-	enum logic [3:0] {S_Idle, S_Ck_Win, S_Win, S_Find_Blk, S_Options, S_Select, S_Swap_R, S_Swap_RW, S_Swap_W, S_End_Turn} ps, ns;
+	enum logic [3:0] {S_Idle, S_Randomize, S_Ck_Win, S_Win, S_Find_Blk, S_Options, S_Select, S_Swap_R, S_Swap_RW, S_Swap_W, S_End_Turn} ps, ns;
 	
 	// controller logic with synchronous reset
 	always_ff @(posedge clk) begin
@@ -35,7 +35,8 @@ module game_state_ctrl (
 	
 	always_comb
 		case (ps)
-			S_Idle: ns = start? S_Ck_Win : S_Idle;
+			S_Idle: ns = start ? (randomize ? S_Randomize : S_Ck_Win) : S_Idle;
+			S_Random: ns = addr_eq_15 ? S_Ck_Win : S_Randomize;
 			S_Ck_Win: ns = curr_gt_prev_by_1? (addr_eq_15 & curr_eq_15? S_Win : S_Ck_Win) : S_Find_Blk;
 			S_Win: ns = start? S_Idle : S_Win;
 			S_Find_Blk: ns = curr_eq_15? S_Options : S_Find_Blk;
@@ -55,10 +56,13 @@ module game_state_ctrl (
 	
 	// Conditional State Outputs
 	assign start_timer = start & (ps == S_Idle);
-	assign init_addr_ck = start & (ps == S_Idle);
-	
+	assign init_addr_ck = (start & (ps == S_Idle))
+								| (addr_eq_15 & (ps == S_Randomize));
 	assign init_addr_find = (ps == S_Ck_Win) & ~curr_gt_prev_by_1;
-	assign incr_addr = ((ps == S_Ck_Win) & curr_gt_prev_by_1 & ~(addr_eq_15 & curr_eq_15)) | ((ps == S_Find_Blk) & ~curr_eq_15);
+	assign init_addr_rand = (ps == S_Idle) & start & randomize;
+	assign incr_addr = ((ps == S_Ck_Win) & curr_gt_prev_by_1 & ~(addr_eq_15 & curr_eq_15))
+							| ((ps == S_Find_Blk) & ~curr_eq_15)
+							| ((ps == S_Randomize) & ~addr_eq_15);
 	assign load_temp = (ps == S_Find_Blk) & curr_eq_15;
 	
 	// Option Block Mapping

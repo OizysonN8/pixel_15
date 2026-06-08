@@ -1,7 +1,7 @@
 module game_state (
 
-	input logic clk, reset, start, switch_sel, select,
-	input logic [3:0] tile_num_in,
+	input logic clk, reset, start, switch_sel, select, randomize,
+	input logic [3:0] tile_num_in, lfsr_in,
 	
 	output logic start_screen, game_screen, win_screen,
 	output logic [3:0] addr, addr_sel, tile_num_out, 
@@ -14,7 +14,8 @@ module game_state (
 					blk_top_row, blk_r_col, blk_bot_row, blk_l_col, 
 					ck_valid;
 	
-	logic start_timer, init_addr_ck, 
+	logic start_timer, init_addr_ck,
+					 init_addr_rand,
 					 init_addr_find, 
 					 incr_addr, load_temp,
 					 top_valid, top_not_valid, load_top, r_valid, r_not_valid, load_r, bot_valid, bot_not_valid, load_bot, l_valid, l_not_valid, load_l, set_sel_top,
