@@ -16,10 +16,13 @@ add wave -noupdate /rendering_engine_tb/dut/inter_g
 add wave -noupdate /rendering_engine_tb/dut/inter_b
 add wave -noupdate /rendering_engine_tb/dut/colours
 add wave -noupdate /rendering_engine_tb/dut/colour_num
+add wave -noupdate /rendering_engine_tb/dut/ss_colour_num
+add wave -noupdate /rendering_engine_tb/dut/es_colour_num
+add wave -noupdate /rendering_engine_tb/dut/scr_addr
 TreeUpdate [SetDefaultTree]
 WaveRestoreCursors {{Cursor 1} {30614251 ps} 0}
 quietly wave cursor active 1
-configure wave -namecolwidth 187
+configure wave -namecolwidth 245
 configure wave -valuecolwidth 100
 configure wave -justifyvalue left
 configure wave -signalnamewidth 0
@@ -33,4 +36,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ps
 update
-WaveRestoreZoom {0 ps} {126016 ps}
+WaveRestoreZoom {30605886 ps} {30723064 ps}

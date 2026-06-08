@@ -17,6 +17,8 @@ vlog "./ram16x4rw.sv"
 vlog "./vga_files/video_driver.sv"
 vlog "./vga_files/altera_up_avalon_video_vga_timing.v"
 vlog "./rom16x24.sv"
+vlog "./start_screen_rom.v"
+vlog "./end_screen_rom.v"
 
 # Call vsim to invoke simulator
 #     Make sure the last item on the line is the name of the

@@ -19,7 +19,7 @@ module rendering_engine_tb ();
 	always #100 slow_clk = ~slow_clk;
 	
 	initial begin
-		reset <= 1; game_state <= 2'b10; addr_sel <= 4'b1111; @(posedge clk);
+		reset <= 1; game_state <= 2'b00; addr_sel <= 4'b1111; @(posedge clk);
 		reset <= 0;
 		for (int i = 0; i < 640; i++) begin
 			for (int j = 0; j < 480; j++) begin

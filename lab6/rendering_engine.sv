@@ -32,7 +32,7 @@ module rendering_engine (
         case (game_state)
             2'b00 : begin // start screen
 					 colour_num = ss_colour_num;
-                R = ss_R; G = ss_G; B = ss_B;
+                R = inter_r; G = inter_g; B = inter_b;
             end
 				2'b01 : begin // game screen
 					 colour_num = tile_num;
@@ -40,7 +40,7 @@ module rendering_engine (
             end
 				2'b10 : begin // end screen
 					 colour_num = es_colour_num;
-                R = es_R; G = es_G; B = es_B;
+                R = inter_r; G = inter_g; B = inter_b;
             end
 				default : begin 
 					colour_num = tile_num;
@@ -97,15 +97,15 @@ module rendering_engine (
 	  * LOGIC FOR THE START AND END SCREENS *
 	  ***************************************/
 	  
-    logic [13:0] scr_addr;
+    logic [14:0] scr_addr;
 	 
-    screen_rom ss_rom (
+    start_screen_rom ss_rom (
         .address (scr_addr),
         .clock   (clk),
         .q       (ss_colour_num)
     );
 	 
-	 screen_rom es_rom (
+	 end_screen_rom es_rom (
         .address (scr_addr),
         .clock   (clk),
         .q       (es_colour_num)

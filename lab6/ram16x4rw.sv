@@ -1,7 +1,7 @@
 /* 16x4 Random Access Memory Module
  * Inputs: write signal (wren), address to read from
- * as a five bit bus (raddr), address to write from as a five bit bus (waddr),
- * word to write as a three bit bus (win)
+ * as a four bit bus (raddr), address to write from as a four bit bus (waddr),
+ * word to write as a four bit bus (win)
  * Outputs: word to send out as a three bit bus (rout)
 */
 module ram16x4rw (
@@ -36,14 +36,14 @@ module ram16x4rw (
 		memory_array[15] = 4'b1111; // 15
 	end
 
-	always_ff @(posedge clk) begin
+	always @(posedge clk) begin
 		if (wren) begin
 			memory_array[waddr] <= win;
 		end
+		wout <= memory_array[waddr];
 	end
 
 	assign rout = memory_array[raddr];
-	assign wout = memory_array[waddr];
 
 endmodule  // ram16x4rw
 	
