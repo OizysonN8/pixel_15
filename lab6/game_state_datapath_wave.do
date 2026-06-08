@@ -3,6 +3,7 @@ quietly WaveActivateNextPane {} 0
 add wave -noupdate /game_state_datapath_tb/dut/clk
 add wave -noupdate /game_state_datapath_tb/dut/start_timer
 add wave -noupdate /game_state_datapath_tb/dut/init_addr_ck
+add wave -noupdate /game_state_datapath_tb/dut/init_addr_rand
 add wave -noupdate /game_state_datapath_tb/dut/init_addr_find
 add wave -noupdate /game_state_datapath_tb/dut/incr_addr
 add wave -noupdate /game_state_datapath_tb/dut/load_temp
@@ -46,7 +47,7 @@ add wave -noupdate /game_state_datapath_tb/dut/options
 add wave -noupdate /game_state_datapath_tb/dut/addr_sel
 add wave -noupdate /game_state_datapath_tb/dut/tile_num_temp
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {114 ps} 0}
+WaveRestoreCursors {{Cursor 1} {5685 ps} 0}
 quietly wave cursor active 1
 configure wave -namecolwidth 308
 configure wave -valuecolwidth 100
@@ -62,4 +63,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ps
 update
-WaveRestoreZoom {0 ps} {779 ps}
+WaveRestoreZoom {5201 ps} {5989 ps}

@@ -40,11 +40,12 @@ add wave -noupdate /game_state_ctrl_tb/dut/read
 add wave -noupdate /game_state_ctrl_tb/dut/read_and_write
 add wave -noupdate /game_state_ctrl_tb/dut/almost
 add wave -noupdate /game_state_ctrl_tb/dut/end_turn
+add wave -noupdate /game_state_ctrl_tb/dut/randomize
 add wave -noupdate /game_state_ctrl_tb/dut/ps
 add wave -noupdate /game_state_ctrl_tb/dut/ns
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {0 ps} 0}
-quietly wave cursor active 0
+WaveRestoreCursors {{Cursor 1} {12846 ps} 0}
+quietly wave cursor active 1
 configure wave -namecolwidth 284
 configure wave -valuecolwidth 100
 configure wave -justifyvalue left
@@ -59,4 +60,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ps
 update
-WaveRestoreZoom {12547 ps} {13287 ps}
+WaveRestoreZoom {720 ps} {1460 ps}

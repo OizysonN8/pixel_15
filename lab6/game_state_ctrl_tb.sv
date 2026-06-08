@@ -40,6 +40,7 @@ module game_state_ctrl_tb ();
 	logic [3:0] options;
 
 	initial begin
+		randomize = 1'b0;
 		reset = 1; bigolbus = 11'b00000000000; @(posedge clk);
 		reset = 0; bigolbus = 11'b00000000001; @(posedge clk);  // S_Idle
 					  bigolbus = 11'b00000000011; @(posedge clk);  // S_Ck_Win
@@ -49,7 +50,9 @@ module game_state_ctrl_tb ();
 					  // win case
 															@(posedge clk);  // S_Win
 					  bigolbus = 11'b00000001111; @(posedge clk);  // S_Win
+		randomize = 1'b1;			  
 					  bigolbus = 11'b00000000001; @(posedge clk);  // S_Idle
+					  bigolbus = 11'b00000000101; @(posedge clk);  // S_Randomize
 					  // not win case
 					  bigolbus = 11'b00000000001; @(posedge clk);  // S_Ck_Win, init_addr_find
 					  bigolbus = 11'b00000000001; @(posedge clk);  // S_Find_Blk, incr_addr
