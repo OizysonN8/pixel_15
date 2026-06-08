@@ -1,6 +1,6 @@
 module game_state (
 
-	input logic clk, reset, start, switch_sel, select,
+	input logic clk, reset, start, lfsr_out, switch_sel, select,
 	input logic [3:0] tile_num_in,
 	
 	output logic start_screen, game_screen, win_screen,

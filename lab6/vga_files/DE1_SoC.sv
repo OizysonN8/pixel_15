@@ -18,7 +18,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 
 	logic [7:0] re_R, re_G, re_B;
 
-	logic [3:0] relative_pos, tile_num, addr, addr_sel, tile_num_out, tile_num_in;
+	logic [3:0] relative_pos, tile_num, addr, addr_sel, tile_num_out, tile_num_in, lfsr_out;
 	logic wren;
 	
 	synch rt (.clk(CLOCK_50), 
@@ -60,6 +60,10 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 			 .reset('0), 
 			 .in(select_inter),
 			 .out(select));
+			 
+	fourLFSR (.clk(CLOCK_50), 
+			    .reset(reset),
+				 .out(lfsr_out));
 				 
 	logic start_screen, game_screen, win_screen;
 	logic [1:0] do_what;
@@ -76,6 +80,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 	game_state state (.clk(CLOCK_50), 
 				  .reset(reset), 
 				  .start(start),
+				  .lfsr_out(lfsr_out),
 				  .switch_sel(switch_sel),
 				  .select(select),
 				  .tile_num_in(tile_num_in),
