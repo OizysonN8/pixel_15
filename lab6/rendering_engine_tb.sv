@@ -18,6 +18,7 @@ module rendering_engine_tb ();
 	initial slow_clk = 1;
 	always #100 slow_clk = ~slow_clk;
 	
+	// cycle through every pixel in the 640x480 monitor
 	initial begin
 		reset <= 1; game_state <= 2'b00; addr_sel <= 4'b1111; @(posedge clk);
 		reset <= 0;

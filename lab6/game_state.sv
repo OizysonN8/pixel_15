@@ -22,7 +22,7 @@ module game_state (
 					 set_addr_sel, incr_sel,
 					 read, 
 					 read_and_write,
-					 almost,
+					 write,
 					 end_turn;
 					 
 	game_state_ctrl ct (.*);

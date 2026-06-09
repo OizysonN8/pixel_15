@@ -1,3 +1,6 @@
+/* Module from project spec
+ *
+ */
 module video_driver
 	#(parameter WIDTH = 640, parameter HEIGHT = 480)
 	(CLOCK_50, CLOCK_25, reset, x, y, r, g, b, VGA_R, VGA_G, VGA_B, VGA_BLANK_N, VGA_CLK, VGA_HS, VGA_SYNC_N, VGA_VS); 

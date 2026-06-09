@@ -1,15 +1,21 @@
-// board renderer.
-module board_renderer (num_rows, x, y, relative_pos, within_board, on_tile);
+/* This module helps determine pixel colours when actively playing the game.
+ * 
+ * Input Ports
+ * x, y         - a coordinate pair
+ *
+ * Output Ports:
+ * relative_pos - the relative position of teh coordinates on a 4x4 board
+ * within_board - whether the coordinate is within the boundaries of the board
+ * on_tile      - whether the coordinate is on a tile of the game board
+ */
+module board_renderer (x, y, relative_pos, within_board, on_tile);
 
-	// inputs and outputs
-	// input logic clk;  // clock_50
-	// new framebuffer runs on slower clock cycle
-	input logic [2:0] num_rows;
 	input logic [9:0] x;
 	input logic [8:0] y;
 	output logic [3:0] relative_pos;
 	output logic within_board, on_tile;
-
+	
+	// Whether the coordinate lies within these tile groupings
 	logic col_zero, col_one, col_two, col_three;
 	logic row_zero, row_one, row_two, row_three;
 	

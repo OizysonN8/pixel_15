@@ -16,7 +16,7 @@ module ram16x4rw (
 	logic [3:0] memory_array [15:0];
 
 	// read or write value to RAM depending on wren signal
-	// Initialize memory array from MIF data
+	// Initialize memory array to be easily solvable
 	initial begin
 		memory_array[0]  = 4'b0000; // 0
 		memory_array[1]  = 4'b0001; // 1
@@ -36,12 +36,14 @@ module ram16x4rw (
 		memory_array[15] = 4'b1110; // 15
 	end
 
+	// Combinational logic
+	// Uses verilog construction to be able to simulate and compile
 	always @(*) begin
 		if (wren) begin
 			memory_array[waddr] <= win;
 		end
 		wout <= memory_array[waddr];
-	end
+	end // always
 
 	assign rout = memory_array[raddr];
 

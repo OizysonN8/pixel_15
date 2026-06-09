@@ -8,7 +8,7 @@ module game_state_datapath (
 					 set_addr_sel, incr_sel,
 					 read, 
 					 read_and_write,
-					 almost,
+					 write,
 					 end_turn,
 	input logic [3:0] tile_num_in, lfsr_in,
 	// only prev is signed	
@@ -108,7 +108,7 @@ module game_state_datapath (
 			tile_num_out <= tile_num_temp;  // to RAM
 			addr <= addr_temp;  // to blank tile's location
 		end
-		if (almost) begin
+		if (write) begin
 			wren <= 1'b1;  // write sel tile
 		end
 		if (end_turn) begin

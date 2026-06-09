@@ -13,7 +13,7 @@ module rom16x24 (
 	 // 16 words
     logic [23:0] memory_array [15:0];
     
-    // Initialize memory array from MIF data
+    // Initialize memory array with colour scheme
     initial begin
 			memory_array[ 0] = 24'hD9C9F0; // Light purple
 			memory_array[ 1] = 24'hA07DC4; // Soft purple
@@ -33,8 +33,7 @@ module rom16x24 (
 			memory_array[15] = 24'hFFFFFF; // White
     end
     
-	 // Switch into slower clock domain...
-	 // should be registered... but not working when registered
+	 // Registered for entry into slower clock domain
 	 always_ff @(posedge clk)
 		dout <= memory_array[addr];
 	 

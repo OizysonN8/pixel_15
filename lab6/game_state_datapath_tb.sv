@@ -8,7 +8,7 @@ module game_state_datapath_tb ();
 					 set_addr_sel, incr_sel,
 					 read, 
 					 read_and_write,
-					 almost,
+					 write,
 					 end_turn;
 	logic [3:0] tile_num_in, lfsr_in;
 	// only prev is signed	
@@ -49,7 +49,7 @@ module game_state_datapath_tb ();
 	assign incr_sel = group[19];
 	assign read = group[20];
 	assign read_and_write = group[21];
-	assign almost = group[22];
+	assign write = group[22];
 	assign end_turn = group[23];
 	
 	initial begin

@@ -1,25 +1,24 @@
+/* Controller for the Game State ASMD
+ *
+ */
 module game_state_ctrl (
 
-	input logic clk, reset, start, randomize,
-					curr_gt_prev_by_1, 
-					addr_eq_15, curr_eq_15, 
-					blk_top_row, blk_r_col, blk_bot_row, blk_l_col, 
-					ck_valid, switch_sel, select,
-					
-	output logic start_screen, game_screen, win_screen, 
-					 init_addr_rand, init_addr_ck, 
-					 init_addr_find, 
-					 incr_addr, load_temp,
-					 top_valid, top_not_valid, load_top, r_valid, r_not_valid, load_r, bot_valid, bot_not_valid, load_bot, l_valid, l_not_valid, load_l, set_sel_top,
-					 set_addr_sel, incr_sel,
-					 read, 
-					 read_and_write,
-					 almost,
-					 end_turn			 
-	);
+	// external inputs
+	input logic clk, reset, start, randomize, switch_sel, select,
 	
-	// addr = relative position
-	// tile_num = num
+	// status signals
+	input logic curr_gt_prev_by_1, addr_eq_15, curr_eq_15, blk_top_row, blk_r_col, blk_bot_row,
+					blk_l_col, ck_valid, 
+					
+	// status indicators
+	output logic start_screen, game_screen, win_screen, 
+	
+	// Control signals
+	output logic init_addr_rand, init_addr_ck, init_addr_find, incr_addr, load_temp, top_valid,
+					 top_not_valid, load_top, r_valid, r_not_valid, load_r, bot_valid, bot_not_valid,
+					 load_bot, l_valid, l_not_valid, load_l, set_sel_top, set_addr_sel, incr_sel,
+					 read, read_and_write, write, end_turn			 
+	);
 	
 	// states
 	enum logic [3:0] {S_Idle, S_Randomize, S_Ck_Win, S_Win, S_Find_Blk, S_Options, S_Select, S_Swap_R, S_Swap_RW, S_Swap_W, S_End_Turn} ps, ns;
@@ -91,7 +90,7 @@ module game_state_ctrl (
 	// Execution cycle signals
 	assign read = (ps == S_Swap_R);
 	assign read_and_write = (ps == S_Swap_RW);
-	assign almost = (ps == S_Swap_W);
+	assign write = (ps == S_Swap_W);
 	assign end_turn = (ps == S_End_Turn);
 	
 endmodule  // game_state_ctrl

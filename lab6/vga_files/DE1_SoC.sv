@@ -1,3 +1,29 @@
+/* Top level module of the FPGA that takes the onboard resources 
+ * as input and outputs the lines drawn from the VGA port.
+ * Instantiates necessary modules for pixel 16
+ *
+ * Inputs:
+ *   KEY 			- On board keys of the FPGA
+ *                  KEY[0] - Switch tile
+ *                  KEY[1] - Toggle tile selection
+ *                  KEY[2] - Start game, exit win screen
+ *                  KEY[3] - reset VGA and game
+ *   SW 			   - On board switches of the FPGA
+ *                - Only SW[0] utilized. Toggles board randomization upon game start
+ *   CLOCK_50 		- On board 50 MHz clock of the FPGA
+ *
+ * Outputs:
+ *   HEX 			- On board 7 segment displays of the FPGA
+ *   LEDR 			- On board LEDs of the FPGA
+ *   VGA_R 			- Red data of the VGA connection
+ *   VGA_G 			- Green data of the VGA connection
+ *   VGA_B 			- Blue data of the VGA connection
+ *   VGA_BLANK_N 	- Blanking interval of the VGA connection
+ *   VGA_CLK 		- VGA's clock signal
+ *   VGA_HS 		- Horizontal Sync of the VGA connection
+ *   VGA_SYNC_N 	- Enable signal for the sync of the VGA connection
+ *   VGA_VS 		- Vertical Sync of the VGA connection
+ */
 module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
                 CLOCK_50, VGA_R, VGA_G, VGA_B, VGA_BLANK_N, VGA_CLK, VGA_HS, VGA_SYNC_N, VGA_VS);
 	output logic [6:0] HEX0, HEX1, HEX2, HEX3, HEX4, HEX5;
@@ -21,63 +47,65 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 	logic [3:0] relative_pos, tile_num, addr, addr_sel, tile_num_out, tile_num_in, lfsr_out;
 	logic wren;
 	
-	synch rt (.clk(CLOCK_50), 
-				 .reset('0), 
-				 .in(~KEY[3]),
-				 .out(reset_inter));
+	// Synchronize and pulse all switch inputs
+	synch s_reset (.clk(CLOCK_50), 
+					 .reset('0), 
+					 .in(~KEY[3]),
+					 .out(reset_inter));
 				 
-	pulse rtp (.clk(CLOCK_50), 
-			 .reset('0), 
-			 .in(reset_inter),
-			 .out(reset));
+	pulse p_reset (.clk(CLOCK_50), 
+					 .reset('0), 
+					 .in(reset_inter),
+					 .out(reset));
 	
-	synch st (.clk(CLOCK_50), 
-				 .reset('0), 
-				 .in(~KEY[2]),
-				 .out(start_inter));
+	synch s_start (.clk(CLOCK_50), 
+					 .reset('0), 
+					 .in(~KEY[2]),
+					 .out(start_inter));
 	
-	pulse stp (.clk(CLOCK_50), 
-			 .reset('0), 
-			 .in(start_inter),
-			 .out(start));
+	pulse p_start (.clk(CLOCK_50), 
+					 .reset('0), 
+					 .in(start_inter),
+					 .out(start));
 	
-	synch sl (.clk(CLOCK_50), 
-				 .reset('0), 
-				 .in(~KEY[1]),
-				 .out(switch_sel_inter));
+	synch s_sw_sel (.clk(CLOCK_50), 
+						 .reset('0), 
+						 .in(~KEY[1]),
+						 .out(switch_sel_inter));
 				 
-	pulse slp (.clk(CLOCK_50), 
-			 .reset('0), 
-			 .in(switch_sel_inter),
-			 .out(switch_sel));
+	pulse p_sw_sel (.clk(CLOCK_50), 
+						 .reset('0), 
+						 .in(switch_sel_inter),
+						 .out(switch_sel));
 	
-	synch sel (.clk(CLOCK_50), 
-				 .reset('0), 
-				 .in(~KEY[0]),
-				 .out(select_inter));
+	synch s_sel (.clk(CLOCK_50), 
+					 .reset('0), 
+					 .in(~KEY[0]),
+					 .out(select_inter));
 				 
-	pulse selp (.clk(CLOCK_50), 
-			 .reset('0), 
-			 .in(select_inter),
-			 .out(select));
-			 
+	pulse p_sel (.clk(CLOCK_50), 
+					 .reset('0), 
+					 .in(select_inter),
+					 .out(select));
+					 
+	// LFSR used to randomly place tiles
 	fourLFSR random_four (.clk(CLOCK_50), 
 			    .reset(reset),
 				 .out(lfsr_out));
 				 
 	logic start_screen, game_screen, win_screen;
-	logic [1:0] do_what;
+	logic [1:0] state;
 	
 	always_comb
 		case({start_screen, game_screen, win_screen})
-			3'b100: do_what = 2'b00;
-			3'b010: do_what = 2'b01;
-			3'b001: do_what = 2'b10;
-			default do_what = 2'b00;
+			3'b100: state = 2'b00;
+			3'b010: state = 2'b01;
+			3'b001: state = 2'b10;
+			default state = 2'b00;
 		endcase
 	// always_comb
 	
-	game_state state (.clk(CLOCK_50), 
+	game_state g_state (.clk(CLOCK_50), 
 				  .reset(reset), 
 				  .start(start),
 				  .lfsr_in(lfsr_out),
@@ -109,7 +137,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 	  .clk          (CLOCK_50),
 	  .slow_clk		 (CLOCK_25),
 	  .reset        (reset),
-	  .game_state   (do_what),
+	  .game_state   (state),
 	  .addr_sel     (addr_sel),
 	  .relative_pos (relative_pos),
 	  .tile_num     (tile_num),
@@ -137,4 +165,4 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 	assign HEX0 = '1; assign HEX1 = '1; assign HEX2 = '1;
 	assign HEX3 = '1; assign HEX4 = '1; assign HEX5 = '1;
 
-	endmodule  // DE1_SoC
+endmodule  // DE1_SoC
