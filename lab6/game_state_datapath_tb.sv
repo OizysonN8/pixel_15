@@ -53,6 +53,8 @@ module game_state_datapath_tb ();
 	assign end_turn = group[23];
 	
 	initial begin
+		lfsr_in = 4'b0011;
+		init_addr_rand = 1'b0;
 		tile_num_in = 4'b1111; group = 24'b000000000000000000000001; @(posedge clk);// 24 bits
 		for (int i = 0; i < 24; i++) begin
 									  group = group << 1; @(posedge clk);
@@ -62,6 +64,8 @@ module game_state_datapath_tb ();
  			tile_num_in = j; group = 24'b000000000000000000001000; @(posedge clk);// 24 bits
 								  group = 24'b000000000000000000010000; @(posedge clk);// 24 bits
 		end
+		init_addr_rand = 1'b1; @(posedge clk);
+								@(posedge clk);
 		$stop;
 										
 	end
