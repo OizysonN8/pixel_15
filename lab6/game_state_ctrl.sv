@@ -90,7 +90,7 @@ module game_state_ctrl (
 	// always_comb
 	
 	// Output Logic
-	assign start_screen = (ps == S_Idle);
+	assign start_screen = (ps == S_Idle) | (ps == S_Randomize);
 	assign game_screen = (ps == S_Ck_Win) | (ps == S_Find_Blk) | (ps == S_Options) | (ps == S_Select) | (ps == S_Swap_R) | (ps == S_Swap_RW)  | (ps == S_Swap_W)  | (ps == S_End_Turn);
 	assign win_screen = (ps == S_Win);
 	
