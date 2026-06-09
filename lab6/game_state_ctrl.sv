@@ -40,7 +40,6 @@
  * read              - read from what's addressed in RAM
  * read_and_write    - read the value addressed in RAM while writing to it
  * write             - write to what's addressed in RAM
- * end_turn          - lowered the write enabl
  */
 module game_state_ctrl (
 
