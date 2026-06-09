@@ -15,7 +15,7 @@ module game_state_ctrl_tb ();
 	logic init_addr_rand, init_addr_ck, init_addr_find, incr_addr, load_temp, top_valid,
 					 top_not_valid, load_top, r_valid, r_not_valid, load_r, bot_valid, bot_not_valid,
 					 load_bot, l_valid, l_not_valid, load_l, set_sel_top, set_addr_sel, incr_sel,
-					 read, read_and_write, write, end_turn;
+					 read, read_and_write, write;
 
 	game_state_ctrl dut (.*);
 	

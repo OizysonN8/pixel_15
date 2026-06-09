@@ -58,7 +58,7 @@ module game_state_ctrl (
 	output logic init_addr_rand, init_addr_ck, init_addr_find, incr_addr, load_temp, top_valid,
 					 top_not_valid, load_top, r_valid, r_not_valid, load_r, bot_valid, bot_not_valid,
 					 load_bot, l_valid, l_not_valid, load_l, set_sel_top, set_addr_sel, incr_sel,
-					 read, read_and_write, write, end_turn			 
+					 read, read_and_write, write		 
 	);
 	
 	// states
@@ -97,7 +97,8 @@ module game_state_ctrl (
 	// Conditional State Outputs
 	assign start_timer = start & (ps == S_Idle);
 	assign init_addr_ck = (start & (ps == S_Idle))
-								| (addr_eq_15 & (ps == S_Randomize));
+								| (addr_eq_15 & (ps == S_Randomize))
+								| (ps == S_End_Turn);
 	assign init_addr_find = (ps == S_Ck_Win) & ~curr_gt_prev_by_1;
 	assign init_addr_rand = (ps == S_Idle) & start & randomize;
 	assign incr_addr = ((ps == S_Ck_Win) & curr_gt_prev_by_1 & ~(addr_eq_15 & curr_eq_15))
@@ -132,7 +133,6 @@ module game_state_ctrl (
 	assign read = (ps == S_Swap_R);
 	assign read_and_write = (ps == S_Swap_RW);
 	assign write = (ps == S_Swap_W);
-	assign end_turn = (ps == S_End_Turn);
 	
 endmodule  // game_state_ctrl
 	

@@ -42,7 +42,7 @@ module game_state (
 	logic start_timer, init_addr_ck, init_addr_rand, init_addr_find, incr_addr, load_temp,
 					top_valid, top_not_valid, load_top, r_valid, r_not_valid, load_r, bot_valid,
 					bot_not_valid, load_bot, l_valid, l_not_valid, load_l, set_sel_top, set_addr_sel,
-					incr_sel, read, read_and_write, write, end_turn;
+					incr_sel, read, read_and_write, write;
 					 
 	game_state_ctrl ct (.*);
 	game_state_datapath dp (.*);

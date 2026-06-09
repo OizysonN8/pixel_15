@@ -8,7 +8,7 @@ module game_state_datapath_tb ();
 	logic start_timer, init_addr_ck, init_addr_rand, init_addr_find, incr_addr, load_temp,
 					top_valid, top_not_valid, load_top, r_valid, r_not_valid, load_r, bot_valid,
 					bot_not_valid, load_bot, l_valid, l_not_valid, load_l, set_sel_top, set_addr_sel,
-					incr_sel, read, read_and_write, write, end_turn;
+					incr_sel, read, read_and_write, write;
 	
 	// Data in
 	logic [3:0] tile_num_in, lfsr_in;
@@ -29,7 +29,7 @@ module game_state_datapath_tb ();
 	
 	logic [23:0] group;
 	assign start_timer = group[0];
-	assign init_addr_ck = group[1]; 
+	assign init_addr_ck = group[1] | group[23]; 
 	assign init_addr_find = group[2]; 
 	assign incr_addr = group[3];
 	assign load_temp = group[4];
@@ -51,7 +51,6 @@ module game_state_datapath_tb ();
 	assign read = group[20];
 	assign read_and_write = group[21];
 	assign write = group[22];
-	assign end_turn = group[23];
 	
 	initial begin
 		lfsr_in = 4'b0011;

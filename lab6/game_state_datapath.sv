@@ -30,7 +30,6 @@
  * read              - read from what's addressed in RAM
  * read_and_write    - read the value addressed in RAM while writing to it
  * write             - write to what's addressed in RAM
- * end_turn          - lowered the write enable
  *
  * Data In:
  * tile_num_in       - the data read from the addressed RAM
@@ -51,7 +50,7 @@ module game_state_datapath (
 	input logic start_timer, init_addr_ck, init_addr_rand, init_addr_find, incr_addr, load_temp,
 					top_valid, top_not_valid, load_top, r_valid, r_not_valid, load_r, bot_valid,
 					bot_not_valid, load_bot, l_valid, l_not_valid, load_l, set_sel_top, set_addr_sel,
-					incr_sel, read, read_and_write, write, end_turn,
+					incr_sel, read, read_and_write, write,
 	
 	// Data in
 	input logic [3:0] tile_num_in, lfsr_in,	
@@ -157,11 +156,6 @@ module game_state_datapath (
 		end
 		if (write) begin
 			wren <= 1'b1;  // write sel tile
-		end
-		if (end_turn) begin
-			prev <= 5'b11111;
-			addr <= 4'b0000;
-			wren <= 1'b0;  // yay we're done
 		end
 	end  // always_ff
 	
