@@ -28,12 +28,12 @@ module DE1_SoC_tb ();
 	
 	initial begin
 	   KEY = 4'b1111; SW = 10'b0000000000; repeat(5) @(posedge CLOCK_50);
-		KEY = 4'b0111; SW = 10'b0000000001; @(posedge CLOCK_50);
+		KEY = 4'b0111; SW = 10'b0000000001; @(posedge CLOCK_50); // Randomize board
 		KEY = 4'b1111; 							repeat(4) @(posedge CLOCK_50);
 		KEY = 4'b1011; 							@(posedge CLOCK_50);
 		KEY = 4'b1111; 							@(posedge CLOCK_50);
 		repeat(50) @(posedge CLOCK_50);
-		repeat(4) begin
+		repeat(4) begin // cycle through selection options
 			KEY = 4'b1101; @(posedge CLOCK_50);
 			KEY = 4'b1111; repeat(10) @(posedge CLOCK_50);
 		end

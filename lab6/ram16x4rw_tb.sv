@@ -1,3 +1,13 @@
+/* Ram module capturing the state of the game. 4 bit words representing unique
+ * tiles. 16 words representing each position on the game board.
+ * clk   - CLOCK_50
+ * wren  - write enable
+ * raddr - read address 
+ * waddr - write address
+ * win   - write input
+ * rout  - value read from read address
+ * wout  - value read from write address
+ */
 module ram16x4rw_tb ();
 	
 	logic clk, wren;

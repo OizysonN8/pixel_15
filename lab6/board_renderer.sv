@@ -26,7 +26,7 @@ module board_renderer (x, y, relative_pos, within_board, on_tile);
 	assign num_x = col_three? 2'b11 : (col_two? 2'b10 : (col_one? 2'b01 : 2'b00));
 	
 	logic [7:0] s;
-	assign s = (11'd460 / num_rows) - 10;	
+	assign s = (11'd460 / 11'd4) - 10;	
 	
 	// signal assignments
 	assign within_board = (10'd85 <= x) & (x <= 10'd555) & (9'd5 <= y) & (y <= 9'd474);

@@ -1,3 +1,8 @@
+/* Module taken from CSE 369
+ * clk   - clock of destination domain
+ * reset - reset siganl
+ * in, out
+ */
 module pulse (input logic clk, reset, in, output logic out);
 	
 	enum logic {ZERO, ONE} ps, ns;

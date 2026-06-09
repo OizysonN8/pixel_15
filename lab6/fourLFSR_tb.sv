@@ -1,4 +1,4 @@
-// and simulate it. 
+// Test bench for fourLFSR
 module fourLFSR_tb ();
 	logic clk, reset;
 	logic [3:0] out;

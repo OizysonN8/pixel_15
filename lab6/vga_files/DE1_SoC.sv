@@ -123,10 +123,10 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 					);
 	 
 	// For operation on the hardware, use an onboard PLL (a clock generator).
-	// CLOCK25_PLL c25_gen (.refclk(CLOCK_50), .rst(reset), .outclk_0(CLOCK_25), .locked());	
+   CLOCK25_PLL c25_gen (.refclk(CLOCK_50), .rst(reset), .outclk_0(CLOCK_25), .locked());	
 	// For simulation, comment out the module declaration above and uncomment the lines below.
-	initial CLOCK_25 <= 0;
-	always @(posedge CLOCK_50) CLOCK_25 <= ~CLOCK_25;
+	// initial CLOCK_25 <= 0;
+	// always @(posedge CLOCK_50) CLOCK_25 <= ~CLOCK_25;
 
 	video_driver #(.WIDTH(640), .HEIGHT(480))
 	  v1 (.CLOCK_50, .CLOCK_25, .reset, .x, .y, .r, .g, .b,

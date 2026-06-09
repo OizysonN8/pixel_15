@@ -1,5 +1,46 @@
 /* Controller for the Game State ASMD
+ * 
+ * External Inputs: ( From DE1-SoC)
+ * clk               - clock, takes CLOCK_50
+ * reset             - resets back to S_Idle state
+ * start             - starts the game from the idle state, leaves the win screen
+ * randomize         - randomizes the tiles after start
+ * switch_sel        - switches the selected tile
+ * select            - swaps the selected tile with the empty space
+ * 
+ * Status Signals: (From game_state_datapath)
+ * curr_gt_prev_by_1 - whether current address holds a value 1 greater
+ *                     than previous address
+ * addr_eq_15        - whether current address equals 15
+ * curr_eq_15        - whether current value held in address equals 15
+ * blk_top_row       - whether the blank tile is in the top row of the board
+ * blk_r_col         - whether the blank tile is in the right most column of the board
+ * blk_bot_row       - whether the blank tile is in the bottom row of the board
+ * blk_l_col         - whether the blank tile is in the left most column of the board
+ * ck_valid          - whether the selected tile is a valid tile to move
  *
+ * Status Indicators: (To rendering engine)
+ * start_screen      - display start screen
+ * game_screen       - display end screen
+ * end_screen        - display end screen
+ *
+ * Control Signals: (To game_state_datapath)
+ * init_addr_rand    - initialize address for randomization state
+ * init_addr_ck      - initialize address for state checking win condition
+ * init_addr_find    - initiaize address for state finding the blank tile
+ * incr_addr         - increment the address
+ * load_temp         - put a value in the temporary register
+ * 12 options signals corresponding to an option (top, bottom, right, left):
+ * 		*_valid     - mark the * tile option as valid
+ * 		*_not_valid - mark the * tile option as invalid
+ * 		load_*      - hold the * tile option address in a register
+ * set_sel_top       - select top option by default
+ * set_addr_sel      - put the selected address in the address register
+ * incr_sel          - increment through the options (change selected tile)
+ * read              - read from what's addressed in RAM
+ * read_and_write    - read the value addressed in RAM while writing to it
+ * write             - write to what's addressed in RAM
+ * end_turn          - lowered the write enabl
  */
 module game_state_ctrl (
 

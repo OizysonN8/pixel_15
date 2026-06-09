@@ -1,30 +1,77 @@
+/* Controller for the Game State ASMD
+ * 
+ * External Inputs: ( From DE1-SoC)
+ * clk               - clock, takes CLOCK_50
+ *
+ * Status Signals: (To game_state_ctrl)
+ * curr_gt_prev_by_1 - whether current address holds a value 1 greater
+ *                     than previous address
+ * addr_eq_15        - whether current address equals 15
+ * curr_eq_15        - whether current value held in address equals 15
+ * blk_top_row       - whether the blank tile is in the top row of the board
+ * blk_r_col         - whether the blank tile is in the right most column of the board
+ * blk_bot_row       - whether the blank tile is in the bottom row of the board
+ * blk_l_col         - whether the blank tile is in the left most column of the board
+ * ck_valid          - whether the selected tile is a valid tile to move
+ *
+ * Control Signals: (From game_state_ctrl)
+ * init_addr_rand    - initialize address for randomization state
+ * init_addr_ck      - initialize address for state checking win condition
+ * init_addr_find    - initiaize address for state finding the blank tile
+ * incr_addr         - increment the address
+ * load_temp         - put a value in the temporary register
+ * 12 options signals corresponding to an option (top, bottom, right, left):
+ * 		*_valid     - mark the * tile option as valid
+ * 		*_not_valid - mark the * tile option as invalid
+ * 		load_*      - hold the * tile option address in a register
+ * set_sel_top       - select top option by default
+ * set_addr_sel      - put the selected address in the address register
+ * incr_sel          - increment through the options (change selected tile)
+ * read              - read from what's addressed in RAM
+ * read_and_write    - read the value addressed in RAM while writing to it
+ * write             - write to what's addressed in RAM
+ * end_turn          - lowered the write enable
+ *
+ * Data In:
+ * tile_num_in       - the data read from the addressed RAM
+ * lfsr_in           - random bus of four values from the LFSR
+ *
+ * Data Out:
+ * addr              - address sent to RAM
+ * addr_sel          - the address of the selected tile
+ * tile_num_out      - value to be written to RAM
+ * wren              - write enable to RAM
+ */
 module game_state_datapath (
 
-	input logic clk, start_timer, init_addr_ck, 
-					 init_addr_rand,
-					 init_addr_find, 
-					 incr_addr, load_temp,
-					 top_valid, top_not_valid, load_top, r_valid, r_not_valid, load_r, bot_valid, bot_not_valid, load_bot, l_valid, l_not_valid, load_l, set_sel_top,
-					 set_addr_sel, incr_sel,
-					 read, 
-					 read_and_write,
-					 write,
-					 end_turn,
-	input logic [3:0] tile_num_in, lfsr_in,
-	// only prev is signed	
-
-	output logic curr_gt_prev_by_1, 
-					addr_eq_15, curr_eq_15, 
-					blk_top_row, blk_r_col, blk_bot_row, blk_l_col, 
-					ck_valid,
+	// External inputs (clock)
+	input logic clk, 
 	
+	// Control signals
+	input logic start_timer, init_addr_ck, init_addr_rand, init_addr_find, incr_addr, load_temp,
+					top_valid, top_not_valid, load_top, r_valid, r_not_valid, load_r, bot_valid,
+					bot_not_valid, load_bot, l_valid, l_not_valid, load_l, set_sel_top, set_addr_sel,
+					incr_sel, read, read_and_write, write, end_turn,
+	
+	// Data in
+	input logic [3:0] tile_num_in, lfsr_in,	
+
+	// Status indicators
+	output logic curr_gt_prev_by_1, addr_eq_15, curr_eq_15, blk_top_row, blk_r_col, blk_bot_row,
+	             blk_l_col, ck_valid,
+	
+	// Data out
 	output logic [3:0] addr, addr_sel, tile_num_out, 
 	output logic wren
 );
-	logic [4:0] prev;
-	logic [3:0] options [0:3];
-	logic [1:0] option_num;
-	logic [3:0] addr_temp, valid, tile_num_temp;
+
+   // Internal registers
+	logic [4:0] prev; // previous value read from RAM
+	logic [3:0] options [0:3]; // Addresses of tiles that can potentionally be selected
+	logic [1:0] option_num; // Option selected
+	logic [3:0] addr_temp, // temporarily held address value
+					valid, // Bus determining whether each option is valid
+					tile_num_temp; // temporarily held tile_num (RAM output)
 	
 	
 	// datapath RTL logic
@@ -116,7 +163,6 @@ module game_state_datapath (
 			addr <= 4'b0000;
 			wren <= 1'b0;  // yay we're done
 		end
-		
 	end  // always_ff
 	
 	// start is user input

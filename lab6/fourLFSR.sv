@@ -1,4 +1,8 @@
-// Next, create a 4-bit LFSR in Quartus and simulate it. 
+/* LFSR used to randomize tile on board
+ * clk   - clock, CLOCK_50
+ * reset - reset signaling LFSR to place 0 in all registers
+ * out   - bus of 4 randomized output values representing a tile_num
+ */ 
 module fourLFSR (
   input logic clk, reset,
 
@@ -26,4 +30,5 @@ module fourLFSR (
 		else	
 			ps <= ns;
 	end  // always_ff
+
 endmodule    // fourLFSR

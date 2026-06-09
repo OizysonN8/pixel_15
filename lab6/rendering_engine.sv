@@ -137,8 +137,6 @@ module rendering_engine (
 	 // fill screen instantiation
 	 // determines address from coordinate
     fill_screen fill_scrn (
-        .reset        (reset),
-        .clk          (clk),
         .scan_x       (scan_x),
         .scan_y       (scan_y),
         .addr         (scr_addr)
